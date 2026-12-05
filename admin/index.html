@@ -498,6 +498,76 @@ label.chk.sm{font-size:.85rem}
 .cfg{display:grid;gap:16px;max-width:760px}
 .cfg .card .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .cfg .btn{min-height:44px}
+/* ---------- compras ---------- */
+.k-seg{margin-bottom:12px;max-width:560px}
+.k-seg .n{display:inline-block;min-width:18px;margin-left:4px;padding:1px 5px;border-radius:9px;background:var(--line);color:var(--ink);font:600 .7rem/1.3 var(--f-body)}
+.k-tools{display:grid;gap:8px;margin-bottom:12px}
+.k-list{display:grid;gap:8px}
+.k-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;color:var(--ink);min-height:44px;font-variant-numeric:tabular-nums;width:100%}
+.k-row:hover{border-color:var(--muted)}
+.k-row .r-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.k-row .sub{white-space:normal}
+.k-row .tot{font:700 1.15rem/1 var(--f-display);justify-self:end}
+.k-row.anulada{opacity:.6}.k-row.anulada .tot{text-decoration:line-through}
+.pill.kb{background:var(--warn-soft);color:var(--warn)}
+.pill.kr{background:var(--ok-soft);color:var(--ok)}
+.pill.ka{background:var(--line);color:var(--ink)}
+.pill.ki{background:var(--rev-soft);color:var(--rev)}
+.k-ed .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.k-ed .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.k-ed .grid4{grid-template-columns:minmax(0,1fr)}}
+.k-ed fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;display:grid;gap:10px;min-width:0}
+.k-ed legend{padding:0 6px;font:700 .95rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.05em}
+.k-ed input,.k-ed select{min-height:44px}
+.k-lines{display:grid;gap:8px}
+.k-line{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:8px}
+.k-line .thumb{width:48px;height:48px;grid-row:span 2}
+.k-line .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.k-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.kf{display:grid;gap:2px;font-size:.75rem;color:var(--muted)}
+.kf input{width:96px;padding:7px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);text-align:right;font:500 1rem var(--f-body);font-variant-numeric:tabular-nums}
+.kf input.qn{width:70px;text-align:center}
+.kf output{display:block;min-height:44px;padding:11px 2px 0;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kf output.fin{color:var(--ok)}
+.k-ed>*,.k-ed fieldset>*{min-width:0}
+@media (max-width:620px){.k-line .k-ctl{grid-column:1/-1}.kf input{width:84px}.kf input.qn{width:64px}.k-line .thumb{grid-row:auto}}
+.k-x{width:44px;height:44px;border:1.5px solid var(--line);border-radius:7px;background:var(--surface-2);font-weight:700;font-size:1.1rem;color:var(--ink);margin-left:auto}
+.k-gas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.k-gas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k-tot{display:grid;gap:4px;justify-items:end;font-variant-numeric:tabular-nums}
+.k-tot .big{font:700 1.6rem/1 var(--f-display)}
+.k-rec{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+.k-rec th,.k-rec td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.k-rec th:first-child,.k-rec td:first-child{text-align:left}
+.k-rec-w{overflow-x:auto}
+.k-ed .warnl{color:var(--accent);font-size:.85rem}
+.k-back{margin:0 0 10px}
+.k-ed div.f{display:grid;gap:4px;font-size:.8rem;color:var(--muted);font-weight:500;min-width:0}
+.k-ed .seg button{min-height:42px}
+.k-ed .k-head{gap:8px 18px}
+.k-note{margin:0;font-size:.9rem}
+.lnk{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:2px;font:inherit;cursor:pointer;min-height:24px;text-align:left}
+.k-mini{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-variant-numeric:tabular-nums}
+.k-mini a{color:var(--ink)}
+.k-mini>:first-child{flex:1 1 220px;min-width:0}
+.k-gasto{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 110px minmax(0,1.2fr) auto;gap:8px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:8px}
+.k-gasto .kf input,.k-gasto .kf select{width:100%;text-align:left;min-height:44px;padding:7px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:500 .95rem var(--f-body)}
+.k-gasto .kf input[type=number]{text-align:right}
+.k-gasto .k-x{margin:0}
+@media (max-width:760px){.k-gasto{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k-gasto .kf:first-child{grid-column:1/-1}.k-gasto .k-x{justify-self:end}}
+.k-recl{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1.6fr);gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.k-recl select,.k-recl input,.k-rec select{min-height:44px;padding:7px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:500 .9rem var(--f-body);min-width:0}
+@media (max-width:620px){.k-recl{grid-template-columns:minmax(0,1fr)}}
+.k-num{width:84px;min-height:44px;padding:7px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);text-align:right;font:500 .95rem var(--f-body);font-variant-numeric:tabular-nums}
+.k-imp{display:grid;gap:14px}
+.k-imp fieldset{background:var(--surface)}
+.k-factor{font:700 1.3rem/1 var(--f-display);color:var(--accent)}
+.k-steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;counter-reset:p}
+.k-steps li{counter-increment:p;padding:6px 12px 6px 8px;border:1.5px solid var(--line);border-radius:999px;font-weight:600;font-size:.85rem;color:var(--muted);background:var(--surface)}
+.k-steps li::before{content:counter(p);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--line);color:var(--ink);font-size:.75rem}
+.k-steps li.done{color:var(--ok);border-color:var(--ok)}.k-steps li.done::before{content:"✓";background:var(--ok-soft);color:var(--ok)}
+.k-steps li.on{color:var(--surface);background:var(--ink);border-color:var(--ink)}.k-steps li.on::before{background:var(--surface);color:var(--ink)}
+.motivo input{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -509,7 +579,7 @@ label.chk.sm{font-size:.85rem}
     <a href="#productos" id="tabP">Productos</a>
     <a href="#inventarios" id="tabI" class="sub">Inventario<span class="n" id="invOpenN" hidden></span></a>
     <a href="#categorias" id="tabT">Marcas y categorías</a>
-    <a href="#compras" id="tabK">Compras <small>pronto</small></a>
+    <a href="#compras" id="tabK">Compras</a>
   </div>
   <div class="side-g">
     <span class="side-t">Ventas</span>
@@ -692,6 +762,92 @@ label.chk.sm{font-size:.85rem}
     <div class="catbar"><h2 id="soonT">Próximamente</h2></div>
     <div class="card soon" id="soonBody"></div>
   </section>
+  <section id="viewK" hidden>
+    <div id="kNo" class="card" hidden><h4>Solo para el dueño</h4><p class="sub">Las compras, importaciones y costos los ve solo el dueño de la tienda.</p></div>
+    <div id="kMain">
+      <div class="catbar"><h2>Compras</h2><div class="meta" id="kMeta"></div></div>
+      <div class="seg k-seg" role="group" aria-label="Sección de compras" id="kSeg">
+        <button type="button" data-k="lista">Compras</button><button type="button" data-k="imp">Importaciones</button><button type="button" data-k="prov">Proveedores</button><button type="button" data-k="prop">Por pedir <span class="n" id="kPropN">0</span></button>
+      </div>
+      <div id="kPaneL">
+        <div class="k-tools">
+          <div class="filters"><button class="btn primary" type="button" id="kNewL">+ Compra local</button><button class="btn primary" type="button" id="kNewE">+ Compra al exterior</button></div>
+          <div class="search"><input id="kQ" type="search" placeholder="Buscar por número, factura, proveedor o producto" autocomplete="off" aria-label="Buscar compras"></div>
+          <div class="filters"><select id="kFTipo" aria-label="Tipo"><option value="">Locales y del exterior</option><option value="local">Locales</option><option value="ext">Del exterior</option></select><select id="kFProv" aria-label="Proveedor"><option value="">Todos los proveedores</option></select><select id="kFEst" aria-label="Estado"><option value="">Todos los estados</option><option value="registrada">Registradas</option><option value="transito">En tránsito</option><option value="liquidada">Liquidadas</option><option value="anulada">Anuladas</option></select></div>
+        </div>
+        <div class="k-list" id="kRows"><div class="empty">Cargando compras…</div></div>
+      </div>
+      <div id="kPaneI" hidden>
+        <div class="k-tools">
+          <div class="filters"><button class="btn primary" type="button" id="kiNew">+ Nueva importación</button></div>
+          <div class="kpi" id="kiKpi"></div>
+        </div>
+        <div class="k-list" id="kiRows"></div>
+      </div>
+      <div id="kPaneP" hidden>
+        <div class="search" style="margin-bottom:12px"><input id="kpQ" type="search" placeholder="Buscar proveedor por nombre, RUC o país" autocomplete="off" aria-label="Buscar proveedores"><button class="btn primary" type="button" id="kpNew">+ Nuevo proveedor</button></div>
+        <div class="cli-list" id="kpList"></div>
+      </div>
+      <div id="kPaneR" hidden><div class="card soon" id="kPropBody"></div></div>
+    </div>
+
+    <div id="kEd" hidden>
+      <div class="catbar"><h2 id="keT">Nueva compra</h2><div class="meta" id="keMeta" role="status"></div></div>
+      <p class="k-back"><a class="btn sm" href="#compras">← Volver a compras</a></p>
+      <div class="sale k-ed" id="keBox">
+        <div class="grid4">
+          <label class="f">Proveedor <select id="ke_prov"></select></label>
+          <label class="f">N.º de factura <input id="ke_fact" placeholder="ej. 001-001-000123" autocomplete="off"></label>
+          <label class="f">Fecha de la factura <input id="ke_fecha" type="date"></label>
+          <div class="f">Forma de pago<div class="seg" role="group" aria-label="Forma de pago" id="ke_pago"><button type="button" data-p="contado">Contado</button><button type="button" data-p="credito">Crédito</button></div></div>
+        </div>
+        <div class="grid4" id="keMon">
+          <label class="f">Moneda <select id="ke_mon"><option value="USD">USD · dólar</option><option value="CNY">CNY · yuan</option><option value="EUR">EUR · euro</option></select></label>
+          <label class="f" id="ke_tcW">Unidades de la moneda por 1 USD <input id="ke_tc" type="number" inputmode="decimal" step="0.0001" min="0" value="1"></label>
+        </div>
+        <fieldset>
+          <legend>Productos</legend>
+          <div class="search">
+            <input id="keScan" type="search" placeholder="Escanea o busca el producto" autocomplete="off" enterkeyhint="search" aria-label="Buscar producto para la compra">
+            <button class="btn primary icon" id="keCam" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><span>Escanear</span></button>
+          </div>
+          <div class="hits" id="keHits" hidden></div>
+          <div class="filters"><button class="btn sm" type="button" id="keFromProp" hidden></button><span class="hint">¿Un producto que aún no existe? Créalo primero en Productos.</span></div>
+          <div class="k-lines" id="keLines"></div>
+        </fieldset>
+        <fieldset id="keGasF">
+          <legend>Gastos adicionales (opcional)</legend>
+          <div class="k-gas">
+            <label class="f">Flete local <input id="kg_flete" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00"></label>
+            <label class="f">Otro gasto <input id="kg_otro" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00"></label>
+            <label class="f">¿Qué fue el otro gasto? <input id="kg_otroN" placeholder="ej. encomienda" autocomplete="off"></label>
+          </div>
+          <p class="hint">Se reparten entre los productos según su valor y se suman a su costo.</p>
+        </fieldset>
+        <div class="grid4" id="keIvaW"><label class="f">IVA de la factura (%) <input id="ke_iva" type="number" inputmode="decimal" step="0.01" min="0" max="99"></label></div>
+        <label class="f">Nota (opcional) <input id="ke_nota" placeholder="Ej. número de pedido web, observaciones" autocomplete="off"></label>
+        <div class="sale-foot">
+          <div class="k-tot" id="keTot"></div>
+          <div class="motivo" id="keConf" hidden></div>
+          <div class="sale-acts"><button class="btn" type="button" id="keClear">Vaciar</button><button class="btn ok" type="button" id="keReg">Registrar compra</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="kVer" hidden>
+      <div class="catbar"><h2 id="kvT">Compra</h2><div class="meta" id="kvMeta"></div></div>
+      <p class="k-back"><a class="btn sm" href="#compras">← Volver a compras</a></p>
+      <div class="sale k-ed" id="kvBody"></div>
+    </div>
+
+    <div id="kImp" hidden>
+      <div class="catbar"><h2 id="kiT">Importación</h2><div class="meta" id="kiMeta" role="status"></div></div>
+      <p class="k-back"><a class="btn sm" href="#importaciones">← Volver a importaciones</a></p>
+      <ol class="k-steps" id="kiSteps"></ol>
+      <div class="k-ed k-imp" id="kiBody"></div>
+    </div>
+  </section>
+
 
   <section id="viewA" hidden>
     <div class="catbar"><h2>Ajustes</h2></div>
@@ -941,6 +1097,34 @@ label.chk.sm{font-size:.85rem}
     </div>
   </form>
 </dialog>
+<dialog class="dlg" id="provDlg" aria-labelledby="provDlgT">
+  <form id="provForm" autocomplete="off">
+    <h3 id="provDlgT">Nuevo proveedor</h3>
+    <div class="grid2">
+      <label class="f">Nombre o razón social <input id="pv_nombre" required></label>
+      <label class="f">RUC / identificación <input id="pv_ruc"></label>
+      <label class="f">País <input id="pv_pais" placeholder="Ecuador"></label>
+      <label class="f">Persona de contacto <input id="pv_contacto"></label>
+      <label class="f">Teléfono / WhatsApp <input id="pv_tel" type="tel" inputmode="tel"></label>
+      <label class="f">Correo <input id="pv_email" type="email"></label>
+    </div>
+    <label class="f">Sitio web <input id="pv_web" placeholder="ej. brgstore.com"></label>
+    <label class="f">Notas <textarea id="pv_nota" rows="2" placeholder="Ej. condiciones de pago, tiempos de entrega"></textarea></label>
+    <div id="provHistW" hidden>
+      <div class="kpi" id="provKpi"></div>
+      <div class="k-list" id="provHist"></div>
+    </div>
+    <div class="motivo" id="provDelBox" hidden>
+      <p>¿Eliminar este proveedor? Sus compras se conservan con el nombre guardado.</p>
+      <div class="filters"><button class="btn primary" type="button" id="provDelYes">Sí, eliminar</button><button class="btn" type="button" id="provDelNo">Volver</button></div>
+    </div>
+    <div class="acts">
+      <button class="btn del" type="button" id="provDel" hidden>Eliminar</button>
+      <button class="btn" type="button" id="provCancel">Cancelar</button>
+      <button class="btn ok" type="submit" id="provSave">Guardar</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="zoom" aria-label="Foto ampliada"><img id="zoomImg" alt=""><button type="button" class="x" aria-label="Cerrar">✕</button><div class="cap" id="zoomCap"></div></dialog>
 <aside class="sheet" id="sheet" hidden aria-modal="true" role="dialog" aria-labelledby="shName">
   <div class="sh-head">
@@ -1006,6 +1190,7 @@ label.chk.sm{font-size:.85rem}
           <label class="f" data-k="v">PVP con IVA (USD) <input id="i_v" type="number" inputmode="decimal" step="0.01" min="0"></label>
         </div>
         <div class="kpi" id="kpi"></div>
+        <p class="hint" id="kUltH" hidden></p>
       </fieldset>
     </div>
 
@@ -1125,7 +1310,7 @@ label.chk.sm{font-size:.85rem}
 (() => {
 const $ = id => document.getElementById(id);
 const EST = {I:'Inventariado', P:'Por pedir', R:'Por revisar'};
-const MOT = {Conteo:'Nuevo conteo', Ingreso:'Ingreso de mercadería', Venta:'Venta', Ajuste:'Ajuste', Inventario:'Inventario', Alta:'Producto nuevo', Anulacion:'Venta anulada', Importacion:'Importación desde archivo'};
+const MOT = {Conteo:'Nuevo conteo', Ingreso:'Ingreso de mercadería', Venta:'Venta', Ajuste:'Ajuste', Inventario:'Inventario', Alta:'Producto nuevo', Anulacion:'Venta anulada', Importacion:'Importación desde archivo', Compra:'Compra a proveedor', AnulCompra:'Compra anulada', ImpLiq:'Ingreso de importación', AnulImp:'Importación anulada'};
 const NAME_KEYS = ['t','m','mo','me','d2','ma','co','d5'];
 const COMP = [['cat','Categoría'],['m','Marca'],['me','Medida/modelo'],['ma','Material'],['co','Color'],['b','Código de barras'],['k','Costo'],['v','Venta'],['foto','Foto']];
 const PAGE = 150;
@@ -1503,7 +1688,7 @@ function open(code, tab){
   fillDatalists(pref(p.c));
   setEstado(p.e||'R'); setMotivo(null);
   $('qInfo').textContent = p.qAt ? `Último cambio de stock: ${fdate(p.qAt)}${p.qMot?` (${MOT[p.qMot]||p.qMot})`:''}` : 'Sin cambios de stock registrados en la herramienta.';
-  renderPhoto(); updateSheet(); loadHistory(p.c); loadNotas(p.c); renderBrg(p.c);
+  renderPhoto(); updateSheet(); loadHistory(p.c); loadNotas(p.c); renderBrg(p.c); renderKUlt(p);
   $('shWho').textContent = p.ver ? `Verificado el ${new Date(p.verAt).toLocaleDateString('es-EC')}` : 'Pendiente de verificar';
   const ro = !canWrite;
   $('form').querySelectorAll('input,select,textarea,.seg button,.stepper button').forEach(el=>el.disabled=ro);
@@ -1583,7 +1768,7 @@ async function pcAction(act){
       await db.collection('propuesta').doc(c).set({c, q, t:new Date().toISOString(), por: await myId(), autor: me?.name || me?.email || ''});
       toast(`${c} añadido a la propuesta de compra (${q} und)`);
     } else if (act==='del'){ await db.collection('propuesta').doc(c).delete(); toast('Quitado de la propuesta de compra'); }
-    else if (act==='go'){ close(); location.hash = 'compras'; }
+    else if (act==='go'){ close(); location.hash = 'por-pedir'; }
   }catch(err){ toast('No se pudo: '+(err && err.message || '')); }
 }
 
@@ -1649,6 +1834,7 @@ async function vtSave(code, r, cxChanged, f, dr){
 // ----- kardex: ingresos y egresos del producto, agrupados por mes y año -----
 function docOf(m){
   if (m.oc) return `Orden de compra ${m.oc}`;
+  if (m.compra || m.impId) return [m.nombre, m.doc && (m.compra ? `Fact. ${m.doc}` : `Guía ${m.doc}`)].filter(Boolean).join(' · ');
   if (m.venta) return `${m.motivo==='Anulacion' ? 'Venta anulada' : 'Venta'} N.º ${String(m.venta).slice(-6).toUpperCase()}`;
   if (m.inv) return m.nombre || '';
   if (m.imp) return m.nombre ? `Archivo ${m.nombre}` : '';
@@ -1668,7 +1854,7 @@ function loadHistory(code){
 }
 function renderKardex(rows){
   const box = $('hist');
-  const pie = '<p class="hint">Las órdenes de compra aparecerán aquí con su número cuando se active el módulo de Compras. Mientras tanto, al registrar un ingreso puedes anotar el número de la orden o factura.</p>';
+  const pie = '<p class="hint">Las compras e importaciones registradas en Compras aparecen aquí con su número. Para mercadería que llega de un proveedor, mejor regístrala en Compras: así se actualiza también el costo promedio.</p>';
   if (!rows.length){ box.innerHTML = '<span class="hint">Sin movimientos registrados todavía. Aquí aparecerán las ventas, ingresos, ajustes e inventarios de este producto.</span>' + pie; return; }
   rows.sort((a,b)=> String(b.t).localeCompare(String(a.t)));
   let ing = 0, egr = 0; const meses = new Map();
@@ -3553,29 +3739,730 @@ $('ivaForm').addEventListener('submit', async e => {
   catch(err){ toast('Solo el dueño de la tienda puede cambiar el IVA.'); }
 });
 
+// ---------- compras e importaciones ----------
+// Especificación: docs/modulo-compras.md. Colecciones: proveedores, compras, importaciones, adjuntos (+ adjuntos_p con el contenido en trozos).
+// Compra local: se registra una sola vez, sube el stock y recalcula el costo promedio ponderado. No se edita: se anula con motivo y se vuelve a registrar.
+// Compra al exterior: queda en tránsito (no suma stock) hasta que se liquida la importación (envío) en la que llegó.
+// El IVA nunca va al costo: se guarda aparte como crédito tributario.
+let PROVS = [], COMPRAS = [], IMPS = [], ADJS = [], OWN = true, KD = null, IM = null, kBusy = false, kProvSeeded = false;
+const r2 = n => Math.round((Number(n)||0)*100)/100;
+const r4 = n => Math.round((Number(n)||0)*10000)/10000;
+const KEST = {registrada:['kr','Registrada'], transito:['ki','En tránsito'], liquidada:['kr','Liquidada'], anulada:['ka','Anulada']};
+const IEST = {abierta:['kb','Abierta'], transito:['ki','En tránsito'], recibida:['kb','Recibida'], liquidada:['kr','Liquidada'], anulada:['ka','Anulada']};
+const IPASOS = [['abierta','Abierta'],['transito','En tránsito'],['recibida','Recibida'],['liquidada','Liquidada']];
+const ITIPO = {courier:'Courier categoría C', consumo:'Importación a consumo'};
+const VA = {costo:'Va al costo', iva:'Crédito de IVA', aparte:'Aparte (no suma)'};
+const RECL = {pendiente:'Pendiente', repuesto:'Repuesto', nc:'Nota de crédito', rechazado:'Rechazado'};
+const ADJT = {factura:'Factura del proveedor', courier:'Factura del courier', guia:'Guía o BL', aduana:'Pago de aduana o DAI', otro:'Otro documento'};
+const GPRE = {
+  courier: [['Factura del courier (flete, trámites, manejo)','costo'],['Aranceles (pago a la aduana)','costo'],['FODINFA','costo'],['IVA (pago a la aduana)','iva'],['ISD del pago al proveedor (por definir con el contador)','aparte']],
+  consumo: [['Flete internacional','costo'],['Seguro internacional','costo'],['Agente de aduana','costo'],['Bodegaje','costo'],['Transporte interno','costo'],['Aranceles (DAI)','costo'],['FODINFA (DAI)','costo'],['IVA (DAI)','iva'],['ISD del pago al proveedor (por definir con el contador)','aparte']],
+};
+const kid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const nextNum = (list, pre) => { let m = 0; list.forEach(x => { const n = parseInt(String(x.num||'').slice(pre.length),10); if (n > m) m = n; }); return pre + String(m+1).padStart(4,'0'); };
+const byNombre = (a,b) => String(a.nombre||'').localeCompare(String(b.nombre||''),'es');
+const provName = id => (PROVS.find(p=>p.id===id)||{}).nombre || '';
+const dlocal = s => s ? new Date(s+'T12:00:00').toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'}) : '';
+const diasEntre = (a,b) => (a && b) ? Math.round((new Date(b+'T12:00:00') - new Date(a+'T12:00:00'))/864e5) : null;
+const pillK = (map, e) => { const [c,t] = map[e] || ['ka', e||'']; return `<span class="pill ${c}">${esc(t)}</span>`; };
+const segSet = (id, attr, val) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[attr]===val));
+const compraValor = k => k.tipo==='ext' ? (Number(k.subUsd)||0) : (Number(k.subtotal)||0);
+const kUnd = k => (k.items||[]).reduce((s,it)=>s+(Number(it.cant)||0),0);
+function kTransito(c){ let n = 0; COMPRAS.forEach(k => { if (k.tipo==='ext' && k.estado==='transito') (k.items||[]).forEach(it => { if (it.c===c) n += Number(it.cant)||0; }); }); return n; }
+
+// Sube stock y recalcula el costo promedio ponderado. lines: [{c, cant, cf, v?}] → recep [{c,cant,cf,qA,qD,kA,kD}]
+async function kIngresar(lines, mot, docRef, now, uid){
+  const agg = new Map();
+  lines.forEach(l => { if (!(l.cant > 0)) return; const a = agg.get(l.c);
+    if (a){ const t = a.cant + l.cant; a.cf = (a.cf*a.cant + l.cf*l.cant)/t; a.cant = t; if (l.v > 0) a.v = l.v; } else agg.set(l.c, {...l}); });
+  const byCat = {}, recep = [];
+  for (const l of agg.values()){
+    const p = BY.get(l.c); if (!p) continue;
+    const qA = Number(p.q)||0, kA = Number(p.k)||0, base = Math.max(qA, 0), qD = qA + l.cant;
+    const kD = (kA > 0 && base > 0) ? r2((base*kA + l.cant*l.cf)/(base + l.cant)) : r2(l.cf);
+    const patch = {q:qD, k:kD, kUlt:r4(l.cf), kUltAt:now, kUltDoc:docRef, qAt:now, qMot:mot, upd:now};
+    if (uid) patch.por = uid;
+    if (l.v > 0) patch.v = r2(l.v);
+    if (qD > 0 && p.e === 'P') patch.e = 'I';
+    (byCat[pref(l.c)] = byCat[pref(l.c)] || {})[l.c] = patch;
+    const r = {c:l.c, cant:l.cant, cf:r4(l.cf), qA, qD, kA, kD, doc:docRef, uA:p.kUlt ?? null, uAtA:p.kUltAt ?? null, uDocA:p.kUltDoc ?? null}; if (l.v > 0){ r.vA = p.v ?? null; r.vD = r2(l.v); }
+    recep.push(r);
+  }
+  for (const k in byCat) localApply(k, byCat[k]);
+  refresh();
+  for (const k in byCat) await writeItems(k, byCat[k]);
+  return recep;
+}
+// Revierte un ingreso: baja el stock y saca esas unidades del costo promedio
+async function kRevertir(recep, mot, now, uid){
+  const byCat = {}, moves = [];
+  for (const r of recep||[]){
+    const p = BY.get(r.c); if (!p) continue;
+    const q = Number(p.q)||0, k = Number(p.k)||0, qD = q - r.cant;
+    let kD = Number(r.kA)||0;
+    const intacto = q === r.qD && Math.abs(k - (Number(r.kD)||0)) < 0.005;   // sin movimientos desde el ingreso: vuelve exacto
+    if (!intacto && qD > 0 && q > 0 && k > 0){ const x = (q*k - r.cant*r.cf)/qD; if (x > 0) kD = r2(x); }
+    const patch = {q:qD, k:kD, qAt:now, qMot:mot, upd:now}; if (uid) patch.por = uid;
+    if (qD <= 0) patch.e = 'P';
+    if (r.vD != null && Math.abs((Number(p.v)||0) - r.vD) < 0.005 && r.vA != null) patch.v = r.vA;
+    if (r.doc && p.kUltDoc === r.doc){ patch.kUlt = r.uA ?? ''; patch.kUltAt = r.uAtA ?? ''; patch.kUltDoc = r.uDocA ?? ''; }
+    (byCat[pref(r.c)] = byCat[pref(r.c)] || {})[r.c] = patch;
+    moves.push({c:r.c, a:q, d:qD});
+  }
+  for (const k in byCat) localApply(k, byCat[k]);
+  refresh();
+  for (const k in byCat) await writeItems(k, byCat[k]);
+  return moves;
+}
+
+// ----- listas -----
+function kRender(r){
+  $('kNo').hidden = OWN; const ok = OWN;
+  $('kMain').hidden = !ok || !!(r.ed || r.ver || r.imp); $('kEd').hidden = !ok || !r.ed; $('kVer').hidden = !ok || !r.ver; $('kImp').hidden = !ok || !r.imp;
+  if (!ok) return;
+  if (r.ed){ kdOpen(r.ed); return; }
+  if (r.ver){ kvRender(r.ver); return; }
+  if (r.imp){ kiOpen(r.imp); return; }
+  const s = r.k || 'lista';
+  segSet('kSeg','k',s);
+  $('kPaneL').hidden = s!=='lista'; $('kPaneI').hidden = s!=='imp'; $('kPaneP').hidden = s!=='prov'; $('kPaneR').hidden = s!=='prop';
+  $('kPropN').textContent = PROP.size;
+  const act = COMPRAS.filter(k=>k.estado!=='anulada');
+  $('kMeta').textContent = `${int(act.length)} ${act.length===1?'compra':'compras'} · ${int(act.filter(k=>k.estado==='transito').length)} en tránsito`;
+  if (s==='lista') kRenderList(); else if (s==='imp') kiRenderList(); else if (s==='prov') renderProvs(); else renderCompras();
+}
+function kRefresh(){ const r = route(); if (r.view==='K' && !r.ed) kRender(r); else if (r.view==='K' && r.ed && KD) kdFillProv(); }
+function kRenderList(){
+  const fp = $('kFProv'), cur = fp.value;
+  fp.innerHTML = '<option value="">Todos los proveedores</option>' + [...PROVS].sort(byNombre).map(p=>`<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join('');
+  fp.value = PROVS.some(p=>p.id===cur) ? cur : '';
+  const terms = norm($('kQ').value).split(/\s+/).filter(Boolean), t = $('kFTipo').value, pv = fp.value, es = $('kFEst').value;
+  const rows = COMPRAS.filter(k => (!t || k.tipo===t) && (!pv || k.prov?.id===pv) && (!es || k.estado===es)
+    && (!terms.length || (h => terms.every(x=>h.includes(x)))(norm([k.num,k.fact,k.prov?.nombre,k.nota,...(k.items||[]).flatMap(it=>[it.c,it.n])].join(' ')))))
+    .sort((a,b)=>String(b.fecha||b.creado).localeCompare(String(a.fecha||a.creado)) || String(b.num).localeCompare(String(a.num)));
+  $('kNewL').hidden = $('kNewE').hidden = !canWrite || !db;
+  $('kRows').innerHTML = rows.length ? rows.map(kRowHtml).join('') : `<div class="empty">${COMPRAS.length ? 'Ninguna compra coincide con los filtros.' : 'Todavía no hay compras. Registra la primera con “+ Compra local” o “+ Compra al exterior”.'}</div>`;
+}
+function kRowHtml(k){
+  const ext = k.tipo==='ext', imp = k.imp ? IMPS.find(x=>x.id===k.imp) : null;
+  const val = ext ? money(k.subUsd) : money(k.total ?? k.subtotal);
+  return `<a class="k-row${k.estado==='anulada'?' anulada':''}" href="#compra-${esc(k.id)}">
+    <span class="r-main"><span class="r-top"><span class="code">${esc(k.num)}</span>${pillK(KEST,k.estado)}<span class="pill ${ext?'ki':'kr'}" style="background:none;border:1px solid var(--line);color:var(--muted)">${ext?'Exterior':'Local'}</span></span>
+    <span class="name"><b>${esc(k.prov?.nombre||'Sin proveedor')}</b>${k.fact?` · Fact. ${esc(k.fact)}`:''}</span>
+    <span class="sub">${esc(dlocal(k.fecha))} · ${int(kUnd(k))} und · ${int((k.items||[]).length)} productos${imp?` · ${esc(imp.num)}`:''}${k.estado==='anulada'&&k.anul?.motivo?` · anulada: ${esc(k.anul.motivo)}`:''}</span></span>
+    <span class="r-side"><b class="tot">${val}</b><span class="hint">${ext?'FOB':'con IVA'}</span></span></a>`;
+}
+
+// ----- nueva compra (local o del exterior) -----
+const kdKey = t => 'dcr-kd-'+t;
+function kdNew(tipo){ return {tipo, prov:'', fact:'', fecha:hoyStr(), pago:'contado', mon:'USD', tc:1, items:[], flete:'', otro:'', otroN:'', iva: tipo==='local' ? (CFG.iva ?? 15) : 0, nota:''}; }
+function kdLoad(tipo){ try{ const j = JSON.parse(localStorage.getItem(kdKey(tipo))||'null'); if (j && j.tipo===tipo && Array.isArray(j.items)) return j; }catch(_){} return kdNew(tipo); }
+function kdSave(){ if (KD) try{ localStorage.setItem(kdKey(KD.tipo), JSON.stringify(KD)); }catch(_){} }
+function kdCalc(d){
+  const ext = d.tipo==='ext', tc = ext ? (Number(d.tc) || 1) : 1;
+  const lines = d.items.map(it => { const p = BY.get(it.c), cant = Number(it.cant)||0, neto = r4((Number(it.pu)||0) * (1 - (Number(it.dsc)||0)/100));
+    return {...it, p, cant, neto, usd: r4(neto/tc), sub: r2(neto*cant)}; });
+  const subtotal = r2(lines.reduce((s,l)=>s+l.sub,0));
+  const gastos = ext ? 0 : r2((Number(d.flete)||0) + (Number(d.otro)||0));
+  const iva = ext ? 0 : r2(subtotal * (Number(d.iva)||0)/100);
+  const base = lines.reduce((s,l)=>s+l.usd*l.cant,0);
+  lines.forEach(l => { l.cf = ext ? l.usd : r4(l.usd * (base > 0 ? 1 + gastos/base : 1)); });
+  return {lines, subtotal, gastos, iva, total: r2(subtotal + iva), tc, subUsd: r2(base)};
+}
+function kdOpen(tipo){
+  if (!KD || KD.tipo !== tipo) KD = kdLoad(tipo);
+  const ext = tipo==='ext';
+  $('keT').textContent = ext ? 'Nueva compra al exterior' : 'Nueva compra local';
+  $('keMon').hidden = !ext; $('keGasF').hidden = ext; $('keIvaW').hidden = ext;
+  kdFillProv();
+  $('ke_fact').value = KD.fact; $('ke_fecha').value = KD.fecha; $('ke_mon').value = KD.mon; $('ke_tc').value = KD.tc;
+  $('ke_tcW').hidden = KD.mon==='USD';
+  $('kg_flete').value = KD.flete; $('kg_otro').value = KD.otro; $('kg_otroN').value = KD.otroN; $('ke_iva').value = KD.iva; $('ke_nota').value = KD.nota;
+  segSet('ke_pago','p',KD.pago);
+  $('keConf').hidden = true; $('keScan').value = ''; $('keHits').hidden = true;
+  $('keBox').querySelectorAll('input,select,button').forEach(el => el.disabled = !canWrite || !db);
+  kdRender();
+}
+function kdFillProv(){
+  const s = $('ke_prov');
+  s.innerHTML = '<option value="">Elige el proveedor…</option>' + [...PROVS].sort(byNombre).map(p=>`<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join('') + (canWrite ? '<option value="__new">+ Nuevo proveedor…</option>' : '');
+  s.value = KD && PROVS.some(p=>p.id===KD.prov) ? KD.prov : '';
+}
+function kdRender(){
+  const c = kdCalc(KD), ext = KD.tipo==='ext', mon = ext ? KD.mon : 'USD';
+  $('keLines').innerHTML = c.lines.length ? c.lines.map((l,i) => { const p = l.p || {c:l.c};
+    return `<div class="k-line" data-i="${i}" data-c="${esc(l.c)}"${l.p && needXL(l.p)?' data-xl="1"':''}>
+      <span class="thumb">${l.p ? thumbHtml(l.p) : ''}</span>
+      <span class="r-main"><span class="r-top"><span class="code">${esc(l.c)}</span><span class="sys">stock ${int(p.q ?? 0)}${p.k!=null && p.k!==''?` · costo prom. ${money(p.k)}`:''}${p.kUlt?` · último ${money(p.kUlt)}`:''}</span></span><span class="name">${esc(l.p ? displayName(l.p) : '(producto no encontrado)')}</span></span>
+      <div class="k-ctl">
+        <label class="kf">Cantidad<input class="qn" type="number" min="1" step="1" inputmode="numeric" value="${esc(l.cant||'')}" data-f="cant"></label>
+        <label class="kf">${ext?'FOB c/u':'Precio c/u'} (${esc(mon)})<input type="number" min="0" step="0.01" inputmode="decimal" value="${esc(KD.items[i].pu)}" data-f="pu"></label>
+        <label class="kf">Desc. %<input type="number" min="0" max="100" step="0.01" inputmode="decimal" value="${esc(KD.items[i].dsc||'')}" placeholder="0" data-f="dsc"></label>
+        <span class="kf">Subtotal<output data-o="sub"></output></span>
+        <span class="kf">${ext?'FOB c/u en USD':'Costo final c/u'}<output class="fin" data-o="cf"></output></span>
+        <button class="k-x" type="button" data-x="${i}" aria-label="Quitar ${esc(l.c)}">×</button>
+      </div></div>`; }).join('') : '<div class="empty" style="padding:16px">Escanea o busca los productos de la factura.</div>';
+  loadThumbs($('keLines'));
+  kdOut();
+  const nP = [...PROP.keys()].filter(c => BY.get(c) && !KD.items.some(it=>it.c===c)).length;
+  $('keFromProp').hidden = !nP; $('keFromProp').textContent = nP===1 ? 'Agregar el producto por pedir' : `Agregar los ${nP} productos por pedir`;
+}
+function kdOut(){
+  const c = kdCalc(KD), ext = KD.tipo==='ext', mon = ext ? KD.mon : 'USD', m = v => mon==='USD' ? money(v) : `${fmt(v)} ${mon}`;
+  $('keLines').querySelectorAll('.k-line').forEach(row => { const l = c.lines[row.dataset.i]; if (!l) return; row.querySelector('[data-o="sub"]').textContent = m(l.sub); row.querySelector('[data-o="cf"]').textContent = money(l.cf); });
+  const und = c.lines.reduce((s,l)=>s+l.cant,0);
+  $('keTot').innerHTML = !ext
+    ? `<span class="kpi"><span><b>${int(c.lines.length)}</b> productos · <b>${int(und)}</b> und</span><span>Subtotal <b>${money(c.subtotal)}</b></span><span>IVA ${fmt(KD.iva)} % <b>${money(c.iva)}</b></span>${c.gastos?`<span>Gastos al costo <b>${money(c.gastos)}</b></span>`:''}</span><span class="hint">Total de la factura</span><b class="big">${money(c.total)}</b><span class="hint">El IVA se guarda aparte como crédito tributario y no suma al costo.</span>`
+    : `<span class="kpi"><span><b>${int(c.lines.length)}</b> productos · <b>${int(und)}</b> und</span>${mon!=='USD'?`<span>Total <b>${m(c.subtotal)}</b></span>`:''}</span><span class="hint">Valor FOB en USD</span><b class="big">${money(c.subUsd)}</b><span class="hint">Queda en tránsito: suma al stock cuando liquides la importación en la que llega.</span>`;
+  $('keReg').disabled = !c.lines.length || !db || !canWrite || kBusy;
+  $('keClear').disabled = !c.lines.length && !KD.fact && !KD.prov;
+  $('keMeta').textContent = c.lines.length ? 'Borrador guardado en este equipo' : '';
+}
+function kdAdd(c){
+  const p = BY.get(c); if (!p || !KD) return 0;
+  const it = KD.items.find(x=>x.c===c);
+  if (it) it.cant = (Number(it.cant)||0) + 1; else KD.items.push({c, cant:1, pu:'', dsc:''});
+  kdSave(); kdRender();
+  return (it || KD.items[KD.items.length-1]).cant;
+}
+function kdHits(){
+  const q = norm($('keScan').value), terms = q ? q.split(/\s+/) : [], box = $('keHits');
+  if (!terms.length){ box.hidden = true; return; }
+  const hits = ALL.filter(p => { if (p.arch) return false; const h = norm([p.c,p.d,buildName(p),p.m,p.b,p.p,p.sku].join(' ')); return terms.every(t=>h.includes(t)); }).slice(0,30);
+  const inK = c => KD.items.find(x=>x.c===c)?.cant || 0;
+  box.hidden = false;
+  box.innerHTML = hits.length ? hits.map(p=>`<button type="button" data-c="${esc(p.c)}"><span class="r-main"><span class="name">${esc(displayName(p))}${inK(p.c)?`<span class="inc">${inK(p.c)} en la compra</span>`:''}</span><span class="sub"><span class="code">${esc(p.c)}</span> · stock ${int(p.q ?? 0)}${kTransito(p.c)?` · ${int(kTransito(p.c))} en tránsito`:''}</span></span><b>+</b></button>`).join('') : '<div class="hint" style="padding:8px">Sin resultados.</div>';
+}
+function kdScan(v){
+  const p = findByCode(v);
+  if (!p){ toast(`El código ${v} no está registrado. Créalo primero en Productos.`); return {ok:false, text:`${v}: no está registrado`}; }
+  const n = kdAdd(p.c); return {ok:true, text:`${n} × ${displayName(p)}`};
+}
+function kdRead(){
+  if (!KD) return;
+  KD.fact = $('ke_fact').value; KD.fecha = $('ke_fecha').value; KD.mon = $('ke_mon').value; KD.tc = $('ke_tc').value;
+  KD.flete = $('kg_flete').value; KD.otro = $('kg_otro').value; KD.otroN = $('kg_otroN').value; KD.iva = $('ke_iva').value; KD.nota = $('ke_nota').value;
+}
+function kdErrores(){
+  const e = [], c = kdCalc(KD);
+  if (!KD.prov) e.push('Elige el proveedor.');
+  if (!String(KD.fact).trim()) e.push('Escribe el número de factura.');
+  if (!KD.fecha) e.push('Pon la fecha de la factura.');
+  if (!c.lines.length) e.push('Agrega al menos un producto.');
+  const bad = c.lines.filter(l => !(l.cant > 0) || !Number.isInteger(l.cant) || !(Number(l.pu) > 0) || (Number(l.dsc)||0) < 0 || (Number(l.dsc)||0) >= 100);
+  if (bad.length) e.push(`Revisa cantidad, precio o descuento de ${bad.map(b=>b.c).join(', ')}.`);
+  if (c.lines.some(l => !l.p)) e.push('Hay productos que ya no existen en el catálogo: quítalos.');
+  if (KD.tipo==='ext' && !(Number(KD.tc) > 0)) e.push('El tipo de cambio debe ser mayor que 0.');
+  const dup = COMPRAS.find(k => k.estado!=='anulada' && k.prov?.id===KD.prov && norm(k.fact)===norm(KD.fact));
+  if (dup) e.push(`Ya registraste la factura ${KD.fact} de este proveedor (${dup.num}).`);
+  return e;
+}
+function kdConfirm(){
+  kdRead();
+  const e = kdErrores(); if (e.length){ toast(e[0]); return; }
+  const c = kdCalc(KD), und = c.lines.reduce((s,l)=>s+l.cant,0);
+  $('keConf').hidden = false;
+  $('keConf').innerHTML = `<p>${KD.tipo==='local'
+      ? `Se sumarán ${int(und)} unidades a ${int(c.lines.length)} productos y se recalculará su costo promedio. Una compra registrada no se edita: si hay un error, se anula y se vuelve a registrar.`
+      : `La compra queda en tránsito por ${money(c.subUsd)} FOB. Suma al stock cuando liquides la importación en la que llega. Una compra registrada no se edita.`}</p>
+    <div class="filters"><button class="btn ok" type="button" id="keYes">Sí, registrar</button><button class="btn" type="button" id="keNo">Revisar</button></div>`;
+  $('keConf').scrollIntoView({block:'center', behavior:'smooth'});
+}
+async function kdRegistrar(){
+  if (kBusy || !db || !canWrite) return;
+  kdRead(); const e = kdErrores(); if (e.length){ toast(e[0]); return; }
+  kBusy = true; $('keConf').hidden = true; kdOut();
+  const now = new Date().toISOString(), uid = await myId(), c = kdCalc(KD), num = nextNum(COMPRAS, 'C-'), local = KD.tipo==='local';
+  const doc = {num, tipo:KD.tipo, prov:{id:KD.prov, nombre:provName(KD.prov)}, fact:String(KD.fact).trim(), fecha:KD.fecha, pago:KD.pago, mon: local ? 'USD' : KD.mon, tc: c.tc,
+    items: c.lines.map(l => ({c:l.c, n:displayName(l.p), cant:l.cant, pu:Number(l.pu), dsc:Number(l.dsc)||0, neto:l.neto, usd:l.usd, cf:l.cf})),
+    subtotal:c.subtotal, subUsd:c.subUsd, nota:String(KD.nota||'').trim(), estado: local ? 'registrada' : 'transito', imp:null, creado:now, por:uid};
+  if (local) Object.assign(doc, {gastos:{flete:Number(KD.flete)||0, otro:Number(KD.otro)||0, otroN:String(KD.otroN||'').trim()}, gastosTot:c.gastos, ivaPct:Number(KD.iva)||0, iva:c.iva, total:c.total});
+  let id = null;
+  try{
+    id = (await db.collection('compras').add(doc)).id;
+    COMPRAS.push({id, ...doc});
+    if (local){
+      const recep = await kIngresar(c.lines.map(l => ({c:l.c, cant:l.cant, cf:l.cf})), 'Compra', num, now, uid);
+      await db.collection('compras').doc(id).update({recep});
+      const k = COMPRAS.find(x=>x.id===id); if (k) k.recep = recep;
+      if (recep.length) await logMoves('Compra', recep.map(r => ({c:r.c, a:r.qA, d:r.qD})), {compra:id, nombre:`Compra ${num}`, doc:doc.fact});
+    }
+    doc.items.forEach(it => { if (PROP.has(it.c)) db.collection('propuesta').doc(it.c).delete().catch(()=>{}); });
+    try{ localStorage.removeItem(kdKey(KD.tipo)); }catch(_){}
+    KD = null;
+    toast(local ? `Compra ${num} registrada: el stock y el costo ya se actualizaron` : `Compra ${num} registrada en tránsito`);
+    location.hash = 'compra-'+id;
+  }catch(err){ toast((id ? 'La compra se guardó, pero falló al actualizar el stock: ' : 'No se pudo registrar la compra: ') + (err && err.message || '')); }
+  kBusy = false; if (KD) kdOut();
+}
+
+// ----- ver una compra registrada -----
+let kvArm = null;
+function kvRender(id){
+  const k = COMPRAS.find(x=>x.id===id);
+  if (!k){ $('kvT').textContent = 'Compra'; $('kvMeta').textContent = ''; $('kvBody').innerHTML = '<div class="empty">Cargando la compra…</div>'; return; }
+  const ext = k.tipo==='ext', mon = k.mon||'USD', m = v => mon==='USD' ? money(v) : `${fmt(v)} ${mon}`;
+  const imp = k.imp ? IMPS.find(x=>x.id===k.imp) : null, rec = new Map((k.recep||[]).map(r=>[r.c,r]));
+  $('kvT').textContent = `Compra ${k.num}`;
+  $('kvMeta').innerHTML = pillK(KEST, k.estado);
+  const puede = canWrite && db && (k.estado==='registrada' || (k.estado==='transito' && (!imp || imp.estado!=='liquidada')));
+  $('kvBody').innerHTML = `
+    <div class="kpi k-head"><span>${ext?'Compra al exterior':'Compra local'}</span><span>Proveedor <b><button type="button" class="lnk" data-prov="${esc(k.prov?.id||'')}">${esc(k.prov?.nombre||'—')}</button></b></span><span>Factura <b>${esc(k.fact||'—')}</b></span><span>Fecha <b>${esc(dlocal(k.fecha))}</b></span><span>Pago <b>${k.pago==='credito'?'Crédito':'Contado'}</b></span>${ext?`<span>Moneda <b>${esc(mon)}</b>${mon!=='USD'?` · ${fmt(k.tc)} por USD`:''}</span>`:''}</div>
+    ${ext ? `<p class="k-note">${imp ? `Llega en la importación <a href="#imp-${esc(imp.id)}"><b>${esc(imp.num)}</b></a> ${pillK(IEST, imp.estado)}` : (k.estado==='transito' ? `Todavía no está en ninguna importación. ${canWrite?'<button class="btn sm" type="button" id="kvNewImp">Crear importación con esta compra</button>':''}` : '')}</p>` : ''}
+    <div class="k-rec-w"><table class="k-rec"><thead><tr><th>Producto</th><th>Cant.</th><th>${ext?'FOB c/u':'Precio c/u'}</th><th>Desc.</th><th>Subtotal</th><th>${ext?'FOB c/u USD':'Costo final c/u'}</th>${k.recep?'<th>Stock</th><th>Costo prom.</th>':''}</tr></thead><tbody>
+      ${(k.items||[]).map(it => { const r = rec.get(it.c); return `<tr><td><button type="button" class="lnk" data-open="${esc(it.c)}"><span class="code">${esc(it.c)}</span></button><br>${esc(it.n||'')}</td><td>${int(it.cant)}</td><td>${m(it.pu)}</td><td>${it.dsc?fmt(it.dsc)+' %':''}</td><td>${m(r2((it.neto||0)*it.cant))}</td><td><b>${money(it.cf)}</b></td>${k.recep?`<td>${r?`${int(r.qA)} → ${int(r.qD)}`:''}</td><td>${r?`${money(r.kA)} → ${money(r.kD)}`:''}</td>`:''}</tr>`; }).join('')}
+    </tbody></table></div>
+    <div class="k-tot">${ext
+      ? `<span class="kpi"><span><b>${int(kUnd(k))}</b> und</span>${mon!=='USD'?`<span>Total <b>${m(k.subtotal)}</b></span>`:''}</span><span class="hint">Valor FOB en USD</span><b class="big">${money(k.subUsd)}</b>`
+      : `<span class="kpi"><span>Subtotal <b>${money(k.subtotal)}</b></span><span>IVA ${fmt(k.ivaPct)} % <b>${money(k.iva)}</b> (crédito tributario)</span>${k.gastosTot?`<span>Gastos al costo <b>${money(k.gastosTot)}</b>${k.gastos?.otroN?` (flete ${money(k.gastos.flete)}, ${esc(k.gastos.otroN)} ${money(k.gastos.otro)})`:''}</span>`:''}</span><span class="hint">Total de la factura</span><b class="big">${money(k.total)}</b>`}</div>
+    ${k.nota?`<p class="k-note">Nota: ${esc(k.nota)}</p>`:''}
+    <p class="hint">Registrada el ${esc(fdate(k.creado))}${k.estado==='anulada' && k.anul ? ` · <b>Anulada el ${esc(fdate(k.anul.t))}</b>: ${esc(k.anul.motivo||'')}` : ''}</p>
+    ${adjHtml('compra', k.id)}
+    ${puede ? `<div class="motivo" id="kvAnBox" hidden><p>Anular la compra ${esc(k.num)}. ${k.estado==='registrada'?'Se devuelve el stock y se recalcula el costo promedio.':'Sale de su importación.'} Escribe el motivo:</p><input id="kvMot" placeholder="Ej. factura con precio equivocado" autocomplete="off"><div class="filters"><button class="btn primary" type="button" id="kvAnYes">Anular compra</button><button class="btn" type="button" id="kvAnNo">Volver</button></div></div>
+      <div class="sale-acts"><button class="btn del" type="button" id="kvAn">Anular compra</button></div>` : ''}`;
+}
+async function kAnularCompra(k, motivo){
+  const now = new Date().toISOString(), uid = await myId();
+  if (k.estado==='registrada'){
+    const moves = await kRevertir(k.recep, 'AnulCompra', now, uid);
+    if (moves.length) await logMoves('AnulCompra', moves, {compra:k.id, nombre:`Compra ${k.num} anulada`, doc:k.fact});
+  }
+  const im = k.imp ? IMPS.find(x=>x.id===k.imp) : null;
+  if (im && im.estado!=='liquidada'){ const compras = (im.compras||[]).filter(x=>x!==k.id); await db.collection('importaciones').doc(im.id).update({compras}); im.compras = compras; }
+  const anul = {t:now, por:uid, motivo};
+  await db.collection('compras').doc(k.id).update({estado:'anulada', anul, imp:null});
+  Object.assign(k, {estado:'anulada', anul, imp:null});
+}
+
+// ----- importaciones (expediente por envío) -----
+function kiRenderList(){
+  $('kiNew').hidden = !canWrite || !db;
+  const liq = IMPS.filter(i=>i.estado==='liquidada' && i.liq);
+  const prom = t => { const l = liq.filter(i=>i.tipo===t); if (!l.length) return null; const f = l.reduce((s,i)=>s+(i.liq.total||0),0)/Math.max(1e-9,l.reduce((s,i)=>s+(i.liq.fobBuena||0),0)); return `${ITIPO[t]}: factor <b>${fmt(f)}</b> en ${l.length} ${l.length===1?'envío':'envíos'}`; };
+  $('kiKpi').innerHTML = ['courier','consumo'].map(prom).filter(Boolean).map(s=>`<span>${s}</span>`).join('') || '<span>El factor de importación (costo total ÷ FOB) aparece aquí cuando liquides el primer envío.</span>';
+  const rows = [...IMPS].sort((a,b)=>String(b.creado).localeCompare(String(a.creado)));
+  $('kiRows').innerHTML = rows.length ? rows.map(i => {
+    const ks = (i.compras||[]).map(id=>COMPRAS.find(k=>k.id===id)).filter(Boolean), fob = ks.reduce((s,k)=>s+(Number(k.subUsd)||0),0);
+    const provs = [...new Set(ks.map(k=>k.prov?.nombre).filter(Boolean))].join(', ');
+    return `<a class="k-row${i.estado==='anulada'?' anulada':''}" href="#imp-${esc(i.id)}"><span class="r-main"><span class="r-top"><span class="code">${esc(i.num)}</span>${pillK(IEST,i.estado)}<span class="hint">${esc(ITIPO[i.tipo]||'')}</span></span>
+      <span class="name">${i.guia?`Guía ${esc(i.guia)} · `:''}${int(ks.length)} ${ks.length===1?'compra':'compras'}${provs?` · ${esc(provs)}`:''}</span>
+      <span class="sub">${i.fEnvio?`Envío ${esc(dlocal(i.fEnvio))}`:''}${i.fLlegada?` · llegada ${esc(dlocal(i.fLlegada))}`:''}${i.liq?` · factor ${fmt(i.liq.factor)}`:''}</span></span>
+      <span class="r-side"><b class="tot">${money(i.liq ? i.liq.total : fob)}</b><span class="hint">${i.liq?'costo total':'FOB'}</span></span></a>`; }).join('')
+    : '<div class="empty">Todavía no hay importaciones. Registra tus compras al exterior y luego crea la importación del envío en el que llegan.</div>';
+}
+async function kiCrear(compraIds){
+  if (!db || !canWrite) return;
+  const now = new Date().toISOString(), tipo = 'courier';
+  const doc = {num: nextNum(IMPS,'IMP-'), tipo, estado:'abierta', guia:'', dai:'', fEnvio:'', fLlegada:'', nota:'', compras: compraIds||[], rec:{}, recMot:{}, reclamos:[], pvp:{},
+    gastos: GPRE[tipo].map(([concepto, va]) => ({id:kid(), concepto, doc:'', v:'', va})), creado:now, por: await myId()};
+  try{
+    const id = (await db.collection('importaciones').add(doc)).id;
+    IMPS.push({id, ...doc});
+    for (const cid of doc.compras){ await db.collection('compras').doc(cid).update({imp:id}); const k = COMPRAS.find(x=>x.id===cid); if (k) k.imp = id; }
+    location.hash = 'imp-'+id;
+  }catch(err){ toast('No se pudo crear la importación: '+(err.message||'')); }
+}
+let kiT = null, kiPend = false;
+function kiOpen(id){
+  const src = IMPS.find(x=>x.id===id);
+  if (!src){ IM = null; $('kiT').textContent = 'Importación'; $('kiBody').innerHTML = '<div class="empty">Cargando la importación…</div>'; $('kiSteps').innerHTML = ''; return; }
+  if (!IM || IM.id !== id || !kiPend) IM = JSON.parse(JSON.stringify(src));
+  kiRender();
+}
+function kiSaveSoon(){ kiPend = true; $('kiMeta').textContent = 'Guardando…'; clearTimeout(kiT); kiT = setTimeout(kiSaveNow, 700); }
+async function kiSaveNow(){
+  clearTimeout(kiT); if (!IM || !db || !kiPend) return;
+  IM.upd = new Date().toISOString(); const {id, ...doc} = IM;
+  try{ await db.collection('importaciones').doc(id).set(doc); kiPend = false; const i = IMPS.findIndex(x=>x.id===id); if (i>=0) IMPS[i] = JSON.parse(JSON.stringify(IM)); $('kiMeta').textContent = 'Guardado'; }
+  catch(err){ $('kiMeta').textContent = 'No se pudo guardar'; toast('No se pudo guardar la importación: '+(err.message||'')); }
+}
+const kiEditable = () => IM && canWrite && db && IM.estado!=='liquidada' && IM.estado!=='anulada';
+function kiLines(im){
+  const out = [];
+  for (const cid of im.compras||[]){
+    const k = COMPRAS.find(x=>x.id===cid); if (!k || k.estado==='anulada') continue;
+    (k.items||[]).forEach(it => { const key = cid+'|'+it.c, cant = Number(it.cant)||0, rv = im.rec?.[key];
+      const buena = Math.min(cant, Math.max(0, rv==null || rv==='' ? cant : Math.round(Number(rv)||0)));
+      out.push({key, compra:k, c:it.c, n:it.n, cant, fob:Number(it.usd)||0, buena}); });
+  }
+  return out;
+}
+function kiCalc(im){
+  const L = kiLines(im), by = new Map(L.map(l=>[l.key,l]));
+  const fobTot = L.reduce((s,l)=>s+l.fob*l.cant,0), fobBuena = L.reduce((s,l)=>s+l.fob*l.buena,0);
+  const perd = (im.reclamos||[]).filter(r=>r.estado==='rechazado').reduce((s,r)=>s+(by.get(r.key)?.fob||0)*(Number(r.cant)||0),0);
+  const sum = va => (im.gastos||[]).filter(g=>g.va===va).reduce((s,g)=>s+(Number(g.v)||0),0);
+  const G = sum('costo'), ivaC = sum('iva'), aparte = sum('aparte');
+  const total = fobBuena + G + perd, factor = fobBuena > 0 ? total/fobBuena : 0;
+  const mg = Math.min(95, Math.max(0, Number(CFG.margen ?? 30))), iva = Number(CFG.iva ?? 15);
+  L.forEach(l => { l.cf = r4(l.fob*factor); l.sug = r2(l.cf/(1-mg/100)*(1+iva/100)); });
+  return {L, fobTot:r2(fobTot), fobBuena:r2(fobBuena), perd:r2(perd), G:r2(G), ivaC:r2(ivaC), aparte:r2(aparte), total:r2(total), factor:r4(factor), mg, iva};
+}
+function kiSyncReclamos(){
+  // un reclamo pendiente por cada línea que llegó incompleta o dañada; los ya resueltos no se tocan
+  const L = kiLines(IM), keep = [];
+  for (const r of IM.reclamos||[]){ const l = L.find(x=>x.key===r.key); const dif = l ? l.cant - l.buena : 0;
+    if (r.estado!=='pendiente'){ keep.push(r); continue; }
+    if (dif > 0){ r.cant = dif - (IM.reclamos||[]).filter(x=>x!==r && x.key===r.key && x.estado!=='pendiente').reduce((s,x)=>s+(Number(x.cant)||0),0); r.motivo = IM.recMot?.[r.key] || r.motivo || 'faltante'; if (r.cant > 0) keep.push(r); } }
+  for (const l of L){ const dif = l.cant - l.buena; const cubierto = keep.filter(r=>r.key===l.key).reduce((s,r)=>s+(Number(r.cant)||0),0);
+    if (dif > cubierto) keep.push({id:kid(), key:l.key, compra:l.compra.id, num:l.compra.num, prov:l.compra.prov?.nombre||'', c:l.c, n:l.n, cant:dif-cubierto, motivo:IM.recMot?.[l.key]||'faltante', estado:'pendiente', nota:'', t:new Date().toISOString()}); }
+  IM.reclamos = keep;
+}
+function kiRender(){
+  const im = IM, ed = kiEditable(), c = kiCalc(im), st = im.estado;
+  $('kiT').textContent = `Importación ${im.num}`;
+  if (!kiPend) $('kiMeta').innerHTML = pillK(IEST, st);
+  const idx = IPASOS.findIndex(p=>p[0]===st);
+  $('kiSteps').innerHTML = st==='anulada' ? `<li class="on">Anulada${im.anul?` el ${esc(fdate(im.anul.t))}: ${esc(im.anul.motivo||'')}`:''}</li>` : IPASOS.map(([k,t],i)=>`<li class="${i<idx?'done':i===idx?'on':''}">${esc(t)}</li>`).join('');
+  const ks = (im.compras||[]).map(id=>COMPRAS.find(k=>k.id===id)).filter(Boolean);
+  const libres = COMPRAS.filter(k => k.tipo==='ext' && k.estado==='transito' && !k.imp);
+  const fCompra = ks.map(k=>k.fecha).filter(Boolean).sort()[0] || '';
+  const dias = diasEntre(fCompra, im.fLlegada), diasEnv = diasEntre(im.fEnvio, im.fLlegada);
+  const dis = ed ? '' : ' disabled';
+  const recOk = ['transito','recibida'].includes(st) && canWrite && db;
+  const sec = [];
+  sec.push(`<fieldset><legend>Envío</legend>
+    <div class="f">Tipo de importación<div class="seg" role="group" aria-label="Tipo de importación" id="ki_tipo">${Object.entries(ITIPO).map(([k,t])=>`<button type="button" data-t="${k}" aria-pressed="${im.tipo===k}"${dis}>${esc(t)}</button>`).join('')}</div></div>
+    <div class="grid4">
+      <label class="f">${im.tipo==='consumo'?'N.º de BL o guía aérea':'N.º de guía'} <input data-ki="guia" value="${esc(im.guia)}" autocomplete="off"${dis}></label>
+      <label class="f">${im.tipo==='consumo'?'N.º de DAI':'N.º de declaración (si hay)'} <input data-ki="dai" value="${esc(im.dai)}" autocomplete="off"${dis}></label>
+      <label class="f">Fecha de envío <input type="date" data-ki="fEnvio" value="${esc(im.fEnvio)}"${dis}></label>
+      <label class="f">Fecha de llegada <input type="date" data-ki="fLlegada" value="${esc(im.fLlegada)}"${dis}></label>
+    </div>
+    <p class="hint">${fCompra?`Primera compra: ${esc(dlocal(fCompra))}. `:''}${dias!=null?`De la compra a la llegada: <b>${dias} días</b>. `:''}${diasEnv!=null?`Del envío a la llegada: <b>${diasEnv} días</b>.`:''}${im.tipo==='consumo'?' El número de DAI se reporta en el ATS del SRI.':''}</p>
+    <label class="f">Nota <input data-ki="nota" value="${esc(im.nota)}" autocomplete="off"${dis}></label>
+  </fieldset>`);
+  sec.push(`<fieldset><legend>Compras en este envío</legend>
+    ${ks.length ? `<div class="k-list">${ks.map(k=>`<div class="k-mini"><a href="#compra-${esc(k.id)}"><span class="code">${esc(k.num)}</span> · <b>${esc(k.prov?.nombre||'')}</b> · Fact. ${esc(k.fact||'')} · ${int(kUnd(k))} und</a><span>${money(k.subUsd)} FOB</span>${ed && ['abierta','transito'].includes(st)?`<button class="btn sm" type="button" data-kq="${esc(k.id)}">Quitar</button>`:''}</div>`).join('')}</div>
+      <div class="kpi"><span>FOB total <b>${money(c.fobTot)}</b></span><span><b>${int(c.L.reduce((s,l)=>s+l.cant,0))}</b> und</span></div>` : '<p class="hint">Agrega las compras al exterior que vienen en este envío.</p>'}
+    ${ed && ['abierta','transito'].includes(st) ? (libres.length ? `<p class="hint" style="margin:0">Compras en tránsito sin importación:</p><div class="k-list">${libres.map(k=>`<div class="k-mini"><span><span class="code">${esc(k.num)}</span> · <b>${esc(k.prov?.nombre||'')}</b> · Fact. ${esc(k.fact||'')} · ${esc(dlocal(k.fecha))}</span><span>${money(k.subUsd)} FOB</span><button class="btn sm" type="button" data-ka="${esc(k.id)}">Agregar</button></div>`).join('')}</div>` : '<p class="hint">No hay más compras en tránsito. <a href="#compra-exterior">+ Compra al exterior</a></p>') : ''}
+    ${st==='abierta' && ed ? `<div class="sale-acts"><button class="btn primary" type="button" id="kiToT"${ks.length?'':' disabled'}>Marcar en tránsito</button></div>` : ''}
+  </fieldset>`);
+  if (st!=='abierta'){
+    const L = c.L;
+    sec.push(`<fieldset><legend>Recepción</legend>
+      <p class="hint">Registra cuántas unidades llegaron en buen estado. Lo que falte o llegue dañado abre un reclamo de garantía con el proveedor.</p>
+      <div class="k-rec-w"><table class="k-rec"><thead><tr><th>Producto</th><th>Compra</th><th>Comprado</th><th>Llegó bien</th><th>Diferencia</th></tr></thead><tbody>
+      ${L.map(l => { const dif = l.cant - l.buena; return `<tr><td><span class="code">${esc(l.c)}</span><br>${esc(l.n||'')}</td><td>${esc(l.compra.num)}</td><td>${int(l.cant)}</td>
+        <td><input class="k-num" type="number" min="0" max="${l.cant}" step="1" inputmode="numeric" value="${l.buena}" data-rk="${esc(l.key)}" aria-label="Unidades en buen estado de ${esc(l.c)}"${recOk?'':' disabled'}></td>
+        <td>${dif>0?`<select data-rm="${esc(l.key)}" aria-label="Motivo"${recOk?'':' disabled'}><option value="faltante"${(im.recMot?.[l.key]||'faltante')==='faltante'?' selected':''}>Faltan ${dif}</option><option value="danado"${im.recMot?.[l.key]==='danado'?' selected':''}>${dif} dañado${dif>1?'s':''}</option></select>`:'—'}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      ${st==='transito' && recOk ? `<div class="sale-acts"><button class="btn primary" type="button" id="kiToR">Registrar recepción</button></div>` : ''}
+    </fieldset>`);
+  }
+  if ((im.reclamos||[]).length){
+    const rw = canWrite && db && st!=='anulada';
+    sec.push(`<fieldset><legend>Reclamos de garantía</legend>
+      <div class="k-list">${im.reclamos.map(r=>`<div class="k-recl"><span><span class="code">${esc(r.c)}</span> ${esc(r.n||'')}<br><span class="hint">${int(r.cant)} ${r.motivo==='danado'?'dañado(s)':'faltante(s)'} · ${esc(r.prov)} · ${esc(r.num)}</span></span>
+        <select data-re="${esc(r.id)}" aria-label="Estado del reclamo"${rw?'':' disabled'}>${Object.entries(RECL).map(([k,t])=>`<option value="${k}"${r.estado===k?' selected':''}>${esc(t)}</option>`).join('')}</select>
+        <input data-rn="${esc(r.id)}" value="${esc(r.nota)}" placeholder="Nota (n.º de nota de crédito, envío del repuesto…)" aria-label="Nota del reclamo"${rw?'':' disabled'}></div>`).join('')}</div>
+      <p class="hint">Si un reclamo se rechaza antes de liquidar, esa pérdida se carga al costo de la importación.${st==='liquidada'?' Esta importación ya está liquidada: cambiar el estado ahora no cambia los costos.':''}</p>
+    </fieldset>`);
+  }
+  sec.push(`<fieldset><legend>Gastos de la importación</legend>
+    <p class="hint">Un renglón por documento y cada impuesto por separado. Los que van al costo se reparten entre los productos según su valor FOB.</p>
+    <div class="k-list">${(im.gastos||[]).map(g=>`<div class="k-gasto" data-g="${esc(g.id)}">
+      <label class="kf">Concepto<input data-gf="concepto" value="${esc(g.concepto)}"${dis}></label>
+      <label class="kf">N.º de documento<input data-gf="doc" value="${esc(g.doc)}" placeholder="Factura, DAI…"${dis}></label>
+      <label class="kf">Valor USD<input data-gf="v" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(g.v)}" placeholder="0,00"${dis}></label>
+      <label class="kf">Destino<select data-gf="va"${dis}>${Object.entries(VA).map(([k,t])=>`<option value="${k}"${g.va===k?' selected':''}>${esc(t)}</option>`).join('')}</select></label>
+      ${ed?`<button class="k-x" type="button" data-gx="${esc(g.id)}" aria-label="Quitar gasto">×</button>`:''}</div>`).join('')}</div>
+    ${ed?'<div class="filters"><button class="btn sm" type="button" id="kiGAdd">+ Agregar gasto</button></div>':''}
+    <div class="kpi"><span>Al costo <b>${money(c.G)}</b></span><span>Crédito de IVA <b>${money(c.ivaC)}</b></span><span>Aparte <b>${money(c.aparte)}</b></span></div>
+  </fieldset>`);
+  if (st==='recibida' || st==='liquidada' || (st==='anulada' && im.liq)){
+    const liq = st==='recibida' ? null : im.liq;
+    const rows = liq ? liq.items : c.L, f = liq ? liq.factor : c.factor;
+    const pend = (im.reclamos||[]).filter(r=>r.estado==='pendiente').length;
+    sec.push(`<fieldset><legend>Liquidación</legend>
+      <div class="kpi"><span>FOB recibido <b>${money(liq?liq.fobBuena:c.fobBuena)}</b></span><span>Gastos al costo <b>${money(liq?liq.G:c.G)}</b></span>${(liq?liq.perd:c.perd)?`<span>Pérdida por reclamos rechazados <b>${money(liq?liq.perd:c.perd)}</b></span>`:''}<span>Costo total <b>${money(liq?liq.total:c.total)}</b></span><span>Factor de importación <b class="k-factor">${fmt(f)}</b></span></div>
+      ${st==='recibida' ? `<div class="grid4"><label class="f">Margen para el precio sugerido (%) <input id="kiMg" type="number" min="0" max="95" step="0.5" inputmode="decimal" value="${esc(c.mg)}"${canWrite?'':' disabled'}></label></div><p class="hint">Precio sugerido = costo ÷ (1 − margen), más IVA ${fmt(c.iva)} %. Es solo una referencia: escribe el nuevo PVP solo donde quieras cambiarlo.</p>` : ''}
+      <div class="k-rec-w"><table class="k-rec"><thead><tr><th>Producto</th><th>Entra</th><th>FOB c/u</th><th>Costo final c/u</th>${st==='recibida'?'<th>Sugerido con IVA</th><th>PVP actual</th><th>Nuevo PVP</th>':'<th>Stock</th><th>Costo prom.</th><th>PVP</th>'}</tr></thead><tbody>
+      ${st==='recibida' ? rows.map(l => { const p = BY.get(l.c) || {}; return `<tr><td><span class="code">${esc(l.c)}</span><br>${esc(l.n||'')}</td><td>${int(l.buena)}</td><td>${money(l.fob)}</td><td><b>${money(l.cf)}</b></td><td>${money(l.sug)} <button class="btn sm" type="button" data-sug="${esc(l.c)}" data-v="${l.sug}"${canWrite?'':' disabled'}>Usar</button></td><td>${p.v!=null&&p.v!==''?money(p.v):'—'}</td><td><input class="k-num" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(im.pvp?.[l.c]??'')}" data-pv="${esc(l.c)}" aria-label="Nuevo PVP de ${esc(l.c)}"${canWrite?'':' disabled'}></td></tr>`; }).join('')
+        : (liq.recep||[]).map(r => { const l = rows.find(x=>x.c===r.c) || {}; return `<tr><td><span class="code">${esc(r.c)}</span><br>${esc(l.n||'')}</td><td>${int(r.cant)}</td><td>${money(l.fob)}</td><td><b>${money(r.cf)}</b></td><td>${int(r.qA)} → ${int(r.qD)}</td><td>${money(r.kA)} → ${money(r.kD)}</td><td>${r.vD!=null?`${r.vA!=null?money(r.vA):'—'} → ${money(r.vD)}`:''}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      ${st==='recibida' && canWrite && db ? `${pend?`<p class="warnl">Hay ${pend} ${pend===1?'reclamo pendiente':'reclamos pendientes'}: no se cargan al costo. Si después se rechazan, la pérdida ya no entra en esta liquidación.</p>`:''}
+        <div class="motivo" id="kiLiqBox" hidden><p>Se sumarán ${int(c.L.reduce((s,l)=>s+l.buena,0))} unidades al stock con su costo final y se recalculará el costo promedio. La importación queda liquidada.</p><div class="filters"><button class="btn ok" type="button" id="kiLiqYes">Sí, liquidar</button><button class="btn" type="button" id="kiLiqNo">Revisar</button></div></div>
+        <div class="sale-acts"><button class="btn ok" type="button" id="kiLiq"${c.fobBuena>0?'':' disabled'}>Liquidar e ingresar a bodega</button></div>` : ''}
+      ${liq ? `<p class="hint">Liquidada el ${esc(fdate(liq.t))} con margen de referencia ${fmt(liq.mg)} %.</p>` : ''}
+    </fieldset>`);
+  }
+  sec.push(adjHtml('imp', im.id));
+  if (canWrite && db && st!=='anulada'){
+    sec.push(st==='liquidada'
+      ? `<div class="motivo" id="kiAnBox" hidden><p>Anular la liquidación: se devuelve el stock, se recalcula el costo promedio y las compras vuelven a quedar en tránsito para otra importación. Escribe el motivo:</p><input id="kiMot" placeholder="Ej. gasto mal registrado" autocomplete="off"><div class="filters"><button class="btn primary" type="button" id="kiAnYes">Anular importación</button><button class="btn" type="button" id="kiAnNo">Volver</button></div></div><div class="sale-acts"><button class="btn del" type="button" id="kiAn">Anular importación</button></div>`
+      : `<div class="motivo" id="kiDelBox" hidden><p>¿Eliminar este expediente? Sus compras vuelven a quedar en tránsito sin importación.</p><div class="filters"><button class="btn primary" type="button" id="kiDelYes">Sí, eliminar</button><button class="btn" type="button" id="kiDelNo">Volver</button></div></div><div class="sale-acts"><button class="btn del" type="button" id="kiDel">Eliminar expediente</button></div>`);
+  }
+  $('kiBody').innerHTML = sec.join('');
+}
+async function kiCompraImp(cid, impId){ await db.collection('compras').doc(cid).update({imp:impId}); const k = COMPRAS.find(x=>x.id===cid); if (k) k.imp = impId; }
+async function kiLiquidar(){
+  if (kBusy || !IM || IM.estado!=='recibida') return;
+  kBusy = true;
+  try{
+    await kiSaveNow();
+    const im = IM, c = kiCalc(im), now = new Date().toISOString(), uid = await myId();
+    const pvp = im.pvp || {};
+    const lines = c.L.filter(l=>l.buena>0).map(l => ({c:l.c, cant:l.buena, cf:l.cf, v: Number(pvp[l.c]) > 0 ? Number(pvp[l.c]) : 0}));
+    const recep = await kIngresar(lines, 'ImpLiq', im.num, now, uid);
+    if (recep.length) await logMoves('ImpLiq', recep.map(r=>({c:r.c, a:r.qA, d:r.qD})), {impId:im.id, nombre:`Importación ${im.num}`, doc:im.guia || im.dai || ''});
+    im.liq = {t:now, por:uid, factor:c.factor, fobTot:c.fobTot, fobBuena:c.fobBuena, G:c.G, perd:c.perd, ivaC:c.ivaC, aparte:c.aparte, total:c.total, mg:c.mg, iva:c.iva,
+      items: c.L.map(l=>({key:l.key, c:l.c, n:l.n, compra:l.compra.id, cant:l.cant, buena:l.buena, fob:l.fob, cf:l.cf})), recep};
+    im.estado = 'liquidada'; kiPend = true; await kiSaveNow();
+    for (const cid of im.compras||[]){ const k = COMPRAS.find(x=>x.id===cid); if (k && k.estado==='transito'){ await db.collection('compras').doc(cid).update({estado:'liquidada'}); k.estado = 'liquidada'; } }
+    toast(`Importación ${im.num} liquidada: factor ${fmt(c.factor)}`);
+  }catch(err){ toast('No se pudo liquidar: '+(err && err.message || '')); }
+  kBusy = false; if (IM) kiRender();
+}
+async function kiAnular(motivo){
+  if (kBusy || !IM || IM.estado!=='liquidada') return;
+  kBusy = true;
+  try{
+    const im = IM, now = new Date().toISOString(), uid = await myId();
+    const moves = await kRevertir(im.liq?.recep, 'AnulImp', now, uid);
+    if (moves.length) await logMoves('AnulImp', moves, {impId:im.id, nombre:`Importación ${im.num} anulada`, doc:im.guia||''});
+    for (const cid of im.compras||[]){ const k = COMPRAS.find(x=>x.id===cid); if (k && k.estado!=='anulada'){ await db.collection('compras').doc(cid).update({estado:'transito', imp:null}); Object.assign(k, {estado:'transito', imp:null}); } }
+    im.estado = 'anulada'; im.anul = {t:now, por:uid, motivo}; kiPend = true; await kiSaveNow();
+    toast('Importación anulada: el stock y el costo volvieron a como estaban');
+  }catch(err){ toast('No se pudo anular: '+(err && err.message || '')); }
+  kBusy = false; if (IM) kiRender();
+}
+
+// ----- documentos adjuntos (PDF o fotos), guardados en trozos dentro de la base -----
+const ADJ_MAX = 5*1024*1024, ADJ_PARTE = 700000;
+function adjHtml(tipo, id){
+  const list = ADJS.filter(a => a[tipo]===id && a.ok).sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+  return `<fieldset class="k-adj" data-adj="${tipo}" data-id="${esc(id)}"><legend>Documentos adjuntos</legend>
+    ${list.length ? `<div class="k-list">${list.map(a=>`<div class="k-mini"><button type="button" class="lnk" data-adl="${esc(a.id)}">📄 ${esc(a.n)}</button><span class="hint">${esc(ADJT[a.tipo]||'')} · ${fmt(a.size/1048576)} MB</span>${canWrite?`<button class="btn sm" type="button" data-adx="${esc(a.id)}">Quitar</button>`:''}</div>`).join('')}</div>` : '<p class="hint">Sin documentos todavía.</p>'}
+    ${canWrite && db ? `<div class="filters"><select data-adt aria-label="Tipo de documento">${Object.entries(ADJT).map(([k,t])=>`<option value="${k}"${(tipo==='compra'?'factura':'courier')===k?' selected':''}>${esc(t)}</option>`).join('')}</select><label class="btn sm filebtn"><span>Adjuntar PDF o foto</span><input type="file" accept="application/pdf,image/*" data-adf></label><span class="hint">Hasta 5 MB.</span></div>` : ''}
+  </fieldset>`;
+}
+const fileB64 = f => new Promise((ok,ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]||''); r.onerror = ko; r.readAsDataURL(f); });
+async function adjSubir(file, tipoDoc, ref){
+  if (!file || !db) return;
+  if (file.size > ADJ_MAX){ toast('El archivo pasa de 5 MB. Comprímelo o escanéalo con menos resolución.'); return; }
+  toast(`Subiendo ${file.name}…`);
+  try{
+    const b64 = await fileB64(file), partes = Math.max(1, Math.ceil(b64.length/ADJ_PARTE));
+    const meta = {n:file.name, mime:file.type||'application/pdf', size:file.size, tipo:tipoDoc, partes, ok:false, t:new Date().toISOString(), por: await myId(), ...ref};
+    const id = (await db.collection('adjuntos').add(meta)).id;
+    for (let i=0; i<partes; i++) await db.collection('adjuntos_p').doc(`${id}_${i}`).set({d: b64.slice(i*ADJ_PARTE, (i+1)*ADJ_PARTE)});
+    await db.collection('adjuntos').doc(id).update({ok:true});
+    const a = ADJS.find(x=>x.id===id); if (a) a.ok = true; else ADJS.push({id, ...meta, ok:true});
+    toast('Documento adjuntado'); kRefreshDetail();
+  }catch(err){ toast('No se pudo adjuntar: '+(err && err.message || '')); }
+}
+async function adjBajar(id){
+  const a = ADJS.find(x=>x.id===id); if (!a || !db) return;
+  try{
+    let b64 = ''; for (let i=0; i<a.partes; i++){ const s = await db.collection('adjuntos_p').doc(`${id}_${i}`).get(); b64 += s.exists ? (s.data().d||'') : ''; }
+    const bin = atob(b64), u = new Uint8Array(bin.length); for (let i=0; i<bin.length; i++) u[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([u], {type:a.mime}));
+    const el = document.createElement('a'); el.href = url; el.download = a.n; document.body.appendChild(el); el.click(); el.remove(); setTimeout(()=>URL.revokeObjectURL(url), 8000);
+  }catch(err){ toast('No se pudo abrir el documento: '+(err && err.message || '')); }
+}
+async function adjQuitar(id){
+  const a = ADJS.find(x=>x.id===id); if (!a || !db) return;
+  try{ for (let i=0; i<a.partes; i++) await db.collection('adjuntos_p').doc(`${id}_${i}`).delete(); await db.collection('adjuntos').doc(id).delete(); ADJS = ADJS.filter(x=>x.id!==id); kRefreshDetail(); toast('Documento quitado'); }
+  catch(err){ toast('No se pudo quitar: '+(err && err.message || '')); }
+}
+function kRefreshDetail(){ const r = route(); if (r.ver) kvRender(r.ver); else if (r.imp && IM) kiRender(); }
+
+// ----- proveedores -----
+let provEdit = null, provAfter = null;
+function renderProvs(){
+  const terms = norm($('kpQ').value).split(/\s+/).filter(Boolean);
+  const rows = PROVS.filter(p => !terms.length || (h => terms.every(t=>h.includes(t)))(norm([p.nombre,p.ruc,p.pais,p.contacto,p.web].join(' ')))).sort(byNombre);
+  $('kpNew').hidden = !canWrite || !db;
+  $('kpList').innerHTML = rows.length ? rows.map(p => { const ks = COMPRAS.filter(k=>k.prov?.id===p.id && k.estado!=='anulada');
+    return `<div class="card cli-card" role="button" tabindex="0" data-prov="${esc(p.id)}"><h4>${esc(p.nombre)}</h4>
+      <span class="sub">${esc([p.pais, p.ruc&&('RUC '+p.ruc), p.contacto, p.tel].filter(Boolean).join(' · ')||'Sin datos de contacto')}</span>
+      <span class="hint">${ks.length?`${int(ks.length)} ${ks.length===1?'compra':'compras'} · ${money(ks.reduce((s,k)=>s+compraValor(k),0))}`:'Sin compras registradas'}</span></div>`; }).join('')
+    : `<div class="empty">${PROVS.length?'Ningún proveedor coincide con la búsqueda.':'Todavía no hay proveedores.'}</div>`;
+}
+function openProv(id, nombre, after){
+  const p = id ? PROVS.find(x=>x.id===id) : null;
+  provEdit = p ? p.id : null; provAfter = after || null;
+  $('provDlgT').textContent = p ? 'Proveedor' : 'Nuevo proveedor';
+  $('pv_nombre').value = p ? (p.nombre||'') : (nombre||'');
+  ['ruc','pais','contacto','tel','email','web','nota'].forEach(k => $('pv_'+k).value = p?.[k] || '');
+  $('provForm').querySelectorAll('input,textarea').forEach(el => el.disabled = !canWrite);
+  $('provSave').hidden = !canWrite; $('provDel').hidden = !p || !canWrite; $('provDelBox').hidden = true;
+  const ks = p ? COMPRAS.filter(k=>k.prov?.id===p.id).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))) : [];
+  const ok = ks.filter(k=>k.estado!=='anulada');
+  $('provHistW').hidden = !p;
+  $('provKpi').innerHTML = p ? `<span><b>${int(ok.length)}</b> ${ok.length===1?'compra':'compras'}</span><span>Total <b>${money(ok.reduce((s,k)=>s+compraValor(k),0))}</b> <span class="hint">(local sin IVA, exterior FOB)</span></span>${ok[0]?`<span>Última ${esc(dlocal(ok[0].fecha))}</span>`:''}` : '';
+  $('provHist').innerHTML = ks.slice(0,30).map(kRowHtml).join('');
+  $('provDlg').showModal();
+  if (!p) setTimeout(()=>$(nombre?'pv_ruc':'pv_nombre').focus(), 30);
+}
+async function saveProv(e){
+  e.preventDefault(); if (!db || !canWrite) return;
+  const d = {nombre:$('pv_nombre').value.trim(), upd:new Date().toISOString()};
+  ['ruc','pais','contacto','tel','email','web','nota'].forEach(k => d[k] = $('pv_'+k).value.trim());
+  if (!d.nombre){ $('pv_nombre').focus(); return; }
+  const dup = PROVS.find(p => p.id!==provEdit && (norm(p.nombre)===norm(d.nombre) || (d.ruc && p.ruc===d.ruc)));
+  if (dup){ toast(`Ya existe el proveedor ${dup.nombre}`); return; }
+  $('provSave').disabled = true;
+  try{
+    let id = provEdit;
+    if (id) await db.collection('proveedores').doc(id).update(d);
+    else { d.creado = d.upd; d.por = await myId(); id = (await db.collection('proveedores').add(d)).id; }
+    const i = PROVS.findIndex(p=>p.id===id); if (i>=0) PROVS[i] = {...PROVS[i], ...d}; else PROVS.push({id, ...d});
+    $('provDlg').close(); toast('Proveedor guardado');
+    if (provAfter) provAfter(id);
+    kRefresh();
+  }catch(err){ toast('No se pudo guardar el proveedor: '+(err.message||'')); }
+  $('provSave').disabled = false;
+}
+async function delProv(){
+  const id = provEdit; if (!id || !db) return;
+  try{ await db.collection('proveedores').doc(id).delete(); PROVS = PROVS.filter(p=>p.id!==id); $('provDlg').close(); toast('Proveedor eliminado'); kRefresh(); }
+  catch(err){ toast('No se pudo eliminar: '+(err.message||'')); }
+}
+
+// ----- eventos de compras -----
+$('kSeg').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; location.hash = {lista:'compras', imp:'importaciones', prov:'proveedores', prop:'por-pedir'}[b.dataset.k]; });
+['kQ','kFTipo','kFProv','kFEst'].forEach(id => $(id).addEventListener(id==='kQ'?'input':'change', kRenderList));
+$('kNewL').addEventListener('click', () => location.hash = 'compra-local');
+$('kNewE').addEventListener('click', () => location.hash = 'compra-exterior');
+$('kiNew').addEventListener('click', () => kiCrear([]));
+$('kpQ').addEventListener('input', renderProvs);
+$('kpNew').addEventListener('click', () => openProv(null));
+$('kpList').addEventListener('click', e => { const c = e.target.closest('[data-prov]'); if (c) openProv(c.dataset.prov); });
+$('kpList').addEventListener('keydown', e => { const c = e.target.closest('[data-prov]'); if (c && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); openProv(c.dataset.prov); } });
+$('provForm').addEventListener('submit', saveProv);
+$('provCancel').addEventListener('click', () => $('provDlg').close());
+$('provDel').addEventListener('click', () => { $('provDelBox').hidden = false; });
+$('provDelNo').addEventListener('click', () => { $('provDelBox').hidden = true; });
+$('provDelYes').addEventListener('click', delProv);
+$('provHist').addEventListener('click', e => { if (e.target.closest('a')) $('provDlg').close(); });
+// editor de compra nueva
+$('ke_prov').addEventListener('change', e => {
+  if (e.target.value === '__new'){ e.target.value = KD.prov || ''; openProv(null, '', id => { KD.prov = id; kdSave(); kdFillProv(); }); return; }
+  KD.prov = e.target.value; kdSave();
+});
+$('ke_pago').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b || !KD) return; KD.pago = b.dataset.p; segSet('ke_pago','p',KD.pago); kdSave(); });
+['ke_fact','ke_fecha','ke_tc','kg_flete','kg_otro','kg_otroN','ke_iva','ke_nota'].forEach(id => $(id).addEventListener('input', () => { if (!KD) return; kdRead(); kdSave(); kdOut(); }));
+$('ke_mon').addEventListener('change', () => { if (!KD) return; kdRead(); if (KD.mon==='USD'){ KD.tc = 1; $('ke_tc').value = 1; } $('ke_tcW').hidden = KD.mon==='USD'; kdSave(); kdRender(); });
+$('keLines').addEventListener('input', e => {
+  const f = e.target.dataset.f, row = e.target.closest('.k-line'); if (!f || !row || !KD) return;
+  KD.items[row.dataset.i][f] = e.target.value; kdSave(); kdOut();
+});
+$('keLines').addEventListener('click', e => { const x = e.target.closest('[data-x]'); if (!x || !KD) return; KD.items.splice(Number(x.dataset.x), 1); kdSave(); kdRender(); });
+let tk; $('keScan').addEventListener('input', () => { clearTimeout(tk); tk = setTimeout(kdHits, 120); });
+$('keScan').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return; e.preventDefault();
+  const v = $('keScan').value.trim(); if (!v) return;
+  const p = findByCode(v);
+  if (p){ kdAdd(p.c); $('keScan').value = ''; $('keHits').hidden = true; toast(`Agregado: ${displayName(p)}`); }
+  else kdHits();
+});
+$('keHits').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return; kdAdd(b.dataset.c); kdHits(); });
+$('keCam').addEventListener('click', () => Scan.open({title:'Compra: escanea los productos', continuous:true, onCode: kdScan}));
+$('keFromProp').addEventListener('click', () => { if (!KD) return; for (const e of PROP.values()) if (BY.get(e.c) && !KD.items.some(it=>it.c===e.c)) KD.items.push({c:e.c, cant:Number(e.q)||1, pu:'', dsc:''}); kdSave(); kdRender(); });
+$('keClear').addEventListener('click', () => { if (!KD) return; KD = kdNew(KD.tipo); kdSave(); kdOpen(KD.tipo); });
+$('keReg').addEventListener('click', kdConfirm);
+$('keConf').addEventListener('click', e => { if (e.target.id==='keYes') kdRegistrar(); else if (e.target.id==='keNo') $('keConf').hidden = true; });
+// ver compra
+$('kvBody').addEventListener('click', async e => {
+  const o = e.target.closest('[data-open]'); if (o){ open(o.dataset.open, 'inv'); return; }
+  const pv = e.target.closest('[data-prov]'); if (pv && pv.dataset.prov){ openProv(pv.dataset.prov); return; }
+  const id = route().ver, k = COMPRAS.find(x=>x.id===id); if (!k) return;
+  if (e.target.id==='kvNewImp'){ kiCrear([k.id]); return; }
+  if (e.target.id==='kvAn'){ $('kvAnBox').hidden = false; $('kvMot').focus(); return; }
+  if (e.target.id==='kvAnNo'){ $('kvAnBox').hidden = true; return; }
+  if (e.target.id==='kvAnYes'){
+    const mot = $('kvMot').value.trim(); if (!mot){ toast('Escribe el motivo de la anulación.'); $('kvMot').focus(); return; }
+    if (kBusy) return; kBusy = true; e.target.disabled = true;
+    try{ await kAnularCompra(k, mot); toast(`Compra ${k.num} anulada`); }catch(err){ toast('No se pudo anular: '+(err && err.message || '')); }
+    kBusy = false; kvRender(id);
+  }
+});
+// importación
+$('kiBody').addEventListener('input', e => {
+  if (!IM) return; const t = e.target;
+  if (t.dataset.ki){ IM[t.dataset.ki] = t.value; kiSaveSoon(); return; }
+  if (t.dataset.gf){ const g = IM.gastos.find(x=>x.id===t.closest('[data-g]').dataset.g); if (g){ g[t.dataset.gf] = t.dataset.gf==='v' ? t.value : t.value; kiSaveSoon(); } return; }
+  if (t.dataset.rn){ const r = IM.reclamos.find(x=>x.id===t.dataset.rn); if (r){ r.nota = t.value; kiSaveSoon(); } return; }
+  if (t.dataset.pv){ IM.pvp = IM.pvp || {}; if (t.value==='') delete IM.pvp[t.dataset.pv]; else IM.pvp[t.dataset.pv] = t.value; kiSaveSoon(); return; }
+});
+$('kiBody').addEventListener('change', async e => {
+  if (!IM) return; const t = e.target;
+  if (t.dataset.ki && t.type==='date'){ kiRender(); return; }
+  if (t.dataset.gf==='va' || t.dataset.gf==='v'){ kiRender(); return; }
+  if (t.dataset.rk){ IM.rec = IM.rec || {}; IM.rec[t.dataset.rk] = t.value; if (IM.estado==='recibida') kiSyncReclamos(); kiSaveSoon(); kiRender(); return; }
+  if (t.dataset.rm){ IM.recMot = IM.recMot || {}; IM.recMot[t.dataset.rm] = t.value; if (IM.estado==='recibida') kiSyncReclamos(); kiSaveSoon(); return; }
+  if (t.dataset.re){ const r = IM.reclamos.find(x=>x.id===t.dataset.re); if (r){ r.estado = t.value; kiSaveSoon(); kiRender(); } return; }
+  if (t.id==='kiMg'){ const v = Math.min(95, Math.max(0, Number(t.value)||0)); CFG.margen = v; kiRender(); try{ await db.collection('config').doc('tienda').update({margen:v}); }catch(_){ toast('Solo el dueño puede cambiar el margen.'); } return; }
+  if (t.dataset.adf !== undefined && t.files && t.files[0]){ const box = t.closest('[data-adj]'); await adjSubir(t.files[0], box.querySelector('[data-adt]').value, {[box.dataset.adj]: box.dataset.id}); t.value = ''; }
+});
+$('kiBody').addEventListener('click', async e => {
+  if (!IM) return; const t = e.target, b = t.closest('button'); if (!b) return;
+  const tb = b.closest('#ki_tipo');
+  if (tb && b.dataset.t && kiEditable()){
+    const vacios = (IM.gastos||[]).every(g => !(Number(g.v)>0) && !g.doc);
+    IM.tipo = b.dataset.t; if (vacios) IM.gastos = GPRE[IM.tipo].map(([concepto, va]) => ({id:kid(), concepto, doc:'', v:'', va}));
+    kiSaveSoon(); kiRender(); return;
+  }
+  if (b.dataset.ka){ IM.compras = [...(IM.compras||[]), b.dataset.ka]; kiSaveSoon(); try{ await kiCompraImp(b.dataset.ka, IM.id); }catch(_){} kiRender(); return; }
+  if (b.dataset.kq){ IM.compras = (IM.compras||[]).filter(x=>x!==b.dataset.kq); kiSaveSoon(); try{ await kiCompraImp(b.dataset.kq, null); }catch(_){} kiRender(); return; }
+  if (b.dataset.gx){ IM.gastos = IM.gastos.filter(g=>g.id!==b.dataset.gx); kiSaveSoon(); kiRender(); return; }
+  if (b.id==='kiGAdd'){ IM.gastos.push({id:kid(), concepto:'', doc:'', v:'', va:'costo'}); kiSaveSoon(); kiRender(); const ins = $('kiBody').querySelectorAll('[data-gf="concepto"]'); ins[ins.length-1]?.focus(); return; }
+  if (b.id==='kiToT'){ IM.estado = 'transito'; if (!IM.fEnvio) IM.fEnvio = hoyStr(); kiSaveSoon(); kiRender(); return; }
+  if (b.id==='kiToR'){ IM.estado = 'recibida'; if (!IM.fLlegada) IM.fLlegada = hoyStr(); kiSyncReclamos(); kiSaveSoon(); kiRender(); const n = IM.reclamos.filter(r=>r.estado==='pendiente').length; toast(n ? `Recepción registrada con ${n} ${n===1?'reclamo':'reclamos'} de garantía` : 'Recepción registrada: llegó todo bien'); return; }
+  if (b.dataset.sug){ IM.pvp = IM.pvp || {}; IM.pvp[b.dataset.sug] = b.dataset.v; kiSaveSoon(); kiRender(); return; }
+  if (b.id==='kiLiq'){ $('kiLiqBox').hidden = false; $('kiLiqBox').scrollIntoView({block:'center', behavior:'smooth'}); return; }
+  if (b.id==='kiLiqNo'){ $('kiLiqBox').hidden = true; return; }
+  if (b.id==='kiLiqYes'){ b.disabled = true; await kiLiquidar(); return; }
+  if (b.id==='kiAn'){ $('kiAnBox').hidden = false; $('kiMot').focus(); return; }
+  if (b.id==='kiAnNo'){ $('kiAnBox').hidden = true; return; }
+  if (b.id==='kiAnYes'){ const mot = $('kiMot').value.trim(); if (!mot){ toast('Escribe el motivo de la anulación.'); $('kiMot').focus(); return; } b.disabled = true; await kiAnular(mot); return; }
+  if (b.id==='kiDel'){ $('kiDelBox').hidden = false; return; }
+  if (b.id==='kiDelNo'){ $('kiDelBox').hidden = true; return; }
+  if (b.id==='kiDelYes'){
+    b.disabled = true; clearTimeout(kiT); kiPend = false;
+    try{ for (const cid of IM.compras||[]) await kiCompraImp(cid, null); await db.collection('importaciones').doc(IM.id).delete(); IMPS = IMPS.filter(x=>x.id!==IM.id); IM = null; toast('Expediente eliminado'); location.hash = 'importaciones'; }
+    catch(err){ toast('No se pudo eliminar: '+(err.message||'')); b.disabled = false; }
+  }
+});
+// adjuntos en la vista de compra (los de importación van por kiBody)
+$('kvBody').addEventListener('change', async e => { const t = e.target; if (t.dataset.adf !== undefined && t.files && t.files[0]){ const box = t.closest('[data-adj]'); await adjSubir(t.files[0], box.querySelector('[data-adt]').value, {[box.dataset.adj]: box.dataset.id}); t.value = ''; } });
+['kvBody','kiBody'].forEach(id => $(id).addEventListener('click', e => {
+  const d = e.target.closest('[data-adl]'); if (d){ adjBajar(d.dataset.adl); return; }
+  const x = e.target.closest('[data-adx]'); if (x){ if (x.dataset.armed){ adjQuitar(x.dataset.adx); } else { x.dataset.armed = '1'; x.textContent = '¿Seguro?'; setTimeout(()=>{ if (x.isConnected){ delete x.dataset.armed; x.textContent = 'Quitar'; } }, 4000); } }
+}));
+window.addEventListener('beforeunload', () => { if (kiPend) kiSaveNow(); });
+
+// Ficha: último costo de compra (solo referencia) y unidades en tránsito
+function renderKUlt(p){
+  const el = $('kUltH'); if (!el || !p) return;
+  const tr = kTransito(p.c), parts = [];
+  if (OWN && p.kUlt) parts.push(`Último costo de compra ${money(p.kUlt)}${p.kUltDoc?` (${esc(p.kUltDoc)}${p.kUltAt?`, ${esc(new Date(p.kUltAt).toLocaleDateString('es-EC'))}`:''})`:''}. El costo de arriba es el promedio ponderado.`);
+  if (tr) parts.push(`<b>${int(tr)} und en tránsito</b> en compras al exterior.`);
+  el.hidden = !parts.length; el.innerHTML = parts.join(' ');
+}
 // ---------- menú lateral ----------
-const SECS = {P:['tabP','Productos'], I:['tabI','Inventario'], T:['tabT','Marcas y categorías'], F:['tabF','Vitrina pública'], V:['tabV','Punto de venta'], C:['tabC','Clientes'], A:['tabA','Ajustes']};
+const SECS = {K:['tabK','Compras'], P:['tabP','Productos'], I:['tabI','Inventario'], T:['tabT','Marcas y categorías'], F:['tabF','Vitrina pública'], V:['tabV','Punto de venta'], C:['tabC','Clientes'], A:['tabA','Ajustes']};
 const SOON = {
-  compras: ['Compras', 'Llega en la fase 3 del plan.', ['Compras locales e importaciones con proveedor','Gastos de flete, seguro, aranceles, agente aduanero y transporte repartidos por valor FOB, peso o unidades','Costo unitario final y costo promedio al recibir en bodega','Proveedores con historial (incluido el historial de compras a BRG que ya ves en cada producto)']],
   informes: ['Informes', 'Llega en la fase 3 del plan. Mientras tanto puedes exportar el catálogo a CSV desde Productos → Filtros.', ['Productos más vendidos','Utilidad por producto y por periodo','Stock bajo y productos sin movimiento','Ventas por forma de pago y por vendedor']],
 };
 // Propuesta de compra: productos marcados desde la pestaña Inventario de la ficha para re-stockear
 function propRows(){ return [...PROP.values()].map(e => ({e, p: BY.get(e.c)})).sort((a,b)=>String(a.e.c).localeCompare(String(b.e.c))); }
 function renderCompras(){
-  const [, d, items] = SOON.compras, rows = propRows();
+  const rows = propRows();
   const und = rows.reduce((s,r)=>s+(Number(r.e.q)||0),0), costo = rows.reduce((s,r)=>s+(Number(r.e.q)||0)*(Number(r.p?.k)||0),0);
-  $('soonBody').innerHTML = `<h4>Propuesta de compra</h4>
-    <p class="sub">Productos que marcaste desde la ficha (pestaña Inventario) para volver a pedir.</p>
+  $('kPropBody').innerHTML = `<h4>Por pedir</h4>
+    <p class="sub">Productos que marcaste desde la ficha (pestaña Inventario) para volver a pedir. Al registrar una compra con ellos salen de esta lista.</p>
     ${rows.length ? `<div class="pr-list">${rows.map(({e,p}) => { const lv = p ? nivel(p) : ['ag','']; return `<div class="pr-row">
         <button type="button" class="pr-main" data-open="${esc(e.c)}"><span class="name">${esc(p ? displayName(p) : e.c)}</span><span class="sub"><span class="code">${esc(e.c)}</span> · stock ${int(p?.q ?? 0)}${lv[1]?` · ${esc(lv[1].toLowerCase())}`:''}${p?.k!=null?` · costo ${money(p.k)}`:''}</span></button>
         <input type="number" min="1" step="1" inputmode="numeric" value="${esc(e.q)}" data-prq="${esc(e.c)}" aria-label="Unidades a pedir de ${esc(e.c)}" ${canWrite?'':'disabled'}>
         ${canWrite?`<button class="btn sm" type="button" data-prdel="${esc(e.c)}">Quitar</button>`:''}</div>`; }).join('')}</div>
       <div class="kpi"><span><b>${int(rows.length)}</b> productos</span><span><b>${int(und)}</b> unidades</span><span>Costo estimado <b>${money(costo)}</b></span></div>
-      <div class="filters"><button class="btn sm" type="button" data-prcsv="1">Descargar CSV</button></div>`
-    : '<p class="hint">Todavía no hay productos. Abre un producto, ve a la pestaña Inventario y pulsa “Añadir a propuesta de compra”.</p>'}
-    <h4 style="margin-top:14px">Lo que viene en Compras</h4><p class="sub">${esc(d)}</p><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+      <div class="filters"><button class="btn sm" type="button" data-prcsv="1">Descargar CSV</button>${canWrite?'<a class="btn sm primary" href="#compra-local">Compra local con estos productos</a><a class="btn sm primary" href="#compra-exterior">Compra al exterior con estos productos</a>':''}</div>`
+    : '<p class="hint">Todavía no hay productos. Abre un producto, ve a la pestaña Inventario y pulsa “Añadir a propuesta de compra”.</p>'}`;
 }
-$('soonBody').addEventListener('click', async e => {
+$('kPropBody').addEventListener('click', async e => {
   const o = e.target.closest('[data-open]'); if (o){ open(o.dataset.open, 'inv'); return; }
   const d = e.target.closest('[data-prdel]'); if (d && db){ try{ await db.collection('propuesta').doc(d.dataset.prdel).delete(); }catch(err){ toast('No se pudo quitar'); } return; }
   if (e.target.closest('[data-prcsv]')){
@@ -3586,17 +4473,16 @@ $('soonBody').addEventListener('click', async e => {
     if (downloads) await downloads.save({filename, data}); else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data],{type:'text/csv'})); a.download = filename; a.click(); }
   }
 });
-$('soonBody').addEventListener('change', async e => {
+$('kPropBody').addEventListener('change', async e => {
   const c = e.target.dataset.prq; if (!c || !db) return;
   const q = Math.max(1, Math.round(Number(e.target.value)||1));
   try{ await db.collection('propuesta').doc(c).update({q}); }catch(err){ toast('No se pudo cambiar la cantidad'); }
 });
 function navRoute(r){
   for (const [k, [id]] of Object.entries(SECS)) $(id).setAttribute('aria-current', r.view===k ? 'page' : 'false');
-  $('tabK').setAttribute('aria-current', r.soon==='compras' ? 'page' : 'false');
   $('tabR').setAttribute('aria-current', r.soon==='informes' ? 'page' : 'false');
   $('curSec').textContent = r.soon ? SOON[r.soon][0] : (SECS[r.view]?.[1] || '');
-  if (r.view==='X'){ const [t, d, items] = SOON[r.soon]; $('soonT').textContent = t; $('soonBody').innerHTML = `<p class="sub">${esc(d)}</p><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`; if (r.soon==='compras') renderCompras(); }
+  if (r.view==='X'){ const [t, d, items] = SOON[r.soon]; $('soonT').textContent = t; $('soonBody').innerHTML = `<p class="sub">${esc(d)}</p><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`; }
   if (r.view==='A') renderAjustes();
   sideOpen(false);
 }
@@ -3639,14 +4525,23 @@ function route(){
   if (h==='clientes') return {view:'C'};
   if (h==='categorias') return {view:'T'};
   if (h==='vitrina') return {view:'F'};
-  if (h==='compras') return {view:'X', soon:'compras'};
+  if (h==='compras') return {view:'K', k:'lista'};
+  if (h==='importaciones') return {view:'K', k:'imp'};
+  if (h==='proveedores') return {view:'K', k:'prov'};
+  if (h==='por-pedir') return {view:'K', k:'prop'};
+  if (h==='compra-local') return {view:'K', ed:'local'};
+  if (h==='compra-exterior') return {view:'K', ed:'ext'};
+  if (h.startsWith('compra-')) return {view:'K', ver:h.slice(7)};
+  if (h.startsWith('imp-')) return {view:'K', imp:h.slice(4)};
   if (h==='informes') return {view:'X', soon:'informes'};
   if (h==='ajustes') return {view:'A'};
   return {view:'P'};
 }
 function applyRoute(){
   const r = route();
-  $('viewP').hidden = r.view!=='P'; $('prodBar').hidden = r.view!=='P'; $('viewI').hidden = r.view!=='I'; $('viewV').hidden = r.view!=='V'; $('viewC').hidden = r.view!=='C'; $('viewT').hidden = r.view!=='T'; $('viewF').hidden = r.view!=='F'; $('viewX').hidden = r.view!=='X'; $('viewA').hidden = r.view!=='A';
+  $('viewP').hidden = r.view!=='P'; $('prodBar').hidden = r.view!=='P'; $('viewI').hidden = r.view!=='I'; $('viewV').hidden = r.view!=='V'; $('viewC').hidden = r.view!=='C'; $('viewT').hidden = r.view!=='T'; $('viewF').hidden = r.view!=='F'; $('viewX').hidden = r.view!=='X'; $('viewA').hidden = r.view!=='A'; $('viewK').hidden = r.view!=='K';
+  if (r.view!=='K' || !r.imp){ if (kiPend) kiSaveNow(); IM = null; }
+  if (r.view==='K') kRender(r);
   navRoute(r);
   $('tabF').setAttribute('aria-current', r.view==='F'?'page':'false');
   if (r.view==='F') renderFichas();
@@ -3927,8 +4822,18 @@ function showReadOnly(){ const n=$('notice'); n.hidden=false; n.textContent='Est
   db.collection('propuesta').onSnapshot(snap => {
     PROP = new Map(snap.docs.map(d => [d.id, {id:d.id, ...JSON.parse(JSON.stringify(d.data()||{}))}]));
     if (current) renderPc();
-    if (route().soon==='compras') renderCompras();
+    if (route().view==='K') kRefresh();
   }, () => {});
+  if (user && user.isOwner){ try{ OWN = (await user.isOwner()) !== false; }catch(_){ } }
+  const kSnap = (name, set) => db.collection(name).onSnapshot(snap => { set(snap.docs.map(d => ({id:d.id, ...JSON.parse(JSON.stringify(d.data()||{}))}))); const r = route();
+    if (r.view==='K'){ if (r.imp && IM && IM.id===r.imp && name==='importaciones'){ const s = IMPS.find(x=>x.id===IM.id); if (kiPend || (s && s.upd && s.upd===IM.upd)) return; } kRender(r); }
+    if (current && name==='compras') renderKUlt(current);
+  }, () => {});
+  kSnap('proveedores', l => { PROVS = l;
+    if (!l.length && !kProvSeeded && canWrite && OWN){ kProvSeeded = true; db.collection('proveedores').doc('brg').set({nombre:'BRG Store', pais:'Estados Unidos', web:'brgstore.com', nota:'Proveedor principal de BMX (cuenta DC BMX RACING).', creado:new Date().toISOString()}).catch(()=>{}); } });
+  kSnap('compras', l => { COMPRAS = l; });
+  kSnap('importaciones', l => { IMPS = l; });
+  kSnap('adjuntos', l => { ADJS = l; });
   db.collection('clientes').onSnapshot(snap => {
     CLIS = snap.docs.map(d => ({id:d.id, ...JSON.parse(JSON.stringify(d.data()||{}))}));
     const r = route(); if (r.view==='C') renderClientes(); if (r.view==='V') renderCliPick();

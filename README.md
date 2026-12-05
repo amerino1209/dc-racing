@@ -23,3 +23,17 @@ Para que los clientes puedan leerla, las reglas de Firestore deben permitir lect
 match /publico/{doc} { allow read: if true; }
 match /pubfotos/{doc} { allow read: if true; }
 ```
+
+## Compras e importaciones
+
+La especificación acordada está en `docs/modulo-compras.md`. En el panel, **Compras** guarda en Firestore:
+
+- `proveedores`: datos de cada proveedor (BRG Store se crea solo la primera vez).
+- `compras`: compras locales (suben stock y costo promedio al registrarse) y compras al exterior (quedan en tránsito).
+  Una compra registrada no se edita: se anula con motivo, lo que devuelve el stock y recalcula el costo.
+- `importaciones`: el expediente de cada envío (courier categoría C o importación a consumo) con sus compras,
+  recepción, reclamos de garantía, gastos y liquidación. Al liquidar, los gastos que van al costo se reparten por
+  valor FOB, se guarda el factor de importación y entra el stock con su costo final.
+- `adjuntos` y `adjuntos_p`: PDF y fotos de facturas, guías y DAI, partidos en trozos dentro de la base (hasta 5 MB).
+
+Las reglas actuales ya cubren estas colecciones (cualquier cuenta autorizada). En el panel solo el dueño las ve.
