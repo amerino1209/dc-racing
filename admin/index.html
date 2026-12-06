@@ -1140,6 +1140,8 @@ label.chk.sm{font-size:.85rem}
       <div class="sh-phact">
         <label class="btn sm filebtn" id="phBtn"><span id="phBtnTxt">📷 Tomar foto</span><input id="phFile" type="file" accept="image/*" capture="environment"></label>
         <label class="btn sm filebtn" id="phBtn2"><span>Galería</span><input id="phFile2" type="file" accept="image/*"></label>
+        <button type="button" class="btn sm" id="phBlanco" hidden title="Cambia el fondo negro de la foto por blanco. Revisa el resultado antes de Guardar.">⬜ Fondo blanco</button>
+        <button type="button" class="btn sm" id="phDeshacer" hidden>Deshacer</button>
         <span class="hint" id="phHint"></span>
       </div>
     </div>
@@ -1910,6 +1912,7 @@ function renderPhoto(){
   show(); if (needXL(draft)) loadFor(draft).then(show);
   $('phBtnTxt').textContent = (draft.foto||draft.fx) ? '📷 Tomar otra foto' : '📷 Tomar foto';
   $('phHint').textContent = '';
+  $('phBlanco').hidden = !(draft.foto||draft.fx) || !assets; $('phDeshacer').hidden = true;
   $('phBtn').title = draft.foto ? 'Foto tomada en la herramienta' : draft.fx ? 'Foto sacada del Excel. Puedes reemplazarla.' : 'Se comprime antes de subir (máx. 1200 px)';
 }
 function fillDatalists(p){
@@ -2105,6 +2108,59 @@ const onPhoto = async e => {
     $('phHint').textContent = {too_large:'La foto pesa más de 20 MB.',unsupported_type:'Ese formato de imagen no se acepta; usa JPG o PNG.',rate_limited:'Demasiadas subidas seguidas; espera un momento.',quota_or_state:'Se llenó el espacio de fotos de la herramienta.'}[err.code] || 'No se pudo subir la foto.';
   }
 };
+// Fotos PNG subidas antes con fondo transparente quedaron con fondo negro (el JPEG no guarda transparencia).
+// Se rellena de blanco el negro que toca los bordes de la foto; el producto, aunque sea negro, queda como está
+// mientras no toque el borde. Andrés revisa la foto y decide si guarda.
+function fondoBlanco(src, tol=24){
+  return new Promise((ok, ko) => {
+    const im = new Image();
+    im.onload = () => {
+      const w = im.naturalWidth, h = im.naturalHeight, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,w,h); cx.drawImage(im,0,0);
+      const img = cx.getImageData(0,0,w,h), d = img.data, n = w*h, mark = new Uint8Array(n), pila = new Int32Array(n);
+      const osc = i => Math.max(d[i*4], d[i*4+1], d[i*4+2]);
+      let top = 0, hechos = 0;
+      const push = i => { if (!mark[i] && osc(i) <= tol){ mark[i] = 1; pila[top++] = i; } };
+      for (let x = 0; x < w; x++){ push(x); push((h-1)*w + x); }
+      for (let y = 0; y < h; y++){ push(y*w); push(y*w + w-1); }
+      while (top){
+        const i = pila[--top], x = i % w; hechos++;
+        d[i*4] = d[i*4+1] = d[i*4+2] = 255;
+        if (x > 0) push(i-1); if (x < w-1) push(i+1); if (i >= w) push(i-w); if (i < n-w) push(i+w);
+      }
+      // borde suave: los píxeles oscuros pegados al fondo se aclaran en proporción, para que no quede un halo negro
+      for (let i = 0; i < n; i++){
+        if (mark[i]) continue; const x = i % w;
+        if (!((x > 0 && mark[i-1]) || (x < w-1 && mark[i+1]) || (i >= w && mark[i-w]) || (i < n-w && mark[i+w]))) continue;
+        const m = osc(i); if (m > tol*3) continue;
+        const a = (m - tol) / (tol*2);
+        for (let k = 0; k < 3; k++) d[i*4+k] = Math.round(255*(1-a) + d[i*4+k]*a);
+      }
+      cx.putImageData(img, 0, 0);
+      if (hechos < n*0.02) return ok(null);
+      cv.toBlob(b => b ? ok(b) : ko(new Error('canvas')), 'image/jpeg', .9);
+    };
+    im.onerror = ko; im.src = src;
+  });
+}
+let phAntes = null;
+$('phBlanco').addEventListener('click', async () => {
+  const src = photoSrc(draft); if (!src || !assets) return;
+  $('phBlanco').disabled = true; $('phHint').textContent = 'Cambiando el fondo…';
+  try{
+    const b = await fondoBlanco(src);
+    if (!b){ $('phHint').textContent = 'Esta foto no tiene fondo negro en los bordes; no cambié nada.'; return; }
+    const r = await assets.upload(b, {type:'image/jpeg'});
+    const antes = {foto:draft.foto, fx:draft.fx};
+    draft.foto = r.id; renderPhoto(); phAntes = antes; $('phDeshacer').hidden = false;
+    $('phHint').textContent = 'Fondo blanco listo. Revisa la foto: si se ve bien pulsa Guardar; si no, Deshacer.';
+  }catch(_){ $('phHint').textContent = 'No se pudo cambiar el fondo.'; }
+  finally{ $('phBlanco').disabled = false; }
+});
+$('phDeshacer').addEventListener('click', () => {
+  if (!phAntes) return; draft.foto = phAntes.foto; draft.fx = phAntes.fx; phAntes = null; renderPhoto();
+  $('phHint').textContent = 'Se volvió a la foto anterior.';
+});
 $('phFile').addEventListener('change', onPhoto);
 $('phFile2').addEventListener('change', onPhoto);
 
