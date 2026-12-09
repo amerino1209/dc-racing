@@ -1517,8 +1517,14 @@ function buildTipos(){
   TIPOS = new Map([...m].map(([k,v]) => [k, [...v].sort((a,b)=>b[1]-a[1])[0][0]]));
 }
 const tipoLabel = p => TIPOS.get(p.t ? tkey(p.t) : '') || 'Sin tipo';
+// Marca que entra al nombre: con el catálogo de marcas cargado, el nombre de la marca del catálogo (la elegida en la lista
+// o la que corresponde al texto por alias), no el texto viejo del Excel, que en la ficha queda oculto (p. ej. "1" por "100%", "Elevn").
+function marcaNombre(p){
+  if (TAX && TX.mk){ const id = marcaOf(p); if (id) return TX.mk.get(id).n; }
+  return p.m;
+}
 function buildName(p){
-  const parts = NAME_KEYS.map(k => (p[k]||'').toString().trim()).filter(Boolean);
+  const parts = NAME_KEYS.map(k => ((k==='m' ? marcaNombre(p) : p[k])||'').toString().trim()).filter(Boolean);
   const s = parts.join(' ').replace(/\s+/g,' ').trim();
   return cap(s);
 }
