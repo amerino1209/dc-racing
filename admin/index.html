@@ -518,6 +518,10 @@ label.chk.sm{font-size:.85rem}
 .k-ed .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:900px){.k-ed .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:460px){.k-ed .grid4{grid-template-columns:minmax(0,1fr)}}
+#kxDef{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+#kxList .imp-warn{padding-left:16px;max-height:none}
+#kxDlg{width:min(1000px,96vw);max-width:none}
+#kxList td:nth-child(4),#kxList td:nth-child(7){white-space:nowrap}
 .k-ed fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;display:grid;gap:10px;min-width:0}
 .k-ed legend{padding:0 6px;font:700 .95rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.05em}
 .k-ed input,.k-ed select{min-height:44px}
@@ -773,7 +777,8 @@ label.chk.sm{font-size:.85rem}
       </div>
       <div id="kPaneL">
         <div class="k-tools">
-          <div class="filters"><button class="btn primary" type="button" id="kNewL">+ Compra local</button><button class="btn primary" type="button" id="kNewE">+ Compra al exterior</button></div>
+          <div class="filters"><button class="btn primary" type="button" id="kNewL">+ Compra local</button><button class="btn primary" type="button" id="kNewE">+ Compra al exterior</button><label class="btn filebtn" id="kxBtn" title="Excel o CSV con las líneas de una o varias facturas: proveedor, factura, fecha, código, cantidad y costo"><span>Importar facturas (Excel)</span><input id="kxFile" type="file" accept=".xlsx,.xls,.xlsm,.ods,.csv,text/csv"></label><button class="btn" type="button" id="kxTpl">Plantilla de facturas</button></div>
+          <p class="hint warn" id="kxMsg" hidden></p>
           <div class="search"><input id="kQ" type="search" placeholder="Buscar por número, factura, proveedor o producto" autocomplete="off" aria-label="Buscar compras"></div>
           <div class="filters"><select id="kFTipo" aria-label="Tipo"><option value="">Locales y del exterior</option><option value="local">Locales</option><option value="ext">Del exterior</option></select><select id="kFProv" aria-label="Proveedor"><option value="">Todos los proveedores</option></select><select id="kFEst" aria-label="Estado"><option value="">Todos los estados</option><option value="registrada">Registradas</option><option value="transito">En tránsito</option><option value="liquidada">Liquidadas</option><option value="anulada">Anuladas</option></select></div>
         </div>
@@ -1026,6 +1031,22 @@ label.chk.sm{font-size:.85rem}
     <div class="imp-list" id="cntList"></div>
     <p class="hint">El stock todavía no cambia. Se crea un inventario abierto con estas cantidades: ahí revisas y pulsas <b>Cerrar y aplicar al stock</b>. La cantidad contada reemplaza al stock del sistema.</p>
     <div class="acts"><button class="btn" type="button" id="cnt_cancel">Cancelar</button><button class="btn ok" type="button" id="cnt_ok">Crear inventario</button></div>
+  </form>
+</dialog>
+<dialog class="dlg imp-dlg" id="kxDlg" aria-labelledby="kxT">
+  <form method="dialog" id="kxForm">
+    <h3 id="kxT">Importar facturas de compra</h3>
+    <div id="kxSum"></div>
+    <div class="grid4" id="kxDef">
+      <label class="f">Tipo (si el archivo no lo dice)<select id="kx_tipo"><option value="local">Compra local</option><option value="ext">Compra al exterior</option></select></label>
+      <label class="f">Proveedor (si el archivo no lo dice)<select id="kx_prov"></select></label>
+      <label class="f">Fecha (si el archivo no la dice)<input id="kx_fecha" type="date"></label>
+      <label class="f" id="kx_factW">N° de factura<input id="kx_fact" maxlength="60" placeholder="001-001-000001234"></label>
+    </div>
+    <ul class="hint warn imp-warn" id="kxWarn" hidden></ul>
+    <div class="imp-list" id="kxList"></div>
+    <p class="hint">Cada factura válida se registra igual que a mano: las locales suben el stock y recalculan el costo promedio; las del exterior quedan en tránsito. Las que tienen errores no se registran: corrígelas en el Excel o ábrelas en el editor.</p>
+    <div class="acts"><button class="btn" type="button" id="kx_cancel">Cancelar</button><button class="btn ok" type="button" id="kx_ok">Registrar</button></div>
   </form>
 </dialog>
 <dialog class="dlg" id="archDlg" aria-labelledby="archT">
@@ -3905,7 +3926,7 @@ function kRenderList(){
   const rows = COMPRAS.filter(k => (!t || k.tipo===t) && (!pv || k.prov?.id===pv) && (!es || k.estado===es)
     && (!terms.length || (h => terms.every(x=>h.includes(x)))(norm([k.num,k.fact,k.prov?.nombre,k.nota,...(k.items||[]).flatMap(it=>[it.c,it.n])].join(' ')))))
     .sort((a,b)=>String(b.fecha||b.creado).localeCompare(String(a.fecha||a.creado)) || String(b.num).localeCompare(String(a.num)));
-  $('kNewL').hidden = $('kNewE').hidden = !canWrite || !db;
+  $('kNewL').hidden = $('kNewE').hidden = $('kxBtn').hidden = $('kxTpl').hidden = !canWrite || !db;
   $('kRows').innerHTML = rows.length ? rows.map(kRowHtml).join('') : `<div class="empty">${COMPRAS.length ? 'Ninguna compra coincide con los filtros.' : 'Todavía no hay compras. Registra la primera con “+ Compra local” o “+ Compra al exterior”.'}</div>`;
 }
 function kRowHtml(k){
@@ -4008,18 +4029,18 @@ function kdRead(){
   KD.fact = $('ke_fact').value; KD.fecha = $('ke_fecha').value; KD.mon = $('ke_mon').value; KD.tc = $('ke_tc').value;
   KD.flete = $('kg_flete').value; KD.otro = $('kg_otro').value; KD.otroN = $('kg_otroN').value; KD.iva = $('ke_iva').value; KD.nota = $('ke_nota').value;
 }
-function kdErrores(){
-  const e = [], c = kdCalc(KD);
-  if (!KD.prov) e.push('Elige el proveedor.');
-  if (!String(KD.fact).trim()) e.push('Escribe el número de factura.');
-  if (!KD.fecha) e.push('Pon la fecha de la factura.');
+function kdErrores(d = KD){
+  const e = [], c = kdCalc(d);
+  if (!d.prov && !d.provNew) e.push('Elige el proveedor.');
+  if (!String(d.fact).trim()) e.push('Escribe el número de factura.');
+  if (!d.fecha) e.push('Pon la fecha de la factura.');
   if (!c.lines.length) e.push('Agrega al menos un producto.');
   const bad = c.lines.filter(l => !(l.cant > 0) || !Number.isInteger(l.cant) || !(Number(l.pu) > 0) || (Number(l.dsc)||0) < 0 || (Number(l.dsc)||0) >= 100);
   if (bad.length) e.push(`Revisa cantidad, precio o descuento de ${bad.map(b=>b.c).join(', ')}.`);
   if (c.lines.some(l => !l.p)) e.push('Hay productos que ya no existen en el catálogo: quítalos.');
-  if (KD.tipo==='ext' && !(Number(KD.tc) > 0)) e.push('El tipo de cambio debe ser mayor que 0.');
-  const dup = COMPRAS.find(k => k.estado!=='anulada' && k.prov?.id===KD.prov && norm(k.fact)===norm(KD.fact));
-  if (dup) e.push(`Ya registraste la factura ${KD.fact} de este proveedor (${dup.num}).`);
+  if (d.tipo==='ext' && !(Number(d.tc) > 0)) e.push('El tipo de cambio debe ser mayor que 0.');
+  const dup = d.prov && COMPRAS.find(k => k.estado!=='anulada' && k.prov?.id===d.prov && norm(k.fact)===norm(d.fact));
+  if (dup) e.push(`Ya registraste la factura ${d.fact} de este proveedor (${dup.num}).`);
   return e;
 }
 function kdConfirm(){
@@ -4033,15 +4054,13 @@ function kdConfirm(){
     <div class="filters"><button class="btn ok" type="button" id="keYes">Sí, registrar</button><button class="btn" type="button" id="keNo">Revisar</button></div>`;
   $('keConf').scrollIntoView({block:'center', behavior:'smooth'});
 }
-async function kdRegistrar(){
-  if (kBusy || !db || !canWrite) return;
-  kdRead(); const e = kdErrores(); if (e.length){ toast(e[0]); return; }
-  kBusy = true; $('keConf').hidden = true; kdOut();
-  const now = new Date().toISOString(), uid = await myId(), c = kdCalc(KD), num = nextNum(COMPRAS, 'C-'), local = KD.tipo==='local';
-  const doc = {num, tipo:KD.tipo, prov:{id:KD.prov, nombre:provName(KD.prov)}, fact:String(KD.fact).trim(), fecha:KD.fecha, pago:KD.pago, mon: local ? 'USD' : KD.mon, tc: c.tc,
+// Guarda una compra ya validada (también la usa el importador de facturas). Devuelve {id, num}.
+async function kGuardarCompra(d){
+  const now = new Date().toISOString(), uid = await myId(), c = kdCalc(d), num = nextNum(COMPRAS, 'C-'), local = d.tipo==='local';
+  const doc = {num, tipo:d.tipo, prov:{id:d.prov, nombre:provName(d.prov)}, fact:String(d.fact).trim(), fecha:d.fecha, pago:d.pago, mon: local ? 'USD' : d.mon, tc: c.tc,
     items: c.lines.map(l => ({c:l.c, n:displayName(l.p), cant:l.cant, pu:Number(l.pu), dsc:Number(l.dsc)||0, neto:l.neto, usd:l.usd, cf:l.cf})),
-    subtotal:c.subtotal, subUsd:c.subUsd, nota:String(KD.nota||'').trim(), estado: local ? 'registrada' : 'transito', imp:null, creado:now, por:uid};
-  if (local) Object.assign(doc, {gastos:{flete:Number(KD.flete)||0, otro:Number(KD.otro)||0, otroN:String(KD.otroN||'').trim()}, gastosTot:c.gastos, ivaPct:Number(KD.iva)||0, iva:c.iva, total:c.total});
+    subtotal:c.subtotal, subUsd:c.subUsd, nota:String(d.nota||'').trim(), estado: local ? 'registrada' : 'transito', imp:null, creado:now, por:uid};
+  if (local) Object.assign(doc, {gastos:{flete:Number(d.flete)||0, otro:Number(d.otro)||0, otroN:String(d.otroN||'').trim()}, gastosTot:c.gastos, ivaPct:Number(d.iva)||0, iva:c.iva, total:c.total});
   let id = null;
   try{
     id = (await db.collection('compras').add(doc)).id;
@@ -4053,12 +4072,205 @@ async function kdRegistrar(){
       if (recep.length) await logMoves('Compra', recep.map(r => ({c:r.c, a:r.qA, d:r.qD})), {compra:id, nombre:`Compra ${num}`, doc:doc.fact});
     }
     doc.items.forEach(it => { if (PROP.has(it.c)) db.collection('propuesta').doc(it.c).delete().catch(()=>{}); });
+  }catch(err){ throw Object.assign(err || new Error(''), {saved: !!id, num}); }
+  return {id, num};
+}
+async function kdRegistrar(){
+  if (kBusy || !db || !canWrite) return;
+  kdRead(); const e = kdErrores(); if (e.length){ toast(e[0]); return; }
+  kBusy = true; $('keConf').hidden = true; kdOut();
+  try{
+    const {id, num} = await kGuardarCompra(KD), local = KD.tipo==='local';
     try{ localStorage.removeItem(kdKey(KD.tipo)); }catch(_){}
     KD = null;
     toast(local ? `Compra ${num} registrada: el stock y el costo ya se actualizaron` : `Compra ${num} registrada en tránsito`);
     location.hash = 'compra-'+id;
-  }catch(err){ toast((id ? 'La compra se guardó, pero falló al actualizar el stock: ' : 'No se pudo registrar la compra: ') + (err && err.message || '')); }
+  }catch(err){ toast((err.saved ? 'La compra se guardó, pero falló al actualizar el stock: ' : 'No se pudo registrar la compra: ') + (err && err.message || '')); }
   kBusy = false; if (KD) kdOut();
+}
+
+// ----- importar facturas de compra desde Excel/CSV -----
+// Una fila por línea de factura. Las celdas vacías de proveedor, factura, fecha, tipo, etc. repiten la fila anterior.
+const KX_COLS = {
+  prov:['proveedor','nombre proveedor','nombre del proveedor','razon social'],
+  ruc:['ruc','ruc proveedor','ruc del proveedor'],
+  fact:['factura','n factura','no factura','nro factura','num factura','numero factura','numero de factura','n de factura','factura n','comprobante','n comprobante','documento'],
+  fecha:['fecha','fecha factura','fecha de factura','fecha emision','fecha de emision'],
+  tipo:['tipo','tipo de compra','origen'],
+  pago:['forma de pago','pago','condicion de pago'],
+  mon:['moneda'], tc:['tipo de cambio','tc'],
+  c:['codigo interno','ref interna','codigo','cod','referencia','ref','sku','codigo de barras','codigo proveedor','codigo de proveedor','codigo de fabrica','item'],
+  d:['descripcion','producto','detalle','nombre','articulo'],
+  cant:['cantidad','cant','unidades','und'],
+  pu:['costo unitario','precio unitario','valor unitario','p unitario','costo unit','precio unit','v unitario','costo c/u','precio c/u','fob c/u','fob unitario','costo','precio','fob'],
+  tot:['subtotal','valor total','precio total','total linea','total'],
+  dsc:['descuento','desc','dscto'],
+  iva:['iva','tarifa iva','tarifa de iva'],
+  nota:['nota','observacion','observaciones'],
+};
+const KX_HEAD = ['prov','ruc','fact','fecha','tipo','pago','mon','tc','iva','nota'];
+const kxH = h => hNorm(h).replace(/[%#°º]/g,' ').replace(/\s+/g,' ').trim();
+function kxHeader(rows){
+  for (let r = 0; r < Math.min(rows.length, 15); r++){
+    const h = (rows[r]||[]).map(kxH), cols = {};
+    for (const k in KX_COLS){ for (const n of KX_COLS[k]){ const i = h.indexOf(n); if (i >= 0 && !Object.values(cols).includes(i)){ cols[k] = i; break; } } }
+    if (cols.c != null && cols.cant != null && (cols.pu != null || cols.tot != null)) return {r, cols};
+  }
+  return null;
+}
+// Fecha de Excel (número de serie), AAAA-MM-DD o DD/MM/AAAA (formato de Ecuador) → AAAA-MM-DD
+function kxFecha(v){
+  if (typeof v === 'number') return v > 20000 && v < 80000 ? new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10) : '';
+  const s = String(v ?? '').trim(), pad = x => String(x).padStart(2,'0'); let m, y, mo, d;
+  if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))) [y, mo, d] = [m[1], m[2], m[3]];
+  else if ((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})\b/))) [y, mo, d] = [m[3].length===2 ? '20'+m[3] : m[3], m[2], m[1]];
+  else return '';
+  return (+mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31) ? `${y}-${pad(mo)}-${pad(d)}` : '';
+}
+const kxPct = v => { const n = parseNum(v); return isNaN(n) ? NaN : (n > 0 && n < 1 ? r4(n*100) : n); };   // 0,15 con formato % en Excel = 15 %
+let KX = null;   // {file, sheet, head, hd, rows, facts}
+async function kxOpen(file){
+  const msg = $('kxMsg'); msg.hidden = false; msg.textContent = 'Leyendo '+file.name+'…';
+  try{
+    const sheets = await countReadBook(file);
+    const pref = sheets.slice().sort((a,b) => (/factur|compra/i.test(b.name)?1:0) - (/factur|compra/i.test(a.name)?1:0));
+    let sh = null, hd = null;
+    for (const s of pref){ const h = kxHeader(s.rows); if (h){ sh = s; hd = h; break; } }
+    if (!sh) throw new Error('no encontré en las primeras filas una columna de código (Código interno o REF INTERNA), una de cantidad y una de costo unitario. Descarga la plantilla para ver el formato.');
+    KX = {file: file.name, sheet: sh.name, head: sh.rows[hd.r], hd, rows: sh.rows};
+    $('kx_tipo').value = 'local'; $('kx_fecha').value = hoyStr(); $('kx_fact').value = '';
+    $('kx_prov').innerHTML = '<option value="">Elige…</option>' + [...PROVS].sort(byNombre).map(p=>`<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join('');
+    $('kx_factW').hidden = hd.cols.fact != null;
+    kxAnalyze();
+    msg.hidden = true;
+    $('kxDlg').showModal();
+  }catch(e){ msg.textContent = 'No se pudo leer el archivo: ' + (e && e.message || e); }
+}
+function kxAnalyze(){
+  const {rows, hd:{r:h0, cols}} = KX, get = (row, k) => cols[k] == null ? '' : row[cols[k]];
+  const def = {tipo:$('kx_tipo').value, prov:$('kx_prov').value, fecha:$('kx_fecha').value, fact:$('kx_fact').value.trim()};
+  const facts = new Map(), warn = [], last = {};
+  for (let r = h0 + 1; r < rows.length; r++){
+    const row = rows[r] || []; if (row.every(v => String(v ?? '').trim()==='')) continue;
+    if (['prov','ruc','fact'].some(k => String(get(row,k) ?? '').trim() !== '')) for (const k of KX_HEAD) delete last[k];   // empieza otra factura: no arrastrar datos de la anterior
+    const cell = k => { const v = get(row, k), s = String(v ?? '').trim(); if (s !== '') last[k] = v; return s !== '' ? v : (last[k] ?? ''); };
+    const provTxt = String(cell('prov')).trim(), ruc = String(cell('ruc')).trim(), fact = String(cell('fact')).trim() || def.fact;
+    const rawC = String(get(row,'c') ?? '').trim(), sq = String(get(row,'cant') ?? '').trim();
+    if (!rawC && !sq) continue;   // filas de totales o separadores
+    const key = norm(ruc || provTxt) + '|' + norm(fact);
+    let f = facts.get(key);
+    if (!f){
+      const fecha = String(cell('fecha')).trim() === '' ? def.fecha : kxFecha(cell('fecha'));
+      const tt = norm(cell('tipo')), tipo = /ext|import|fob|courier/.test(tt) ? 'ext' : /local|nacional/.test(tt) ? 'local' : def.tipo;
+      const pv = (ruc && PROVS.find(p => p.ruc && String(p.ruc).trim()===ruc)) || (provTxt && PROVS.find(p => norm(p.nombre)===norm(provTxt))) || (!provTxt && !ruc && PROVS.find(p => p.id===def.prov)) || null;
+      const ivaV = kxPct(cell('iva')), mon = String(cell('mon')).trim().toUpperCase() || 'USD', tc = parseNum(cell('tc'));
+      f = {tipo, prov: pv ? pv.id : '', provNew: !pv && provTxt ? provTxt : '', provRuc: ruc, fact, fecha, fechaTxt: String(cell('fecha')).trim(),
+        pago: /cred/.test(norm(cell('pago'))) ? 'credito' : 'contado', mon: tipo==='ext' ? mon : 'USD', tc: tipo==='ext' && tc > 0 ? tc : 1,
+        items:[], flete:'', otro:'', otroN:'', iva: tipo==='ext' ? 0 : (ivaV >= 0 && ivaV <= 30 ? ivaV : (CFG.iva ?? 15)), nota: `Importada de ${KX.file}`, err:[], filas:[]};
+      if (String(cell('iva')).trim() && !(ivaV >= 0 && ivaV <= 30) && tipo!=='ext') f.err.push(`El IVA "${cell('iva')}" no es un porcentaje válido.`);
+      facts.set(key, f);
+    }
+    f.filas.push(r+1);
+    const p = rawC ? (BY.get(rawC.toUpperCase()) || findByCode(rawC)) : null, desc = String(get(row,'d') ?? '').trim().slice(0,50);
+    if (!p){ f.err.push(`Fila ${r+1}: ${rawC ? `el código ${rawC} no existe en el catálogo` : 'sin código'}${desc ? ` (${desc})` : ''}.`); continue; }
+    if (p.arch) warn.push(`Fila ${r+1}: ${p.c} está archivado.`);
+    const cant = parseNum(get(row,'cant')), tot = parseNum(get(row,'tot')), dsc = kxPct(get(row,'dsc'));
+    let pu = parseNum(get(row,'pu'));
+    if (!(pu > 0) && tot > 0 && cant > 0) pu = r4(tot / cant);
+    f.items.push({c:p.c, cant: isNaN(cant) ? 0 : cant, pu: isNaN(pu) ? '' : pu, dsc: isNaN(dsc) ? '' : dsc});
+  }
+  const vistos = new Map();
+  for (const f of facts.values()){
+    f.err.push(...kdErrores(f));
+    if (f.fechaTxt && !f.fecha) f.err.push(`No entiendo la fecha "${f.fechaTxt}" (usa DD/MM/AAAA).`);
+    const k = (f.prov || norm(f.provNew)) + '|' + norm(f.fact);
+    if (vistos.has(k)) f.err.push(`La factura ${f.fact} está dos veces en el archivo con datos distintos.`); else vistos.set(k, f);
+    f.ok = !f.err.length; f.sel = f.ok;
+  }
+  KX.facts = [...facts.values()]; KX.warn = warn;
+  kxRender();
+}
+function kxRender(){
+  const {facts, hd:{cols}, head} = KX, ok = facts.filter(f=>f.ok), nNew = new Set(facts.filter(f=>f.provNew).map(f=>norm(f.provNew))).size;
+  const col = k => cols[k] != null ? `<b>${esc(head[cols[k]])}</b>` : '<i>no está</i>';
+  $('kxSum').innerHTML = `<p><b>${esc(KX.file)}</b>${KX.sheet!==KX.file?` · hoja "${esc(KX.sheet)}"`:''} · proveedor: ${col('prov')} · factura: ${col('fact')} · fecha: ${col('fecha')} · código: ${col('c')} · cantidad: ${col('cant')} · costo: ${cols.pu!=null?col('pu'):col('tot')+' ÷ cantidad'}</p>
+    <div class="kpi"><span><b>${int(facts.length)}</b> ${facts.length===1?'factura':'facturas'}</span><span><b>${int(ok.length)}</b> listas</span>${facts.length-ok.length?`<span><b>${int(facts.length-ok.length)}</b> con errores</span>`:''}${nNew?`<span><b>${int(nNew)}</b> ${nNew===1?'proveedor nuevo':'proveedores nuevos'}</span>`:''}</div>`;
+  $('kxWarn').hidden = !KX.warn.length; $('kxWarn').innerHTML = KX.warn.slice(0,30).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('kxList').innerHTML = facts.length ? `<table class="kx-tb imp-tb"><thead><tr><th></th><th>Factura</th><th>Proveedor</th><th>Fecha</th><th>Tipo</th><th>Productos</th><th>Valor</th><th>Estado</th></tr></thead><tbody>${facts.map((f,i) => { const c = kdCalc(f), und = c.lines.reduce((s,l)=>s+l.cant,0);
+    return `<tr><td><input type="checkbox" data-kxs="${i}" ${f.sel?'checked':''} ${f.ok?'':'disabled'} aria-label="Registrar factura ${esc(f.fact)}"></td><td class="code">${esc(f.fact||'—')}</td>
+      <td>${esc(f.prov ? provName(f.prov) : f.provNew || '—')}${f.provNew?' <span class="pill new">nuevo</span>':''}</td><td>${esc(dlocal(f.fecha))}</td><td>${f.tipo==='ext'?'Exterior':'Local'}</td>
+      <td>${int(c.lines.length)} · ${int(und)} und</td><td>${f.tipo==='ext' ? money(c.subUsd)+' FOB' : money(c.total)}</td>
+      <td>${f.ok ? '<span class="pill kr">Lista</span>' : `<ul class="imp-warn">${f.err.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}${f.err.length>4?`<li>…y ${f.err.length-4} más</li>`:''}</ul>`}
+        ${f.items.length?`<button class="btn sm" type="button" data-kxe="${i}">Abrir en el editor</button>`:''}</td></tr>`; }).join('')}</tbody></table>`
+    : '<p class="hint">El archivo no tiene líneas con código y cantidad.</p>';
+  const n = facts.filter(f=>f.sel).length;
+  $('kx_ok').disabled = !n || !canWrite || !db || kBusy; $('kx_ok').textContent = n ? `Registrar ${int(n)} ${n===1?'factura':'facturas'}` : 'Registrar';
+}
+// Pasa una factura al editor de compra para completarla a mano (sin las líneas cuyo código no existe).
+function kxEditar(f){
+  const prev = kdLoad(f.tipo);
+  if (prev.items.length){ toast(`Ya tienes un borrador de compra ${f.tipo==='ext'?'al exterior':'local'} con ${prev.items.length} productos. Regístralo o vacíalo antes.`); return; }
+  if (f.provNew) toast(`Crea el proveedor ${f.provNew} en el editor (Proveedor → + Nuevo proveedor).`);
+  KD = {...kdNew(f.tipo), prov:f.prov, fact:f.fact, fecha:f.fecha, pago:f.pago, mon:f.mon, tc:f.tc, iva:f.iva, nota:f.nota, items:f.items.map(it=>({...it}))};
+  kdSave(); $('kxDlg').close();
+  location.hash = f.tipo==='ext' ? 'compra-exterior' : 'compra-local';
+}
+async function kxRegistrar(){
+  if (!KX || kBusy || !db || !canWrite) return;
+  const sel = KX.facts.filter(f => f.sel && f.ok), b = $('kx_ok');
+  kBusy = true; b.disabled = true;
+  const hechas = [], fallas = [];
+  try{
+    const nuevos = new Map();   // nombre normalizado → id
+    for (const f of sel){
+      if (f.provNew){
+        const k = norm(f.provNew);
+        if (!nuevos.has(k)){
+          const t = new Date().toISOString(), d = {nombre:f.provNew, ruc:f.provRuc, pais:'', contacto:'', tel:'', email:'', web:'', nota:'Creado al importar facturas', upd:t, creado:t, por: await myId()};
+          const id = (await db.collection('proveedores').add(d)).id; PROVS.push({id, ...d}); nuevos.set(k, id);
+        }
+        f.prov = nuevos.get(k); f.provNew = '';
+      }
+      b.textContent = `Registrando ${hechas.length + fallas.length + 1} de ${sel.length}…`;
+      const e = kdErrores(f);   // se vuelve a validar: otra persona pudo registrar la misma factura
+      if (e.length){ fallas.push(`${f.fact}: ${e[0]}`); continue; }
+      try{ hechas.push((await kGuardarCompra(f)).num); f.sel = false; f.ok = false; f.err = ['Registrada']; }
+      catch(err){ fallas.push(`${f.fact}: ${err.saved ? `se guardó como ${err.num}, pero falló al actualizar el stock` : 'no se pudo registrar'} (${err.message||''})`); if (err.saved){ f.sel = f.ok = false; } }
+    }
+  }catch(err){ fallas.push('No se pudo crear el proveedor: '+(err.message||'')); }
+  kBusy = false;
+  kRefresh();
+  if (!fallas.length){ $('kxDlg').close(); toast(`${int(hechas.length)} ${hechas.length===1?'factura registrada':'facturas registradas'}: ${hechas.join(', ')}`); return; }
+  KX.warn = [`Registradas: ${hechas.join(', ') || 'ninguna'}.`, ...fallas];
+  kxRender();
+}
+async function kxPlantilla(){
+  const btn = $('kxTpl'); btn.disabled = true;
+  try{
+    const X = await loadXlsx();
+    const ws = X.utils.aoa_to_sheet([['Proveedor','RUC','Factura','Fecha','Tipo','Forma de pago','Código interno','Descripción','Cantidad','Costo unitario','Descuento %','IVA %']]);
+    ws['!cols'] = [{wch:24},{wch:14},{wch:18},{wch:12},{wch:10},{wch:13},{wch:13},{wch:40},{wch:10},{wch:14},{wch:12},{wch:8}];
+    const ins = X.utils.aoa_to_sheet([
+      ['Cómo llenar la hoja Facturas'], [''],
+      ['1. Una fila por cada producto de la factura. Puedes poner varias facturas en la misma hoja.'],
+      ['2. Proveedor, RUC, Factura, Fecha, Tipo, Forma de pago e IVA % pueden ir solo en la primera fila de cada factura: las filas de abajo vacías repiten la anterior.'],
+      ['3. Código interno: el código de la tienda (CASC-001). También sirve el código de barras, el código de fábrica, el SKU o la REF de BRG.'],
+      ['4. Costo unitario: el precio de cada unidad SIN IVA, antes del descuento. Si solo tienes el total de la línea, pon una columna "Subtotal" y se divide para la cantidad.'],
+      ['5. Fecha: DD/MM/AAAA. Tipo: Local o Exterior (vacío = lo que elijas al importar). Forma de pago: Contado o Crédito.'],
+      ['6. Para compras al exterior el costo es FOB. Si la factura no está en dólares, agrega las columnas "Moneda" y "Tipo de cambio".'],
+      ['7. Si el proveedor no existe, se crea con el nombre y RUC de la fila. Los gastos de flete se agregan después abriendo la factura en el editor, antes de registrar.'],
+      ['8. Guarda y en Compras pulsa "Importar facturas (Excel)". Verás cada factura y sus errores antes de registrar.'],
+      [''], ['Ejemplo:'],
+      ['Proveedor | RUC | Factura | Fecha | Tipo | Forma de pago | Código interno | Descripción | Cantidad | Costo unitario | Descuento % | IVA %'],
+      ['Distribuidora XYZ | 1790012345001 | 001-002-000004567 | 15/12/2026 | Local | Crédito | CASC-001 | Casco ... | 2 | 85,50 | 5 | 15'],
+      ['(vacío) | (vacío) | (vacío) | (vacío) | (vacío) | (vacío) | PEDA-001 | Pedales ... | 4 | 22,00 | | '],
+    ]);
+    ins['!cols'] = [{wch:130}];
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Facturas'); X.utils.book_append_sheet(wb, ins, 'Instrucciones');
+    const data = new Blob([X.write(wb, {bookType:'xlsx', type:'array'})], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    await downloads.save({filename:'plantilla_facturas_compra.xlsx', data});
+  }catch(e){ toast(e && e.message || 'No se pudo descargar la plantilla.'); }
+  btn.disabled = false;
 }
 
 // ----- ver una compra registrada -----
@@ -4392,6 +4604,15 @@ $('kSeg').addEventListener('click', e => { const b = e.target.closest('button[da
 $('kNewL').addEventListener('click', () => location.hash = 'compra-local');
 $('kNewE').addEventListener('click', () => location.hash = 'compra-exterior');
 $('kiNew').addEventListener('click', () => kiCrear([]));
+$('kxFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) kxOpen(f); });
+$('kxTpl').addEventListener('click', kxPlantilla);
+['kx_tipo','kx_prov','kx_fecha'].forEach(id => $(id).addEventListener('change', kxAnalyze));
+$('kx_fact').addEventListener('input', kxAnalyze);
+$('kxList').addEventListener('change', e => { const c = e.target.closest('[data-kxs]'); if (c){ KX.facts[c.dataset.kxs].sel = c.checked; kxRender(); } });
+$('kxList').addEventListener('click', e => { const b = e.target.closest('[data-kxe]'); if (b) kxEditar(KX.facts[b.dataset.kxe]); });
+$('kx_ok').addEventListener('click', kxRegistrar);
+$('kx_cancel').addEventListener('click', () => $('kxDlg').close());
+$('kxDlg').addEventListener('cancel', e => { if (kBusy) e.preventDefault(); });
 $('kpQ').addEventListener('input', renderProvs);
 $('kpNew').addEventListener('click', () => openProv(null));
 $('kpList').addEventListener('click', e => { const c = e.target.closest('[data-prov]'); if (c) openProv(c.dataset.prov); });
