@@ -54,6 +54,10 @@ Estados de la importación: abierta → en tránsito → recibida → liquidada.
 - **Documentos adjuntos:** PDF de las facturas del exterior, la factura del courier, la guía o BL y el pago de aduana o la DAI, todo dentro del expediente.
 - **Seguimiento:** número de guía y fechas de compra, envío y llegada, para medir cuánto tarda cada envío.
 
+### Importar facturas desde Excel
+
+En Compras, **Importar facturas (Excel)** lee un Excel o CSV con una fila por línea de factura (puede traer varias facturas). **Plantilla de facturas** descarga el formato: Proveedor, RUC, Factura, Fecha, Tipo, Forma de pago, Código interno, Descripción, Cantidad, Costo unitario (sin IVA), Descuento %, IVA %. Las columnas se reconocen por nombre (también REF INTERNA, Código, Precio unitario, Subtotal, etc.) y las celdas vacías de la cabecera repiten la fila anterior. El producto se busca por código interno, código de barras, de fábrica, SKU o REF de BRG. Antes de registrar se ve cada factura con sus errores; las válidas se registran con la misma lógica que a mano, los proveedores que no existen se crean, y una factura con errores se puede abrir en el editor para completarla (por ejemplo, para agregar flete).
+
 ## Pendiente para después
 
 - Cuentas por pagar a proveedores (crédito, abonos, vencimientos).
