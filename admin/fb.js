@@ -105,7 +105,8 @@ async function shrink(blob, max){
   const img = await createImageBitmap(blob);
   const s = Math.min(1, max/Math.max(img.width, img.height));
   const cv = document.createElement('canvas'); cv.width=Math.round(img.width*s); cv.height=Math.round(img.height*s);
-  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,cv.width,cv.height); // PNG transparente: fondo blanco
+  cx.drawImage(img,0,0,cv.width,cv.height);
   return new Promise(r => cv.toBlob(r, 'image/jpeg', .78));
 }
 const assets = {
