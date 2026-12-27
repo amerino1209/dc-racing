@@ -1170,12 +1170,16 @@ label.chk.sm{font-size:.85rem}
   <form id="cliForm" autocomplete="off">
     <h3 id="cliDlgT">Nuevo cliente</h3>
     <div class="grid2">
-      <label class="f">Nombre o razón social <input id="c_nombre" required></label>
-      <label class="f">Cédula / RUC <input id="c_doc" inputmode="numeric"></label>
-      <label class="f">Teléfono <input id="c_tel" type="tel" inputmode="tel"></label>
-      <label class="f">Correo <input id="c_email" type="email"></label>
+      <label class="f">Cédula / RUC <input id="c_doc" inputmode="numeric" maxlength="13" placeholder="10 dígitos (cédula) o 13 (RUC)"></label>
+      <label class="f">Nombres completos o razón social <input id="c_nombre" required></label>
     </div>
     <label class="f">Dirección <input id="c_dir"></label>
+    <div class="grid2">
+      <label class="f">Ciudad <input id="c_ciudad"></label>
+      <label class="f">Provincia <select id="c_prov"><option value="">—</option><option>Azuay</option><option>Bolívar</option><option>Cañar</option><option>Carchi</option><option>Chimborazo</option><option>Cotopaxi</option><option>El Oro</option><option>Esmeraldas</option><option>Galápagos</option><option>Guayas</option><option>Imbabura</option><option>Loja</option><option>Los Ríos</option><option>Manabí</option><option>Morona Santiago</option><option>Napo</option><option>Orellana</option><option>Pastaza</option><option>Pichincha</option><option>Santa Elena</option><option>Santo Domingo de los Tsáchilas</option><option>Sucumbíos</option><option>Tungurahua</option><option>Zamora Chinchipe</option></select></label>
+      <label class="f">Teléfono <input id="c_tel" type="tel" inputmode="tel"></label>
+      <label class="f">Correo electrónico <input id="c_email" type="email"></label>
+    </div>
     <label class="f">Notas <textarea id="c_nota" rows="2" placeholder="Ej. equipo, bicicleta que usa, preferencias"></textarea></label>
     <div id="cliHistW" hidden>
       <div class="kpi" id="cliKpi"></div>
@@ -2971,7 +2975,7 @@ async function histCsv(){
 // ---------- clientes ----------
 let CLIS = [], selCli = null, cliEdit = null, cliAfter = null;
 try{ selCli = JSON.parse(localStorage.getItem('dcr-cliente')||'null'); }catch(_){ selCli = null; }
-const cliText = c => [c.nombre, c.doc, c.tel, c.email].filter(Boolean).join(' ');
+const cliText = c => [c.nombre, c.doc, c.tel, c.email, c.ciudad].filter(Boolean).join(' ');
 function cliSearch(q, max){
   const terms = norm(q).split(/\s+/).filter(Boolean);
   const r = terms.length ? CLIS.filter(c => { const h=norm(cliText(c)); return terms.every(t=>h.includes(t)); }) : CLIS.slice();
@@ -3000,7 +3004,7 @@ function renderClientes(){
   $('cliNew').hidden = !canWrite || !db;
   $('cliList').innerHTML = rows.length ? rows.map(c=>`<div class="card cli-card" role="button" tabindex="0" data-cli="${esc(c.id)}">
       <h4>${esc(c.nombre)}</h4>${D.get(c.id) ? `<span><span class="pill debe">Debe ${money(D.get(c.id))}</span></span>` : ''}
-      <span class="sub">${esc([c.doc&&('Cédula/RUC '+c.doc), c.tel, c.email].filter(Boolean).join(' · ')||'Sin datos de contacto')}</span>
+      <span class="sub">${esc([c.doc&&('Cédula/RUC '+c.doc), c.ciudad, c.tel, c.email].filter(Boolean).join(' · ')||'Sin datos de contacto')}</span>
       ${c.nota?`<span class="hint">${esc(c.nota)}</span>`:''}
     </div>`).join('') : `<div class="empty">${CLIS.length?'Ningún cliente coincide con la búsqueda.':'Todavía no hay clientes. Crea el primero con “+ Nuevo cliente” o desde una venta.'}</div>`;
 }
@@ -3009,8 +3013,8 @@ async function openCli(id, nombre, after){
   cliEdit = c ? c.id : null; cliAfter = after || null;
   $('cliDlgT').textContent = c ? 'Cliente' : 'Nuevo cliente';
   $('c_nombre').value = c ? (c.nombre||'') : (nombre||'');
-  $('c_doc').value = c?.doc||''; $('c_tel').value = c?.tel||''; $('c_email').value = c?.email||''; $('c_dir').value = c?.dir||''; $('c_nota').value = c?.nota||'';
-  $('cliForm').querySelectorAll('input,textarea').forEach(el=>el.disabled = !canWrite);
+  $('c_doc').value = c?.doc||''; $('c_tel').value = c?.tel||''; $('c_email').value = c?.email||''; $('c_dir').value = c?.dir||''; $('c_ciudad').value = c?.ciudad||''; $('c_prov').value = c?.prov||''; $('c_nota').value = c?.nota||'';
+  $('cliForm').querySelectorAll('input,textarea,select').forEach(el=>el.disabled = !canWrite);
   $('cliSave').hidden = !canWrite; $('cliDel').hidden = !c || !canWrite; $('cliDelBox').hidden = true;
   $('cliHistW').hidden = !c; $('cliHist').innerHTML = ''; $('cliKpi').textContent = c ? 'Cargando compras…' : '';
   $('cliDlg').showModal();
@@ -3030,8 +3034,9 @@ async function loadCliHist(c){
 async function saveCli(e){
   e.preventDefault();
   if (!db || !canWrite) return;
-  const d = {nombre:$('c_nombre').value.trim(), doc:$('c_doc').value.trim(), tel:$('c_tel').value.trim(), email:$('c_email').value.trim(), dir:$('c_dir').value.trim(), nota:$('c_nota').value.trim(), upd:new Date().toISOString()};
+  const d = {nombre:$('c_nombre').value.trim(), doc:$('c_doc').value.trim(), tel:$('c_tel').value.trim(), email:$('c_email').value.trim(), dir:$('c_dir').value.trim(), ciudad:$('c_ciudad').value.trim(), prov:$('c_prov').value, nota:$('c_nota').value.trim(), upd:new Date().toISOString()};
   if (!d.nombre){ $('c_nombre').focus(); return; }
+  if (/^\d+$/.test(d.doc) && d.doc.length!==10 && d.doc.length!==13){ toast('La cédula tiene 10 dígitos y el RUC 13. Revisa el número (un pasaporte puede llevar letras).'); $('c_doc').focus(); return; }
   if (d.doc){ const dup = CLIS.find(c=>c.id!==cliEdit && c.doc && c.doc===d.doc); if (dup){ toast(`Ya existe un cliente con esa cédula/RUC: ${dup.nombre}`); return; } }
   $('cliSave').disabled = true;
   try{
