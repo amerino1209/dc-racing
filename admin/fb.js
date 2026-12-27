@@ -96,6 +96,13 @@ const db = {
       add: async d => ({id: (await F.addDoc(c, d)).id}),
     });
   },
+  // Guarda un documento con número correlativo sin saltos: contador y documento van en la misma transacción (necesita conexión)
+  addSeq: (counter, col, make) => F.runTransaction(fs, async tx => {
+    const r = F.doc(fs, 'contadores', counter), s = await tx.get(r);
+    const n = ((s.exists() && s.data().n) || 0) + 1, d = F.doc(F.collection(fs, col));
+    tx.set(r, {n}); tx.set(d, make(n));
+    return {id: d.id, n};
+  }),
 };
 
 // ---------- fotos tomadas en la herramienta: se guardan comprimidas en Firestore ----------
