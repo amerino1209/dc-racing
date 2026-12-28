@@ -632,7 +632,7 @@ label.chk.sm{font-size:.85rem}
     <a href="#productos" id="tabP">Productos</a>
     <a href="#inventarios" id="tabI" class="sub">Inventario<span class="n" id="invOpenN" hidden></span></a>
     <a href="#categorias" id="tabT">Marcas y categorías</a>
-    <a href="#compras" id="tabK">Compras</a>
+    <a href="#compras" id="tabK">Compras<span class="n" id="cxpN" hidden title="Facturas de proveedores vencidas o que vencen hoy"></span></a>
   </div>
   <div class="side-g">
     <span class="side-t">Ventas</span>
@@ -855,7 +855,7 @@ label.chk.sm{font-size:.85rem}
     <div id="kMain">
       <div class="catbar"><h2>Compras</h2><div class="meta" id="kMeta"></div></div>
       <div class="seg k-seg" role="group" aria-label="Sección de compras" id="kSeg">
-        <button type="button" data-k="lista">Compras</button><button type="button" data-k="imp">Importaciones</button><button type="button" data-k="prov">Proveedores</button><button type="button" data-k="prop">Por pedir <span class="n" id="kPropN">0</span></button>
+        <button type="button" data-k="lista">Compras</button><button type="button" data-k="imp">Importaciones</button><button type="button" data-k="prov">Proveedores</button><button type="button" data-k="prop">Por pedir <span class="n" id="kPropN">0</span></button><button type="button" data-k="cxp">Por pagar</button>
       </div>
       <div id="kPaneL">
         <div class="k-tools">
@@ -878,6 +878,7 @@ label.chk.sm{font-size:.85rem}
         <div class="cli-list" id="kpList"></div>
       </div>
       <div id="kPaneR" hidden><div class="card soon" id="kPropBody"></div></div>
+      <div id="kPaneX" hidden></div>
     </div>
 
     <div id="kEd" hidden>
@@ -888,7 +889,7 @@ label.chk.sm{font-size:.85rem}
           <label class="f">Proveedor <select id="ke_prov"></select></label>
           <label class="f">N.º de factura <input id="ke_fact" placeholder="ej. 001-001-000123" autocomplete="off"></label>
           <label class="f">Fecha de la factura <input id="ke_fecha" type="date"></label>
-          <div class="f">Forma de pago<div class="seg" role="group" aria-label="Forma de pago" id="ke_pago"><button type="button" data-p="contado">Contado</button><button type="button" data-p="credito">Crédito</button></div></div>
+          <div class="f">Forma de pago<div class="seg" role="group" aria-label="Forma de pago" id="ke_pago"><button type="button" data-p="contado">Contado</button><button type="button" data-p="credito">Crédito</button><button type="button" data-p="anticipo" title="Compras al exterior: pagaste la orden antes de recibir la factura">Orden pagada (anticipo)</button></div></div>
         </div>
         <div class="grid4" id="keMon">
           <label class="f">Moneda <select id="ke_mon"><option value="USD">USD · dólar</option><option value="CNY">CNY · yuan</option><option value="EUR">EUR · euro</option></select></label>
@@ -1245,6 +1246,7 @@ label.chk.sm{font-size:.85rem}
       <label class="f">Persona de contacto <input id="pv_contacto"></label>
       <label class="f">Teléfono / WhatsApp <input id="pv_tel" type="tel" inputmode="tel"></label>
       <label class="f">Correo <input id="pv_email" type="email"></label>
+      <label class="f">Plazo de crédito (días) <input id="pv_plazo" type="number" min="0" step="1" inputmode="numeric" placeholder="30"></label>
     </div>
     <label class="f">Sitio web <input id="pv_web" placeholder="ej. brgstore.com"></label>
     <label class="f">Notas <textarea id="pv_nota" rows="2" placeholder="Ej. condiciones de pago, tiempos de entrega"></textarea></label>
@@ -3236,9 +3238,10 @@ function renderRep(){
     <div class="r-grid">
       <div class="card"><h4>Productos sin ventas en el periodo</h4><p class="sub" style="white-space:normal">${int(parados.length)} ${parados.length===1?"producto":"productos"} con stock y sin ventas · ${money(r2(parados.reduce((s,x)=>s+x.val,0)))} a costo.</p>
         <div class="r-tbl"><table class="tbl"><tr><th>Producto</th><th class="n">Stock</th><th class="n">A costo</th></tr>${parados.slice(0,30).map(({p,val})=>`<tr><td><span class="code">${esc(p.c)}</span> ${esc(displayName(p))}</td><td class="n">${int(p.q)}</td><td class="n">${money(val)}</td></tr>`).join('')}</table></div>${parados.length>30?`<p class="hint">Los 30 de más valor.</p>`:''}</div>
-      <div class="card"><h4>Por cobrar y saldos a favor</h4><p class="hint">A hoy, sin importar el periodo.</p>
+      <div class="card"><h4>Por cobrar y por pagar</h4><p class="hint">A hoy, sin importar el periodo.</p>
         <table class="tbl"><tr><th>Te deben</th><th class="n">Saldo</th></tr>${[...debe.values()].sort((a,b)=>b.v-a.v).map(x=>`<tr><td>${esc(x.n)} <small class="hint">${x.ventas} ${x.ventas===1?'venta':'ventas'}</small></td><td class="n">${money(x.v)}</td></tr>`).join('') || '<tr><td class="hint">Nadie debe.</td></tr>'}</table>
-        <table class="tbl" style="margin-top:10px"><tr><th>Saldo a favor de clientes</th><th class="n">Saldo</th></tr>${favor.map(c=>`<tr><td>${esc(c.nombre)}</td><td class="n">${money(c.favor)}</td></tr>`).join('') || '<tr><td class="hint">Ninguno.</td></tr>'}</table></div>
+        <table class="tbl" style="margin-top:10px"><tr><th>Saldo a favor de clientes</th><th class="n">Saldo</th></tr>${favor.map(c=>`<tr><td>${esc(c.nombre)}</td><td class="n">${money(c.favor)}</td></tr>`).join('') || '<tr><td class="hint">Ninguno.</td></tr>'}</table>
+        <table class="tbl" style="margin-top:10px"><tr><th>Le debes a proveedores</th><th class="n">Saldo</th></tr>${cxpTodos().filter(x=>x.deuda>0).map(x=>`<tr><td><a href="#por-pagar-${esc(x.id)}">${esc(x.nombre)}</a></td><td class="n">${money(x.deuda)}</td></tr>`).join('') || '<tr><td class="hint">Nada.</td></tr>'}</table></div>
       <div class="card"><h4>Devoluciones</h4>${dvs.length ? `<table class="tbl"><tr><th>Motivo</th><th class="n">Total</th></tr>${[...motivos].sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<tr><td>${esc(m)}</td><td class="n">${money(v)}</td></tr>`).join('')}</table>
         <div class="list" style="margin-top:10px">${dvs.sort((a,b)=>String(b.t).localeCompare(String(a.t))).map(d=>`<div class="venta" data-dv="${esc(d.id)}" role="button" tabindex="0"><time class="hint">${esc(fdate(d.t))}</time><span class="r-main"><span class="sub"><span class="code">${esc(d.num||'')}</span> · venta ${esc(d.ventaNum||'')} · ${esc((d.items||[]).map(it=>`${it.cant} × ${it.n||it.c}${it.dest==='danado'?' (dañado)':''}`).join(' · '))}</span><span class="hint">${esc(d.cliente?.nombre||'Consumidor final')} · ${esc(d.mot||'')}</span></span><span class="r-side"><b>${money(d.total)}</b></span></div>`).join('')}</div>` : '<p class="hint">Sin devoluciones en el periodo.</p>'}</div>
     </div>`;
@@ -4466,7 +4469,7 @@ const IPASOS = [['abierta','Abierta'],['transito','En tránsito'],['recibida','R
 const ITIPO = {courier:'Courier categoría C', consumo:'Importación a consumo'};
 const VA = {costo:'Va al costo', iva:'Crédito de IVA', aparte:'Aparte (no suma)'};
 const RECL = {pendiente:'Pendiente', repuesto:'Repuesto', nc:'Nota de crédito', rechazado:'Rechazado'};
-const ADJT = {factura:'Factura del proveedor', courier:'Factura del courier', guia:'Guía o BL', aduana:'Pago de aduana o DAI', otro:'Otro documento'};
+const ADJT = {factura:'Factura del proveedor', courier:'Factura del courier', guia:'Guía o BL', aduana:'Pago de aduana o DAI', comprobante:'Comprobante de pago', otro:'Otro documento'};
 const GPRE = {
   courier: [['Factura del courier (flete, trámites, manejo)','costo'],['Aranceles (pago a la aduana)','costo'],['FODINFA','costo'],['IVA (pago a la aduana)','iva'],['ISD del pago al proveedor (por definir con el contador)','aparte']],
   consumo: [['Flete internacional','costo'],['Seguro internacional','costo'],['Agente de aduana','costo'],['Bodegaje','costo'],['Transporte interno','costo'],['Aranceles (DAI)','costo'],['FODINFA (DAI)','costo'],['IVA (DAI)','iva'],['ISD del pago al proveedor (por definir con el contador)','aparte']],
@@ -4538,11 +4541,11 @@ function kRender(r){
   if (r.imp){ kiOpen(r.imp); return; }
   const s = r.k || 'lista';
   segSet('kSeg','k',s);
-  $('kPaneL').hidden = s!=='lista'; $('kPaneI').hidden = s!=='imp'; $('kPaneP').hidden = s!=='prov'; $('kPaneR').hidden = s!=='prop';
+  $('kPaneL').hidden = s!=='lista'; $('kPaneI').hidden = s!=='imp'; $('kPaneP').hidden = s!=='prov'; $('kPaneR').hidden = s!=='prop'; $('kPaneX').hidden = s!=='cxp';
   $('kPropN').textContent = PROP.size;
   const act = COMPRAS.filter(k=>k.estado!=='anulada');
   $('kMeta').textContent = `${int(act.length)} ${act.length===1?'compra':'compras'} · ${int(act.filter(k=>k.estado==='transito').length)} en tránsito`;
-  if (s==='lista') kRenderList(); else if (s==='imp') kiRenderList(); else if (s==='prov') renderProvs(); else renderCompras();
+  if (s==='lista') kRenderList(); else if (s==='imp') kiRenderList(); else if (s==='prov') renderProvs(); else if (s==='cxp') renderCxp(r.pv); else renderCompras();
 }
 function kRefresh(){ const r = route(); if (r.view==='K' && !r.ed) kRender(r); else if (r.view==='K' && r.ed && KD) kdFillProv(); }
 function kRenderList(){
@@ -4687,6 +4690,7 @@ async function kGuardarCompra(d){
   const doc = {num, tipo:d.tipo, prov:{id:d.prov, nombre:provName(d.prov)}, fact:String(d.fact).trim(), fecha:d.fecha, pago:d.pago, mon: local ? 'USD' : d.mon, tc: c.tc,
     items: c.lines.map(l => ({c:l.c, n:displayName(l.p), cant:l.cant, pu:Number(l.pu), dsc:Number(l.dsc)||0, neto:l.neto, usd:l.usd, cf:l.cf})),
     subtotal:c.subtotal, subUsd:c.subUsd, nota:String(d.nota||'').trim(), estado: local ? 'registrada' : 'transito', imp:null, creado:now, por:uid};
+  if (d.pago==='credito' || d.pago==='anticipo') doc.cxp = {v: local ? c.total : c.subUsd, venc: addDias(d.fecha, d.pago==='anticipo' ? 0 : plazoDe(d.prov))};
   if (local) Object.assign(doc, {gastos:{flete:Number(d.flete)||0, otro:Number(d.otro)||0, otroN:String(d.otroN||'').trim()}, gastosTot:c.gastos, ivaPct:Number(d.iva)||0, iva:c.iva, total:c.total});
   let id = null;
   try{
@@ -4792,7 +4796,7 @@ function kxAnalyze(){
       const pv = (ruc && PROVS.find(p => p.ruc && String(p.ruc).trim()===ruc)) || (provTxt && PROVS.find(p => norm(p.nombre)===norm(provTxt))) || (!provTxt && !ruc && PROVS.find(p => p.id===def.prov)) || null;
       const ivaV = kxPct(cell('iva')), mon = String(cell('mon')).trim().toUpperCase() || 'USD', tc = parseNum(cell('tc'));
       f = {tipo, prov: pv ? pv.id : '', provNew: !pv && provTxt ? provTxt : '', provRuc: ruc, fact, fecha, fechaTxt: String(cell('fecha')).trim(),
-        pago: /cred/.test(norm(cell('pago'))) ? 'credito' : 'contado', mon: tipo==='ext' ? mon : 'USD', tc: tipo==='ext' && tc > 0 ? tc : 1,
+        pago: /cred/.test(norm(cell('pago'))) ? 'credito' : /antic|orden/.test(norm(cell('pago'))) ? 'anticipo' : 'contado', mon: tipo==='ext' ? mon : 'USD', tc: tipo==='ext' && tc > 0 ? tc : 1,
         items:[], flete:'', otro:'', otroN:'', iva: tipo==='ext' ? 0 : (ivaV >= 0 && ivaV <= 30 ? ivaV : (CFG.iva ?? 15)), nota: `Importada de ${KX.file}`, err:[], filas:[]};
       if (String(cell('iva')).trim() && !(ivaV >= 0 && ivaV <= 30) && tipo!=='ext') f.err.push(`El IVA "${cell('iva')}" no es un porcentaje válido.`);
       facts.set(key, f);
@@ -4883,7 +4887,7 @@ async function kxPlantilla(){
       ['2. Proveedor, RUC, Factura, Fecha, Tipo, Forma de pago e IVA % pueden ir solo en la primera fila de cada factura: las filas de abajo vacías repiten la anterior.'],
       ['3. Código interno: el código de la tienda (CASC-001). También sirve el código de barras, el código de fábrica, el SKU o la REF de BRG.'],
       ['4. Costo unitario: el precio de cada unidad SIN IVA, antes del descuento. Si solo tienes el total de la línea, pon una columna "Subtotal" y se divide para la cantidad.'],
-      ['5. Fecha: DD/MM/AAAA. Tipo: Local o Exterior (vacío = lo que elijas al importar). Forma de pago: Contado o Crédito.'],
+      ['5. Fecha: DD/MM/AAAA. Tipo: Local o Exterior (vacío = lo que elijas al importar). Forma de pago: Contado, Crédito o Anticipo.'],
       ['6. Para compras al exterior el costo es FOB. Si la factura no está en dólares, agrega las columnas "Moneda" y "Tipo de cambio".'],
       ['7. Si el proveedor no existe, se crea con el nombre y RUC de la fila. Los gastos de flete se agregan después abriendo la factura en el editor, antes de registrar.'],
       ['8. Guarda y en Compras pulsa "Importar facturas (Excel)". Verás cada factura y sus errores antes de registrar.'],
@@ -4911,7 +4915,7 @@ function kvRender(id){
   $('kvMeta').innerHTML = pillK(KEST, k.estado);
   const puede = canWrite && db && (k.estado==='registrada' || (k.estado==='transito' && (!imp || imp.estado!=='liquidada')));
   $('kvBody').innerHTML = `
-    <div class="kpi k-head"><span>${ext?'Compra al exterior':'Compra local'}</span><span>Proveedor <b><button type="button" class="lnk" data-prov="${esc(k.prov?.id||'')}">${esc(k.prov?.nombre||'—')}</button></b></span><span>Factura <b>${esc(k.fact||'—')}</b></span><span>Fecha <b>${esc(dlocal(k.fecha))}</b></span><span>Pago <b>${k.pago==='credito'?'Crédito':'Contado'}</b></span>${ext?`<span>Moneda <b>${esc(mon)}</b>${mon!=='USD'?` · ${fmt(k.tc)} por USD`:''}</span>`:''}</div>
+    <div class="kpi k-head"><span>${ext?'Compra al exterior':'Compra local'}</span><span>Proveedor <b><button type="button" class="lnk" data-prov="${esc(k.prov?.id||'')}">${esc(k.prov?.nombre||'—')}</button></b></span><span>Factura <b>${esc(k.fact||'—')}</b></span><span>Fecha <b>${esc(dlocal(k.fecha))}</b></span><span>Pago <b>${PAGOT[k.pago]||'Contado'}</b>${cxpNota(k)}</span>${ext?`<span>Moneda <b>${esc(mon)}</b>${mon!=='USD'?` · ${fmt(k.tc)} por USD`:''}</span>`:''}</div>
     ${ext ? `<p class="k-note">${imp ? `Llega en la importación <a href="#imp-${esc(imp.id)}"><b>${esc(imp.num)}</b></a> ${pillK(IEST, imp.estado)}` : (k.estado==='transito' ? `Todavía no está en ninguna importación. ${canWrite?'<button class="btn sm" type="button" id="kvNewImp">Crear importación con esta compra</button>':''}` : '')}</p>` : ''}
     <div class="k-rec-w"><table class="k-rec"><thead><tr><th>Producto</th><th>Cant.</th><th>${ext?'FOB c/u':'Precio c/u'}</th><th>Desc.</th><th>Subtotal</th><th>${ext?'FOB c/u USD':'Costo final c/u'}</th>${k.recep?'<th>Stock</th><th>Costo prom.</th>':''}</tr></thead><tbody>
       ${(k.items||[]).map(it => { const r = rec.get(it.c); return `<tr><td><button type="button" class="lnk" data-open="${esc(it.c)}"><span class="code">${esc(it.c)}</span></button><br>${esc(it.n||'')}</td><td>${int(it.cant)}</td><td>${m(it.pu)}</td><td>${it.dsc?fmt(it.dsc)+' %':''}</td><td>${m(r2((it.neto||0)*it.cant))}</td><td><b>${money(it.cf)}</b></td>${k.recep?`<td>${r?`${int(r.qA)} → ${int(r.qD)}`:''}</td><td>${r?`${money(r.kA)} → ${money(r.kD)}`:''}</td>`:''}</tr>`; }).join('')}
@@ -5138,7 +5142,7 @@ function adjHtml(tipo, id){
   const list = ADJS.filter(a => a[tipo]===id && a.ok).sort((a,b)=>String(a.t).localeCompare(String(b.t)));
   return `<fieldset class="k-adj" data-adj="${tipo}" data-id="${esc(id)}"><legend>Documentos adjuntos</legend>
     ${list.length ? `<div class="k-list">${list.map(a=>`<div class="k-mini"><button type="button" class="lnk" data-adl="${esc(a.id)}">📄 ${esc(a.n)}</button><span class="hint">${esc(ADJT[a.tipo]||'')} · ${fmt(a.size/1048576)} MB</span>${canWrite?`<button class="btn sm" type="button" data-adx="${esc(a.id)}">Quitar</button>`:''}</div>`).join('')}</div>` : '<p class="hint">Sin documentos todavía.</p>'}
-    ${canWrite && db ? `<div class="filters"><select data-adt aria-label="Tipo de documento">${Object.entries(ADJT).map(([k,t])=>`<option value="${k}"${(tipo==='compra'?'factura':'courier')===k?' selected':''}>${esc(t)}</option>`).join('')}</select><label class="btn sm filebtn"><span>Adjuntar PDF o foto</span><input type="file" accept="application/pdf,image/*" data-adf></label><span class="hint">Hasta 5 MB.</span></div>` : ''}
+    ${canWrite && db ? `<div class="filters"><select data-adt aria-label="Tipo de documento">${Object.entries(ADJT).map(([k,t])=>`<option value="${k}"${({compra:'factura', pago:'comprobante'}[tipo]||'courier')===k?' selected':''}>${esc(t)}</option>`).join('')}</select><label class="btn sm filebtn"><span>Adjuntar PDF o foto</span><input type="file" accept="application/pdf,image/*" data-adf></label><span class="hint">Hasta 5 MB.</span></div>` : ''}
   </fieldset>`;
 }
 const fileB64 = f => new Promise((ok,ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]||''); r.onerror = ko; r.readAsDataURL(f); });
@@ -5170,7 +5174,7 @@ async function adjQuitar(id){
   try{ for (let i=0; i<a.partes; i++) await db.collection('adjuntos_p').doc(`${id}_${i}`).delete(); await db.collection('adjuntos').doc(id).delete(); ADJS = ADJS.filter(x=>x.id!==id); kRefreshDetail(); toast('Documento quitado'); }
   catch(err){ toast('No se pudo quitar: '+(err && err.message || '')); }
 }
-function kRefreshDetail(){ const r = route(); if (r.ver) kvRender(r.ver); else if (r.imp && IM) kiRender(); }
+function kRefreshDetail(){ const r = route(); if (r.ver) kvRender(r.ver); else if (r.imp && IM) kiRender(); else if (r.view==='K' && r.k==='cxp') renderCxp(r.pv); }
 
 // ----- proveedores -----
 let provEdit = null, provAfter = null;
@@ -5189,7 +5193,7 @@ function openProv(id, nombre, after){
   provEdit = p ? p.id : null; provAfter = after || null;
   $('provDlgT').textContent = p ? 'Proveedor' : 'Nuevo proveedor';
   $('pv_nombre').value = p ? (p.nombre||'') : (nombre||'');
-  ['ruc','pais','contacto','tel','email','web','nota'].forEach(k => $('pv_'+k).value = p?.[k] || '');
+  ['ruc','pais','contacto','tel','email','web','nota','plazo'].forEach(k => $('pv_'+k).value = p?.[k] || '');
   $('provForm').querySelectorAll('input,textarea').forEach(el => el.disabled = !canWrite);
   $('provSave').hidden = !canWrite; $('provDel').hidden = !p || !canWrite; $('provDelBox').hidden = true;
   const ks = p ? COMPRAS.filter(k=>k.prov?.id===p.id).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))) : [];
@@ -5203,7 +5207,7 @@ function openProv(id, nombre, after){
 async function saveProv(e){
   e.preventDefault(); if (!db || !canWrite) return;
   const d = {nombre:$('pv_nombre').value.trim(), upd:new Date().toISOString()};
-  ['ruc','pais','contacto','tel','email','web','nota'].forEach(k => d[k] = $('pv_'+k).value.trim());
+  ['ruc','pais','contacto','tel','email','web','nota','plazo'].forEach(k => d[k] = $('pv_'+k).value.trim());
   if (!d.nombre){ $('pv_nombre').focus(); return; }
   const dup = PROVS.find(p => p.id!==provEdit && (norm(p.nombre)===norm(d.nombre) || (d.ruc && p.ruc===d.ruc)));
   if (dup){ toast(`Ya existe el proveedor ${dup.nombre}`); return; }
@@ -5225,8 +5229,163 @@ async function delProv(){
   catch(err){ toast('No se pudo eliminar: '+(err.message||'')); }
 }
 
+// ----- cuentas por pagar (docs/cuentas-por-pagar.md) -----
+// La deuda nace de cada compra a Crédito u Orden pagada (campo cxp); las compras viejas sin cxp ya estaban pagadas.
+// Cada proveedor es una cuenta corriente: sus pagos (colección pagosprov) se aplican a la factura que vence primero; lo que sobra es anticipo a favor.
+let PAGOSP = [];
+const PAGOT = {contado:'Contado', credito:'Crédito', anticipo:'Orden pagada (anticipo)'};
+const PFORMAS = ['Efectivo de caja','Transferencia','Tarjeta de crédito','PayPal','Nota de crédito'];
+const ISD_PCT = 5;
+const addDias = (s, n) => { const d = new Date((s||hoyStr())+'T12:00:00'); d.setDate(d.getDate()+(Number(n)||0)); return dayStr(d); };
+const plazoDe = pid => { const v = PROVS.find(p=>p.id===pid)?.plazo; return v != null && v !== '' && isFinite(v) ? Math.max(0, Number(v)) : 30; };
+const pagoNum = p => p.num || ('P-' + String(p.id||'').slice(0,6));
+function cxpDe(pid){
+  const fs = COMPRAS.filter(k => k.cxp && k.estado!=='anulada' && k.prov?.id===pid)
+    .map(k => ({k, v:r2(k.cxp.v), venc:k.cxp.venc, saldo:r2(k.cxp.v)}))
+    .sort((a,b) => String(a.venc).localeCompare(String(b.venc)) || String(a.k.num).localeCompare(String(b.k.num)));
+  const ps = PAGOSP.filter(p => p.prov?.id===pid).sort((a,b) => String(a.fecha).localeCompare(String(b.fecha)) || String(a.t).localeCompare(String(b.t)));
+  let disp = r2(ps.filter(p=>!p.anul).reduce((s,p)=>s+(Number(p.v)||0),0));
+  fs.forEach(f => { const a = Math.min(f.saldo, disp); f.saldo = r2(f.saldo - a); disp = r2(disp - a); });
+  const pend = fs.filter(f => f.saldo > 0);
+  return {fs, pend, ps, deuda:r2(pend.reduce((s,f)=>s+f.saldo,0)), favor:disp};
+}
+function cxpTodos(){
+  const ids = new Set([...COMPRAS.filter(k=>k.cxp).map(k=>k.prov?.id), ...PAGOSP.map(p=>p.prov?.id)].filter(Boolean));
+  return [...ids].map(id => ({id, nombre: provName(id) || COMPRAS.find(k=>k.prov?.id===id)?.prov?.nombre || PAGOSP.find(p=>p.prov?.id===id)?.prov?.nombre || '—', ...cxpDe(id)}))
+    .sort((a,b) => b.deuda - a.deuda || byNombre(a,b));
+}
+const cxpDias = venc => diasEntre(hoyStr(), venc);   // negativo: vencida hace N días
+const vencTxt = venc => { const d = cxpDias(venc); return d < 0 ? `vencida hace ${int(-d)} ${d===-1?'día':'días'}` : d === 0 ? 'vence hoy' : `vence en ${int(d)} ${d===1?'día':'días'}`; };
+const vencCls = venc => { const d = cxpDias(venc); return d < 0 ? 'dup' : d <= 7 ? 'kb' : 'kr'; };
+function cxpNota(k){
+  if (!k.cxp || k.estado==='anulada') return '';
+  const f = cxpDe(k.prov?.id).fs.find(x => x.k.id===k.id); if (!f) return '';
+  return ` <a href="#por-pagar-${esc(k.prov.id)}">${f.saldo > 0 ? `debes ${money(f.saldo)}, ${vencTxt(f.venc)}` : 'pagada'}</a>`;
+}
+function cxpBadge(){
+  const n = cxpTodos().reduce((s,x) => s + x.pend.filter(f => cxpDias(f.venc) <= 0).length, 0);
+  $('cxpN').hidden = !n || !OWN; $('cxpN').textContent = n;
+}
+const cxpBuckets = pend => { const B = [['Por vencer',0],['1–30 días',0],['31–60 días',0],['61–90 días',0],['Más de 90 días',0]];
+  pend.forEach(f => { const d = -cxpDias(f.venc), i = d <= 0 ? 0 : d <= 30 ? 1 : d <= 60 ? 2 : d <= 90 ? 3 : 4; B[i][1] = r2(B[i][1] + f.saldo); }); return B; };
+function pagoRow(p, w){
+  return `<tr${p.anul?' style="opacity:.55"':''}><td>${esc(dlocal(p.fecha))}</td><td><span class="code">${esc(pagoNum(p))}</span> ${esc(p.prov?.nombre||'')}<br><span class="hint">${esc(p.f)}${p.ref?` · ${esc(p.ref)}`:''}${p.isd?` · ISD ${money(p.isd)}`:''}${p.anul?` · <b>anulado</b>: ${esc(p.anul.motivo||'')}`:''}</span></td><td class="n">${money(p.v)}</td><td class="n">${w && !p.anul ? `<button class="btn sm" type="button" data-panul="${esc(p.id)}">Anular</button>` : ''}</td></tr>`;
+}
+function renderCxp(pid){
+  const box = $('kPaneX'), w = canWrite && db;
+  if (pid) return renderCxpProv(pid);
+  const all = cxpTodos(), pend = all.flatMap(x => x.pend.map(f => ({...f, x}))), sum = l => r2(l.reduce((s,f)=>s+f.saldo,0));
+  const venc = sum(pend.filter(f=>cxpDias(f.venc)<0)), sem = sum(pend.filter(f=>{ const d = cxpDias(f.venc); return d >= 0 && d <= 7; }));
+  const anio = String(new Date().getFullYear()), isd = r2(PAGOSP.filter(p=>!p.anul && String(p.fecha).startsWith(anio)).reduce((s,p)=>s+(Number(p.isd)||0),0));
+  const favor = r2(all.reduce((s,x)=>s+x.favor,0));
+  const recientes = [...PAGOSP].sort((a,b)=>String(b.t).localeCompare(String(a.t))).slice(0,20);
+  box.innerHTML = `
+    <div class="k-tools">
+      <div class="kpi"><span>Debes <b>${money(sum(pend))}</b></span><span>Vencido <b${venc?' style="color:var(--accent)"':''}>${money(venc)}</b></span><span>Vence en 7 días <b>${money(sem)}</b></span>${favor?`<span>Anticipos a favor <b>${money(favor)}</b></span>`:''}<span>ISD pagado en ${anio} <b>${money(isd)}</b></span></div>
+      <div class="filters">${w?'<button class="btn primary" type="button" data-ppay="">+ Registrar pago</button>':''}</div>
+    </div>
+    <div class="r-grid">
+      <div class="card"><h4>Por proveedor</h4>
+        <div class="r-tbl"><table class="tbl"><tr><th>Proveedor</th><th class="n">Saldo</th><th class="n">Vencido</th><th>Próximo vencimiento</th></tr>
+        ${all.filter(x=>x.deuda>0 || x.favor>0).map(x => { const v = sum(x.pend.filter(f=>cxpDias(f.venc)<0)), nx = x.pend[0];
+          return `<tr><td><a href="#por-pagar-${esc(x.id)}"><b>${esc(x.nombre)}</b></a>${x.favor?`<br><span class="hint">anticipo a favor ${money(x.favor)}</span>`:''}</td><td class="n">${money(x.deuda)}</td><td class="n">${v?money(v):''}</td><td>${nx?`<span class="pill ${vencCls(nx.venc)}">${esc(dlocal(nx.venc))}</span>`:''}</td></tr>`; }).join('') || '<tr><td class="hint" colspan="4">No le debes nada a ningún proveedor.</td></tr>'}
+        </table></div></div>
+      <div class="card"><h4>Antigüedad de saldos</h4><table class="tbl">${cxpBuckets(pend).map(([t,v])=>`<tr><td>${t==='Por vencer'?t:'Vencido '+t.toLowerCase()}</td><td class="n">${money(v)}</td></tr>`).join('')}</table></div>
+    </div>
+    <div class="card"><h4>Facturas pendientes</h4>
+      <div class="r-tbl"><table class="tbl"><tr><th>Vence</th><th>Proveedor</th><th>Compra</th><th class="n">Saldo</th></tr>
+      ${pend.sort((a,b)=>String(a.venc).localeCompare(String(b.venc))).map(f => `<tr><td><span class="pill ${vencCls(f.venc)}">${esc(dlocal(f.venc))}</span><br><span class="hint">${vencTxt(f.venc)}</span></td><td><a href="#por-pagar-${esc(f.x.id)}">${esc(f.x.nombre)}</a></td><td><a href="#compra-${esc(f.k.id)}"><span class="code">${esc(f.k.num)}</span></a>${f.k.fact?` · Fact. ${esc(f.k.fact)}`:''}${f.saldo<f.v?`<br><span class="hint">de ${money(f.v)}</span>`:''}</td><td class="n">${money(f.saldo)}</td></tr>`).join('') || '<tr><td class="hint" colspan="4">Ninguna.</td></tr>'}
+      </table></div>
+      <p class="hint">Las compras a Crédito vencen según el plazo del proveedor (30 días si no tiene). Las compras registradas antes de este módulo se consideran pagadas.</p></div>
+    <div class="card"><h4>Pagos recientes</h4>${recientes.length ? `<div class="r-tbl"><table class="tbl">${recientes.map(p=>pagoRow(p, w)).join('')}</table></div>` : '<p class="hint">Todavía no hay pagos a proveedores.</p>'}</div>`;
+}
+function cxpMovs(x){
+  const m = [...x.fs.map(f => ({fecha:f.k.fecha, doc:`Compra ${f.k.num}${f.k.fact?' · Fact. '+f.k.fact:''}`, det:`${PAGOT[f.k.pago]}, vence ${dlocal(f.venc)}`, cargo:f.v, abono:0})),
+    ...x.ps.filter(p=>!p.anul).map(p => ({fecha:p.fecha, doc:`Pago ${pagoNum(p)}`, det:[p.f, p.ref, p.isd?`ISD ${money(p.isd)}`:''].filter(Boolean).join(' · '), cargo:0, abono:Number(p.v)||0}))]
+    .sort((a,b) => String(a.fecha).localeCompare(String(b.fecha)) || b.cargo - a.cargo);
+  let s = 0; m.forEach(r => { s = r2(s + r.cargo - r.abono); r.saldo = s; }); return m;
+}
+function edoCuentaHtml(x){
+  return `<h3>Estado de cuenta · ${esc(x.nombre)}</h3><p>Al ${esc(dlocal(hoyStr()))} · saldo ${money(x.deuda)}${x.favor?` · anticipo a favor ${money(x.favor)}`:''}</p>
+    <table class="tbl"><tr><th>Fecha</th><th>Documento</th><th class="n">Cargo</th><th class="n">Pago</th><th class="n">Saldo</th></tr>
+    ${cxpMovs(x).map(r=>`<tr><td>${esc(dlocal(r.fecha))}</td><td>${esc(r.doc)}<br><small>${esc(r.det)}</small></td><td class="n">${r.cargo?money(r.cargo):''}</td><td class="n">${r.abono?money(r.abono):''}</td><td class="n">${r.saldo<0?'−'+money(-r.saldo):money(r.saldo)}</td></tr>`).join('')}</table>`;
+}
+function renderCxpProv(pid){
+  const x = {id:pid, nombre: provName(pid) || COMPRAS.find(k=>k.prov?.id===pid)?.prov?.nombre || '—', ...cxpDe(pid)}, w = canWrite && db;
+  const venc = r2(x.pend.filter(f=>cxpDias(f.venc)<0).reduce((s,f)=>s+f.saldo,0));
+  $('kPaneX').innerHTML = `
+    <p class="k-back"><a class="btn sm" href="#por-pagar">← Todas las cuentas por pagar</a></p>
+    <div class="k-tools"><h3 style="margin:0">${esc(x.nombre)}</h3>
+      <div class="kpi"><span>Saldo <b>${money(x.deuda)}</b></span><span>Vencido <b${venc?' style="color:var(--accent)"':''}>${money(venc)}</b></span>${x.favor?`<span>Anticipo a favor <b>${money(x.favor)}</b></span>`:''}<span>Plazo <b>${int(plazoDe(pid))} días</b></span></div>
+      <div class="filters">${w?`<button class="btn primary" type="button" data-ppay="${esc(pid)}">+ Registrar pago</button>`:''}<button class="btn" type="button" data-pprint="${esc(pid)}">Imprimir estado de cuenta</button><button class="btn" type="button" data-pcsv="${esc(pid)}">Descargar CSV</button></div>
+    </div>
+    <div class="card"><h4>Facturas pendientes</h4><table class="tbl">${x.pend.map(f=>`<tr><td><span class="pill ${vencCls(f.venc)}">${esc(dlocal(f.venc))}</span> <span class="hint">${vencTxt(f.venc)}</span></td><td><a href="#compra-${esc(f.k.id)}"><span class="code">${esc(f.k.num)}</span></a>${f.k.fact?` · Fact. ${esc(f.k.fact)}`:''}</td><td class="n">${money(f.saldo)}${f.saldo<f.v?`<br><span class="hint">de ${money(f.v)}</span>`:''}</td></tr>`).join('') || '<tr><td class="hint">Ninguna: estás al día con este proveedor.</td></tr>'}</table></div>
+    <div class="card"><h4>Estado de cuenta</h4><div class="r-tbl">${edoCuentaHtml(x).replace(/^<h3>.*?<\/p>/s,'')}</div></div>
+    <div class="card"><h4>Pagos</h4>${x.ps.length ? `<div class="r-tbl"><table class="tbl">${[...x.ps].reverse().map(p=>pagoRow(p, w)).join('')}</table></div>
+      ${x.ps.filter(p=>!p.anul).slice(-10).reverse().map(p=>`<p class="hint" style="margin:12px 0 4px">Comprobantes de ${esc(pagoNum(p))}</p>${adjHtml('pago', p.id)}`).join('')}` : '<p class="hint">Sin pagos registrados.</p>'}</div>`;
+}
+async function cxpPagar(pid){
+  if (!db || !canWrite) return;
+  const provs = [...PROVS].sort(byNombre);
+  if (!provs.length){ toast('Primero crea el proveedor.'); return; }
+  const deu = id => cxpDe(id).deuda, ext = id => COMPRAS.some(k=>k.prov?.id===id && k.tipo==='ext');
+  const p0 = pid || cxpTodos().find(x=>x.deuda>0)?.id || provs[0].id;
+  const fields = [...(pid ? [] : [{k:'prov', label:'Proveedor', type:'select', opts:provs.map(p=>p.nombre), val:provName(p0), wide:true}]),
+    {k:'fecha', label:'Fecha del pago', type:'date', val:hoyStr(), req:true}, {k:'v', label:'Monto pagado (USD)', type:'number', req:true, val:deu(p0)||'', min:0.01},
+    {k:'f', label:'Forma de pago', type:'select', opts:PFORMAS, val:'Transferencia'}, {k:'isd', label:`ISD ${ISD_PCT} % (pago al exterior)`, type:'select', opts:['No','Sí'], val:ext(p0)?'Sí':'No'},
+    {k:'ref', label:'Referencia (banco, n.º de transferencia o de nota de crédito)', wide:true}];
+  const idOf = r => pid || provs.find(p=>p.nombre===r.prov)?.id;
+  const r = await ask({title:'Pago a proveedor', ok:'Registrar pago', fields,
+    live: v => { const id = idOf(v), d = id ? deu(id) : 0, m = Number(v.v)||0, isd = v.isd==='Sí' && v.f!=='Nota de crédito' ? r2(m*ISD_PCT/100) : 0;
+      return `${pid?provName(pid)+' · ':''}Saldo ${money(d)}${m>d?` · ${money(r2(m-d))} queda como anticipo a favor`:''}${isd?` · ISD ${money(isd)} (gasto aparte, no baja la deuda)`:''}${v.f==='Efectivo de caja'?' · sale de la caja abierta':''}`; }});
+  if (!r) return;
+  const id = idOf(r), m = r2(r.v), ef = r.f==='Efectivo de caja';
+  if (!id || !(m > 0)){ toast('Elige el proveedor y un monto mayor que cero.'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.fecha||'')){ toast('Escribe la fecha del pago.'); return; }
+  if (ef && !CAJA){ toast('Abre la caja para pagar en efectivo.'); return; }
+  try{
+    const now = new Date().toISOString(), uid = await myId(), nombre = provName(id);
+    const doc = {t:now, fecha:r.fecha, prov:{id, nombre}, v:m, f:r.f, ref:r.ref||'', isd: r.isd==='Sí' && r.f!=='Nota de crédito' ? r2(m*ISD_PCT/100) : 0, por:uid};
+    if (ef) doc.caja = CAJA.id;
+    const numOf = n => 'P-' + String(n).padStart(6,'0');
+    const ref = db.addSeq ? await db.addSeq('pagosprov', 'pagosprov', n => ({...doc, n, num:numOf(n)})) : await db.collection('pagosprov').add({...doc, num:nextNum(PAGOSP,'P-')});
+    const num = ref.n ? numOf(ref.n) : '';
+    if (!PAGOSP.some(p=>p.id===ref.id)) PAGOSP.push({id:ref.id, ...doc, num});
+    if (ef) await db.collection('cajas').doc(CAJA.id).update({movs:[...(CAJA.movs||[]), {t:now, tipo:'egreso', v:m, mot:`Pago a proveedor ${num} · ${nombre}`, por:uid, pagoProv:ref.id}]});
+    const q = cxpDe(id);
+    toast(`Pago ${num} registrado. ${q.deuda ? `Le debes ${money(q.deuda)}` : 'Quedaste al día'}${q.favor?` · anticipo a favor ${money(q.favor)}`:''}`);
+    kRefresh(); cxpBadge();
+  }catch(e){ toast('No se pudo registrar el pago: '+(e && e.message || '')); }
+}
+async function cxpAnular(id){
+  const p = PAGOSP.find(x=>x.id===id); if (!p || p.anul || !db) return;
+  if (p.caja && !CAJA){ toast('Este pago salió de la caja: ábrela para devolver el efectivo al anularlo.'); return; }
+  const r = await ask({title:`Anular el pago ${pagoNum(p)}`, sub:`${p.prov?.nombre||''} · ${money(p.v)}. La deuda vuelve a quedar abierta.${p.caja?' El efectivo vuelve a la caja como ingreso.':''}`, ok:'Anular pago', fields:[{k:'mot', label:'Motivo', req:true, wide:true}]});
+  if (!r || !r.mot) return;
+  try{
+    const now = new Date().toISOString(), uid = await myId(), anul = {motivo:r.mot, t:now, por:uid};
+    await db.collection('pagosprov').doc(id).update({anul}); p.anul = anul;
+    if (p.caja) await db.collection('cajas').doc(CAJA.id).update({movs:[...(CAJA.movs||[]), {t:now, tipo:'ingreso', v:r2(p.v), mot:`Anulación del pago ${pagoNum(p)} · ${p.prov?.nombre||''}`, por:uid, pagoProv:id}]});
+    toast('Pago anulado'); kRefresh(); cxpBadge();
+  }catch(e){ toast('No se pudo anular: '+(e && e.message || '')); }
+}
+$('kPaneX').addEventListener('click', async e => {
+  const b = e.target.closest('[data-ppay],[data-panul],[data-pprint],[data-pcsv],[data-adl],[data-adx]'); if (!b) return;
+  if (b.dataset.ppay !== undefined) return cxpPagar(b.dataset.ppay);
+  if (b.dataset.panul) return cxpAnular(b.dataset.panul);
+  if (b.dataset.adl) return adjBajar(b.dataset.adl);
+  if (b.dataset.adx) return adjQuitar(b.dataset.adx);
+  const pid = b.dataset.pprint || b.dataset.pcsv, x = {id:pid, nombre:provName(pid) || '—', ...cxpDe(pid)};
+  if (b.dataset.pprint) return printHtml(edoCuentaHtml(x));
+  const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+  const data = '\ufeff' + [['Fecha','Documento','Detalle','Cargo','Pago','Saldo'], ...cxpMovs(x).map(r=>[r.fecha, r.doc, r.det, r.cargo||'', r.abono||'', r.saldo])].map(l=>l.map(q).join(',')).join('\n');
+  const filename = `estado-cuenta-${norm(x.nombre).replace(/\W+/g,'-')}-${hoyStr()}.csv`;
+  if (downloads) await downloads.save({filename, data}); else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data],{type:'text/csv'})); a.download = filename; a.click(); }
+});
+$('kPaneX').addEventListener('change', async e => { const t = e.target; if (t.dataset.adf !== undefined && t.files && t.files[0]){ const box = t.closest('[data-adj]'); await adjSubir(t.files[0], box.querySelector('[data-adt]').value, {[box.dataset.adj]: box.dataset.id}); t.value = ''; } });
+
 // ----- eventos de compras -----
-$('kSeg').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; location.hash = {lista:'compras', imp:'importaciones', prov:'proveedores', prop:'por-pedir'}[b.dataset.k]; });
+$('kSeg').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; location.hash = {lista:'compras', imp:'importaciones', prov:'proveedores', prop:'por-pedir', cxp:'por-pagar'}[b.dataset.k]; });
 ['kQ','kFTipo','kFProv','kFEst'].forEach(id => $(id).addEventListener(id==='kQ'?'input':'change', kRenderList));
 $('kNewL').addEventListener('click', () => location.hash = 'compra-local');
 $('kNewE').addEventListener('click', () => location.hash = 'compra-exterior');
@@ -5441,6 +5600,8 @@ function route(){
   if (h==='importaciones') return {view:'K', k:'imp'};
   if (h==='proveedores') return {view:'K', k:'prov'};
   if (h==='por-pedir') return {view:'K', k:'prop'};
+  if (h==='por-pagar') return {view:'K', k:'cxp'};
+  if (h.startsWith('por-pagar-')) return {view:'K', k:'cxp', pv:h.slice(10)};
   if (h==='compra-local') return {view:'K', ed:'local'};
   if (h==='compra-exterior') return {view:'K', ed:'ext'};
   if (h.startsWith('compra-')) return {view:'K', ver:h.slice(7)};
@@ -5800,12 +5961,14 @@ function showReadOnly(){ const n=$('notice'); n.hidden=false; n.textContent='Est
   const kSnap = (name, set) => db.collection(name).onSnapshot(snap => { set(snap.docs.map(d => ({id:d.id, ...JSON.parse(JSON.stringify(d.data()||{}))}))); const r = route();
     if (r.view==='K'){ if (r.imp && IM && IM.id===r.imp && name==='importaciones'){ const s = IMPS.find(x=>x.id===IM.id); if (kiPend || (s && s.upd && s.upd===IM.upd)) return; } kRender(r); }
     if (current && name==='compras') renderKUlt(current);
+    cxpBadge();
   }, () => {});
   kSnap('proveedores', l => { PROVS = l;
     if (!l.length && !kProvSeeded && canWrite && OWN){ kProvSeeded = true; db.collection('proveedores').doc('brg').set({nombre:'BRG Store', pais:'Estados Unidos', web:'brgstore.com', nota:'Proveedor principal de BMX (cuenta DC BMX RACING).', creado:new Date().toISOString()}).catch(()=>{}); } });
   kSnap('compras', l => { COMPRAS = l; });
   kSnap('importaciones', l => { IMPS = l; });
   kSnap('adjuntos', l => { ADJS = l; });
+  kSnap('pagosprov', l => { PAGOSP = l; });
   db.collection('clientes').onSnapshot(snap => {
     CLIS = snap.docs.map(d => ({id:d.id, ...JSON.parse(JSON.stringify(d.data()||{}))}));
     const r = route(); if (r.view==='C') renderClientes(); if (r.view==='V') renderCliPick();
