@@ -1507,7 +1507,7 @@ function findByCode(v){
 // Escáner con la cámara: BarcodeDetector cuando el navegador lo trae (Android), ZXing en los demás (iPhone).
 // Si la cámara en vivo no se puede abrir, queda la foto del código y la escritura a mano.
 const Scan = (() => {
-  const ZX_URL = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+  const ZX_URL = 'lib/zxing-0.21.3.min.js';   // copia local: no depende de un sitio ajeno
   const FORMATS = ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','codabar','qr_code'];
   let stream=null, timer=null, onCode=null, continuous=false, last='', lastT=0, decode=null, busy=false, audio=null;
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d', {willReadFrequently:true});
@@ -3417,7 +3417,7 @@ async function exportCsv(){
 }
 // ---------- cambios en masa: exportar a Excel, editar y volver a importar ----------
 // El archivo se identifica por "Código interno". Solo se importan las columnas editables; las demás son informativas.
-const XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const XLSX_URL = 'lib/xlsx-0.20.3.full.min.js';   // copia local de la versión corregida (la 0.18.5 tenía fallas conocidas)
 let xlsxP = null;
 function loadXlsx(){
   if (window.XLSX) return Promise.resolve(window.XLSX);
