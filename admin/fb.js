@@ -43,7 +43,7 @@ function showLogin(msg){
 }
 function showDenied(){
   const g = gate(`<p>La cuenta <b>${esc(me && me.email)}</b> no tiene acceso a la herramienta.</p><p>Pide al dueño de la tienda que agregue tu correo y vuelve a entrar.</p><button class="btn" type="button" id="gOut">Entrar con otra cuenta</button>`);
-  g.querySelector('#gOut').onclick = () => F.signOut(auth).then(()=>location.reload());
+  g.querySelector('#gOut').onclick = salir;
 }
 
 // ---------- arranque ----------
@@ -157,17 +157,49 @@ window.loadData = async name => {
   const docs = {}; snap.docs.forEach(d => docs[d.id] = d.data());
   const meta = docs._meta;
   if (!meta){
-    setTimeout(() => { const n=$('notice'); if (n){ n.hidden=false; n.textContent = owner ? 'Todavía no hay catálogo. Abre ⚙ (arriba a la derecha) → Importar datos.' : 'Todavía no se ha cargado el catálogo.'; } }, 0);
+    setTimeout(() => { const n=$('notice'); if (n){ n.hidden=false; n.textContent = 'Todavía no se ha cargado el catálogo.'; } }, 0);
     return {categorias:{}, productos:[]};
   }
   return {categorias: meta.categorias, productos: meta.orden.flatMap(p => (docs[p] && docs[p].p) || [])};
 };
 
-// ---------- cuenta, usuarios autorizados e importación ----------
+// ---------- cuenta, usuarios autorizados y respaldo ----------
+// Todas las colecciones con datos propios (publico y pubfotos se rehacen solas desde el panel)
+const RESPALDO = ['abonos','adjuntos','adjuntos_p','cajas','cambios','catalogo','clientes','compras','config','contadores','devoluciones','fichas','fotos','importaciones','inventarios','movimientos','notas','pagosprov','propuesta','proveedores','taxonomia','ventas'];
+const DIAS_RESPALDO = 7;
+let ultResp = null;   // fecha ISO del último respaldo (config/respaldo)
+const diasSinResp = () => ultResp ? (Date.now() - new Date(ultResp)) / 864e5 : Infinity;
 function addAccountButton(){
   const brand = document.querySelector('header.top'); if (!brand || $('acctBtn')) return;
   const b = document.createElement('button'); b.id='acctBtn'; b.className='acct'; b.type='button'; b.title='Cuenta y ajustes'; b.textContent='⚙';
   b.onclick = openPanel; brand.appendChild(b);
+  if (owner) F.getDoc(F.doc(fs,'config','respaldo')).then(s => { ultResp = s.exists() ? s.data().at : null; marcarResp(); }).catch(()=>{});
+}
+function marcarResp(){
+  const b = $('acctBtn'); if (!b) return;
+  const tarde = owner && diasSinResp() > DIAS_RESPALDO;
+  b.textContent = tarde ? '⚙ •' : '⚙'; b.style.color = tarde ? 'var(--accent)' : '';
+  b.title = tarde ? 'Cuenta y ajustes · toca descargar un respaldo' : 'Cuenta y ajustes';
+}
+async function respaldar(progress){
+  const out = {version: 2, creado: new Date().toISOString(), por: me.email, colecciones: {}};
+  for (const [i, c] of RESPALDO.entries()){
+    progress(`Leyendo ${c}… (${i+1} de ${RESPALDO.length})`);
+    const snap = await F.getDocsFromServer(F.collection(fs, c));
+    out.colecciones[c] = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+  }
+  const at = out.creado;
+  await downloads.save({filename:`respaldo_dc_racing_${at.slice(0,10)}.json`, data: new Blob([JSON.stringify(out)], {type:'application/json'})});
+  await F.setDoc(F.doc(fs,'config','respaldo'), {at, por: me.email}).catch(()=>{});   // el archivo ya se bajó: si falla, solo no queda la fecha en la nube
+  ultResp = at; marcarResp();
+  return Object.values(out.colecciones).reduce((n, d) => n + Object.keys(d).length, 0);
+}
+// Al salir se borra la copia local de la base y lo guardado en este navegador, para que no quede en equipos compartidos
+async function salir(){
+  try { Object.keys(localStorage).filter(k => k.startsWith('dcr-')).forEach(k => localStorage.removeItem(k)); } catch(_){}
+  await F.signOut(auth);
+  try { await F.terminate(fs); await F.clearIndexedDbPersistence(fs); } catch(_){}
+  location.reload();
 }
 function openPanel(){
   const bg = document.createElement('div'); bg.className='panel-bg';
@@ -176,13 +208,13 @@ function openPanel(){
     <div><span class="hint">Entraste como</span><br><b>${esc(me.email)}</b>${owner?' · dueño':''}</div>
     ${owner ? `<div><h4>Personas con acceso</h4><div id="pEm"></div>
       <form class="search" id="pAdd" style="margin-top:8px"><input id="pMail" type="email" placeholder="correo@gmail.com" required><button class="btn" type="submit">Agregar</button></form></div>
-      <div><h4>Importar datos</h4><p class="hint" style="margin:0 0 8px">Carga el archivo <b>importar.json</b> que te preparó Claude (catálogo, cambios, ventas e inventarios).</p>
-      <label class="btn filebtn"><span>Elegir archivo</span><input id="pFile" type="file" accept=".json,application/json"></label><p class="hint" id="pMsg"></p></div>` : ''}
+      <div><h4>Respaldo</h4><p class="hint" style="margin:0 0 8px">Descarga una copia de toda la base (productos, ventas, compras, clientes, cajas, fotos y adjuntos). Guárdala fuera de esta computadora. <span id="pUlt"></span></p>
+      <button class="btn" type="button" id="pResp">Descargar respaldo</button><p class="hint" id="pMsg"></p></div>` : ''}
     <div><button class="btn" type="button" id="pOut">Cerrar sesión</button></div></div>`;
   document.body.appendChild(bg);
   const close = () => bg.remove();
   bg.addEventListener('click', e => { if (e.target===bg || e.target.closest('[data-x]')) close(); });
-  bg.querySelector('#pOut').onclick = () => F.signOut(auth).then(()=>location.reload());
+  bg.querySelector('#pOut').onclick = salir;
   if (!owner) return;
   const ref = F.doc(fs,'config','acceso');
   const draw = () => { bg.querySelector('#pEm').innerHTML = acceso.emails.map(m => `<div class="em"><span>${esc(m)}</span>${m===acceso.owner?'<span class="hint">dueño</span>':`<button class="btn sm" type="button" data-rm="${esc(m)}">Quitar</button>`}</div>`).join(''); };
@@ -195,30 +227,13 @@ function openPanel(){
     e.preventDefault(); const m = bg.querySelector('#pMail').value.trim().toLowerCase(); if (!m || acceso.emails.includes(m)) return;
     acceso.emails = [...acceso.emails, m]; await F.setDoc(ref, acceso); bg.querySelector('#pMail').value=''; draw();
   });
-  bg.querySelector('#pFile').addEventListener('change', async e => {
-    const f = e.target.files[0]; e.target.value=''; if (!f) return;
-    const msg = bg.querySelector('#pMsg');
-    try { await importAll(JSON.parse(await f.text()), t => msg.textContent = t); msg.textContent = 'Listo. Recargando…'; setTimeout(()=>location.reload(), 1200); }
-    catch(err){ msg.textContent = 'No se pudo importar: '+(err.message||err); }
-  });
-}
-async function importAll(data, progress){
-  if (!data || data.version !== 1) throw new Error('el archivo no es un importar.json válido');
-  const writes = [];   // [ruta, documento]
-  const cat = data.catalogo, orden = [];
-  const byPref = {};
-  for (const p of cat.productos){ const k = p.c.split('-')[0]; if (!byPref[k]){ byPref[k]=[]; orden.push(k); } byPref[k].push(p); }
-  for (const k of orden) writes.push([['catalogo',k], {p: byPref[k]}]);
-  writes.push([['catalogo','_meta'], {categorias: cat.categorias, orden}]);
-  if (data.brg) writes.push([['catalogo','_brg'], {json: JSON.stringify(data.brg)}]);
-  for (const [col, docs] of Object.entries(data.colecciones || {})) for (const [id, d] of Object.entries(docs)) writes.push([[col,id], d]);
-  let batch = F.writeBatch(fs), n = 0, bytes = 0, done = 0;
-  for (const [[c,id], d] of writes){
-    const size = JSON.stringify(d).length;
-    if (n >= 400 || bytes + size > 8e6){ await batch.commit(); batch = F.writeBatch(fs); n = 0; bytes = 0; progress(`Guardando… ${done} de ${writes.length}`); }
-    batch.set(F.doc(fs, c, id), d); n++; bytes += size; done++;
-  }
-  if (n) await batch.commit();
-  progress(`Guardados ${writes.length} documentos.`);
+  const ult = bg.querySelector('#pUlt');
+  ult.textContent = ultResp ? `Último respaldo: ${new Date(ultResp).toLocaleDateString('es-EC')}${diasSinResp() > DIAS_RESPALDO ? ' (hace más de una semana)' : ''}.` : 'Todavía no has descargado ningún respaldo.';
+  bg.querySelector('#pResp').onclick = async e => {
+    const btn = e.currentTarget, msg = bg.querySelector('#pMsg'); btn.disabled = true;
+    try { const n = await respaldar(t => msg.textContent = t); msg.textContent = `Listo: ${n} documentos en el archivo.`; ult.textContent = `Último respaldo: hoy.`; }
+    catch(err){ msg.textContent = 'No se pudo hacer el respaldo: '+(err.message||err)+'. Revisa la conexión a internet.'; }
+    btn.disabled = false;
+  };
 }
 })();
