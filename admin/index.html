@@ -640,7 +640,9 @@ label.chk.sm{font-size:.85rem}
     <a href="#vender" id="tabV">Punto de venta</a>
     <a href="#caja" id="tabJ" class="sub">Caja</a>
     <a href="#ventas" id="tabH" class="sub">Historial de ventas</a>
+    <a href="#devoluciones" id="tabD" class="sub">Devoluciones</a>
     <a href="#clientes" id="tabC">Clientes</a>
+    <a href="#por-cobrar" id="tabB" class="sub">Por cobrar<span class="n" id="cxcN" hidden></span></a>
   </div>
   <div class="side-g">
     <a href="#informes" id="tabR" class="top-l">Informes</a>
@@ -755,6 +757,21 @@ label.chk.sm{font-size:.85rem}
     <div class="list" id="cjHist"></div>
   </section>
 
+  <section id="viewD" hidden>
+    <div class="catbar"><h2>Devoluciones</h2><div class="meta" id="dMeta"></div></div>
+    <form class="card" id="dNew" style="margin-bottom:14px"><h4>Nueva devolución</h4><p class="sub" style="white-space:normal">Escribe el número de la venta (está en el comprobante) o búscala en el historial de ventas y pulsa “Devolución” en su detalle.</p>
+      <div class="filters"><label class="f">N.º de venta <input id="dNum" placeholder="V-000123 o 123" autocomplete="off" inputmode="numeric"></label><button class="btn primary" type="submit">Buscar venta</button><a class="btn" href="#ventas">Historial de ventas</a></div></form>
+    <div class="filters" style="margin-bottom:12px">
+      <label class="f">Desde <input id="dDe" type="date"></label>
+      <label class="f">Hasta <input id="dA" type="date"></label>
+    </div>
+    <div class="list" id="dList"></div>
+  </section>
+  <section id="viewB" hidden>
+    <div class="catbar"><h2>Por cobrar</h2><div class="meta" id="bMeta"></div></div>
+    <p class="hint" style="margin:0 0 12px">Ventas a crédito con saldo pendiente. Toca una venta para registrar un abono (con la caja abierta).</p>
+    <div id="bList"></div>
+  </section>
   <section id="viewH" hidden>
     <div class="catbar"><h2>Historial de ventas</h2><div class="meta" id="hMeta"></div></div>
     <div class="filters" style="margin-bottom:12px">
@@ -2954,6 +2971,7 @@ async function devGuardar(e){
     $('devDlg').close();
     toast(`Devolución ${num} registrada: ${money(c.total)}`);
     openDev({id:ref.id, ...dv, n:ref.n, num});
+    if (route().view==='D') loadDevs();
   }catch(err){ toast('No se pudo registrar la devolución' + (err && err.code==='unavailable' ? ': no hay conexión a internet.' : ': '+(err && err.message || ''))); }
   $('devOk').disabled = false;
 }
@@ -3126,6 +3144,47 @@ async function histCsv(){
     pagosOf(v).map(p=>`${p.f}: ${n(p.v)}`).join(' | '), n(v.saldo||0), v.anulada?'Anulada':'Registrada', v.anulMot||'', v.nota||''].map(q).join(';'))];
   try{ await downloads.save({filename:`ventas_${$('hDe').value}_a_${$('hA').value}.csv`, data:'\ufeff'+lines.join('\r\n')}); }
   catch(e){ toast('No se pudo exportar'); }
+}
+
+// ---------- lista de devoluciones y cuentas por cobrar ----------
+const devRow = d => `<div class="venta" data-dv="${esc(d.id)}" role="button" tabindex="0"><time class="hint">${esc(fdate(d.t))}</time><span class="r-main"><span class="sub"><span class="code">${esc(d.num||'')}</span> · venta ${esc(d.ventaNum||'')} · ${esc((d.items||[]).map(it=>`${it.cant} × ${it.n||it.c}${it.dest==='danado'?' (dañado)':''}`).join(' · '))}</span><span class="hint">${esc(d.cliente?.nombre||'Consumidor final')} · ${esc(d.mot||'')} · ${esc(d.reemb?.v ? (d.reemb.f===FAVOR?'saldo a favor':d.reemb.f.toLowerCase())+' '+money(d.reemb.v) : 'descontado de su deuda')}</span></span><span class="r-side"><b>${money(d.total)}</b></span></div>`;
+async function loadDevs(){
+  if (!db) return;
+  const de = $('dDe').value, a = $('dA').value; if (!de || !a) return;
+  const d1 = new Date(a+'T00:00:00'); d1.setDate(d1.getDate()+1);
+  $('dList').innerHTML = '<div class="empty">Cargando devoluciones…</div>';
+  try{
+    const snap = await db.collection('devoluciones').where('t','>=',new Date(de+'T00:00:00').toISOString()).where('t','<',d1.toISOString()).get();
+    const ds = snap.docs.map(x => ({id:x.id, ...JSON.parse(JSON.stringify(x.data()||{}))})).sort((x,y)=>String(y.t).localeCompare(String(x.t)));
+    ds.forEach(x => DVC.set(x.id, x));
+    $('dMeta').textContent = `${int(ds.length)} ${ds.length===1?'devolución':'devoluciones'} · ${money(r2(ds.reduce((s,x)=>s+(x.total||0),0)))}`;
+    $('dList').innerHTML = ds.length ? ds.map(devRow).join('') : '<div class="empty">No hay devoluciones en esas fechas.</div>';
+  }catch(e){ $('dList').innerHTML = '<div class="empty">No se pudieron cargar las devoluciones.</div>'; }
+}
+async function devBuscar(e){
+  e.preventDefault(); if (!db) return;
+  const t = $('dNum').value.trim().toUpperCase(), n = Number(t.replace(/\D/g,''));
+  if (!n){ $('dNum').focus(); return; }
+  try{
+    const snap = await db.collection('ventas').where('num','==','V-'+String(n).padStart(6,'0')).get();
+    const v = keepV(snap.docs.map(x => ({id:x.id, ...JSON.parse(JSON.stringify(x.data()||{}))})))[0];
+    if (!v){ toast(`No encontré la venta V-${String(n).padStart(6,'0')}`); return; }
+    if (v.anulada){ toast(`La venta ${v.num} está anulada`); return; }
+    if (!puedeDevolver(v)){ toast(`La venta ${v.num} ya se devolvió completa`); openVenta(v.id); return; }
+    $('dNum').value = ''; devolver(v.id);
+  }catch(err){ toast('No se pudo buscar la venta'); }
+}
+function renderCxc(){
+  const vs = CXC.filter(v => v.saldo > 0 && !v.anulada), g = new Map();
+  vs.forEach(v => { const k = v.cliente?.id || '?'; const x = g.get(k) || g.set(k, {n:v.cliente?.nombre||'Sin cliente', doc:v.cliente?.doc||'', id:v.cliente?.id, v:0, vs:[]}).get(k); x.v = r2(x.v + v.saldo); x.vs.push(v); });
+  const tot = r2(vs.reduce((s,v)=>s+v.saldo,0));
+  $('cxcN').hidden = !g.size; $('cxcN').textContent = g.size;
+  if (route().view !== 'B') return;
+  $('bMeta').textContent = tot ? `${money(tot)} de ${int(g.size)} ${g.size===1?'cliente':'clientes'}` : '';
+  $('bList').innerHTML = g.size ? [...g.values()].sort((a,b)=>b.v-a.v).map(x => `<div class="card" style="margin-bottom:12px">
+      <div class="catbar" style="margin:0"><h4>${esc(x.n)}${x.doc?` <span class="hint">· ${esc(x.doc)}</span>`:''}</h4><b>Debe ${money(x.v)}</b></div>
+      <div class="list">${x.vs.sort((a,b)=>String(a.t).localeCompare(String(b.t))).map(v => ventaRow(v, true)).join('')}</div></div>`).join('')
+    : '<div class="empty">Nadie te debe. Las ventas a crédito aparecen aquí hasta que se pagan.</div>';
 }
 
 // ---------- informes: utilidad, más vendidos, sin movimiento, por cobrar, devoluciones (solo el dueño) ----------
@@ -5515,7 +5574,7 @@ function renderKUlt(p){
   el.hidden = !parts.length; el.innerHTML = parts.join(' ');
 }
 // ---------- menú lateral ----------
-const SECS = {R:['tabR','Informes'], K:['tabK','Compras'], P:['tabP','Productos'], I:['tabI','Inventario'], T:['tabT','Marcas y categorías'], F:['tabF','Vitrina pública'], V:['tabV','Punto de venta'], J:['tabJ','Caja'], H:['tabH','Historial de ventas'], C:['tabC','Clientes'], A:['tabA','Ajustes']};
+const SECS = {R:['tabR','Informes'], K:['tabK','Compras'], P:['tabP','Productos'], I:['tabI','Inventario'], D:['tabD','Devoluciones'], B:['tabB','Por cobrar'], T:['tabT','Marcas y categorías'], F:['tabF','Vitrina pública'], V:['tabV','Punto de venta'], J:['tabJ','Caja'], H:['tabH','Historial de ventas'], C:['tabC','Clientes'], A:['tabA','Ajustes']};
 const SOON = {};
 // Propuesta de compra: productos marcados desde la pestaña Inventario de la ficha para re-stockear
 function propRows(){ return [...PROP.values()].map(e => ({e, p: BY.get(e.c)})).sort((a,b)=>String(a.e.c).localeCompare(String(b.e.c))); }
@@ -5594,6 +5653,8 @@ function route(){
   if (h==='clientes') return {view:'C'};
   if (h==='caja') return {view:'J'};
   if (h==='ventas') return {view:'H'};
+  if (h==='devoluciones') return {view:'D'};
+  if (h==='por-cobrar') return {view:'B'};
   if (h==='categorias') return {view:'T'};
   if (h==='vitrina') return {view:'F'};
   if (h==='compras') return {view:'K', k:'lista'};
@@ -5612,7 +5673,9 @@ function route(){
 }
 function applyRoute(){
   const r = route();
-  $('viewP').hidden = r.view!=='P'; $('prodBar').hidden = r.view!=='P'; $('viewI').hidden = r.view!=='I'; $('viewV').hidden = r.view!=='V'; $('viewC').hidden = r.view!=='C'; $('viewT').hidden = r.view!=='T'; $('viewF').hidden = r.view!=='F'; $('viewX').hidden = r.view!=='X'; $('viewA').hidden = r.view!=='A'; $('viewK').hidden = r.view!=='K'; $('viewJ').hidden = r.view!=='J'; $('viewH').hidden = r.view!=='H'; $('viewR').hidden = r.view!=='R';
+  $('viewP').hidden = r.view!=='P'; $('prodBar').hidden = r.view!=='P'; $('viewI').hidden = r.view!=='I'; $('viewV').hidden = r.view!=='V'; $('viewC').hidden = r.view!=='C'; $('viewT').hidden = r.view!=='T'; $('viewF').hidden = r.view!=='F'; $('viewX').hidden = r.view!=='X'; $('viewA').hidden = r.view!=='A'; $('viewK').hidden = r.view!=='K'; $('viewJ').hidden = r.view!=='J'; $('viewH').hidden = r.view!=='H'; $('viewR').hidden = r.view!=='R'; $('viewD').hidden = r.view!=='D'; $('viewB').hidden = r.view!=='B';
+  if (r.view==='D'){ if (!$('dA').value){ const t = new Date(); $('dA').value = dayStr(t); t.setDate(t.getDate()-30); $('dDe').value = dayStr(t); } loadDevs(); }
+  if (r.view==='B') renderCxc();
   if (r.view==='J') renderCaja();
   if (r.view==='R') loadRep();
   if (r.view==='H'){ if (!$('hA').value){ const t = new Date(); $('hA').value = dayStr(t); t.setDate(t.getDate()-30); $('hDe').value = dayStr(t); } loadHist(); }
@@ -5716,6 +5779,7 @@ $('cliDlg').addEventListener('close', ()=>{ cliEdit=null; cliAfter=null; });
 // filas de venta y de cierre: abrir el detalle
 document.addEventListener('click', e => {
   const v = e.target.closest('.venta[data-v]'); if (v){ openVenta(v.dataset.v); return; }
+  const dv = e.target.closest('.venta[data-dv]'); if (dv && DVC.get(dv.dataset.dv)){ openDev(DVC.get(dv.dataset.dv)); return; }
   const c = e.target.closest('.venta[data-cj]'); if (c){ const cj = (CAJAS||[]).find(x=>x.id===c.dataset.cj); if (!cj) return;
     const d = $('vtaDlg'); d.dataset.id = cj.id; d.dataset.kind = 'caja'; $('vtaT').textContent = 'Cierre de caja'; $('vtaBody').innerHTML = cierreHtml(cj);
     $('vtaActs').innerHTML = '<button class="btn" type="button" data-a="print">Imprimir</button><button class="btn ok" value="x">Cerrar</button>'; d.showModal(); }
@@ -5734,7 +5798,9 @@ $('devNo').addEventListener('click', () => $('devDlg').close());
 $('rPer').addEventListener('change', loadRep);
 ['rDe','rA'].forEach(id => $(id).addEventListener('change', () => { $('rPer').value = 'otro'; loadRep(); }));
 $('rBody').addEventListener('change', e => { if (e.target.id==='rBy'){ repBy = e.target.value; renderRep(); } else if (e.target.id==='rSort'){ repSort = e.target.value; renderRep(); } });
-$('rBody').addEventListener('click', e => { if (e.target.closest('#rCsv')) repCsv(); const d = e.target.closest('[data-dv]'); if (d && DVC.get(d.dataset.dv)) openDev(DVC.get(d.dataset.dv)); });
+$('rBody').addEventListener('click', e => { if (e.target.closest('#rCsv')) repCsv(); });
+$('dNew').addEventListener('submit', devBuscar);
+['dDe','dA'].forEach(id => $(id).addEventListener('change', loadDevs));
 $('cjBody').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (b) cajaAccion(b.dataset.a); });
 ['hDe','hA'].forEach(id => $(id).addEventListener('change', loadHist));
 let th; $('hQ').addEventListener('input', () => { clearTimeout(th); th = setTimeout(renderHist, 120); });
@@ -5938,7 +6004,7 @@ function showReadOnly(){ const n=$('notice'); n.hidden=false; n.textContent='Est
     }
     const r = route(); if (r.view==='J') renderCaja(); if (r.view==='V') renderCart();
   }, lost);
-  db.collection('ventas').where('saldo','>',0).onSnapshot(snap => { CXC = keepV(docsOf(snap)); if (route().view==='C') renderClientes(); }, () => {});
+  db.collection('ventas').where('saldo','>',0).onSnapshot(snap => { CXC = keepV(docsOf(snap)); if (route().view==='C') renderClientes(); renderCxc(); }, () => {});
   db.collection('fichas').onSnapshot(snap => {
     setFichas(snap.docs.map(d => ({id:d.id, ...JSON.parse(JSON.stringify(d.data()||{}))}))); pubListo('fichas');
   }, lost);
