@@ -1,6 +1,6 @@
 {
-  "name": "DC Racing · Inventario",
-  "short_name": "DC Inventario",
+  "name": "DC Racing · Panel",
+  "short_name": "DC Panel",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
