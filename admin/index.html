@@ -659,7 +659,7 @@ label.chk.sm{font-size:.85rem}
     <div class="meter" title="Productos verificados"><i id="meter"></i></div>
     <div id="prodBar" class="top-in" style="padding:0;gap:10px">
       <div class="search">
-        <input id="q" type="search" placeholder="Buscar o escanear: código, descripción, marca, código de barras" autocomplete="off" enterkeyhint="search">
+        <input id="q" type="search" placeholder="Buscar o escanear: código, descripción, marca, código de barras (separa con coma para varios)" autocomplete="off" enterkeyhint="search">
         <button class="btn icon" id="btnScan" type="button" aria-label="Escanear código de barras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><span>Escanear</span></button>
         <button class="btn" id="btnFilt" type="button" aria-expanded="false">Filtros</button>
         <button class="btn primary" id="btnNew" type="button">+ Nuevo</button>
@@ -1717,7 +1717,8 @@ function filtered(arOverride){
   const ar = arOverride ?? $('fArch').value;
   const tipo=$('fTipo').value, marca=$('fMarca').value, mat=$('fMat').value, color=$('fColor').value;
   const inc=$('fInc').checked, dup=$('fDup').checked, stock=$('fStock').checked;
-  const terms = q ? q.split(/\s+/) : [];
+  // comas o punto y coma separan búsquedas alternativas: "CASC-001, PEDA-001" trae ambos
+  const groups = q.split(/[,;]/).map(g => g.trim().split(/\s+/).filter(Boolean)).filter(g => g.length);
   return ALL.filter(p => {
     if (ar==='si' ? !p.arch : ar!=='todos' && p.arch) return false;
     if (cat && pref(p.c)!==cat) return false;
@@ -1732,9 +1733,9 @@ function filtered(arOverride){
     if (stock && !(p.q>0)) return false;
     if ($('fBrg').checked && !BRG[p.c]) return false;
     if (inc && completeness(p) >= .67) return false;
-    if (terms.length){
+    if (groups.length){
       const hay = norm([p.c,p.d,buildName(p),p.m,p.b,p.p,p.sku,brgRefs(p.c)].join(' '));
-      return terms.every(t => hay.includes(t));
+      return groups.some(g => g.every(t => hay.includes(t)));
     }
     return true;
   });
