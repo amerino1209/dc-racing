@@ -1,6 +1,6 @@
 # DC Racing Store
 
-Vitrina pública y panel de inventario, precios y ventas de DC Racing Store.
+Vitrina pública y panel de la tienda (inventario, precios, compras y ventas) de DC Racing Store.
 
 - `index.html`: la vitrina pública para clientes (catálogo, buscador, filtros, ficha de producto y consulta por WhatsApp).
 - `admin/`: el panel privado (inventario, fichas, marcas y categorías, punto de venta, ajustes). Entra con Google.
